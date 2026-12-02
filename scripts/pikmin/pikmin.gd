@@ -6,7 +6,7 @@ enum Type { RED, YELLOW, BLUE }
 # just the color for now. each type uses the same movement and combat.
 @export var pikmin_type: Type = Type.RED
 
-enum State { IDLE, FOLLOWING, THROWN, ATTACKING, LATCHED, MOVING_TO_CARRY, CARRYING, WORKING }
+enum State { IDLE, FOLLOWING, THROWN, ATTACKING, LATCHED, MOVING_TO_CARRY, CARRYING, WORKING, PANICKING }
 
 @export var jump_velocity: float = 4.5
 @export var move_speed: float = 8.0
@@ -35,6 +35,7 @@ var is_catching_up: bool = false
 var follow_timer: float = 0.0
 var jump_timer: float = -1.0
 
+@onready var hazards: PikminHazards = $Hazards
 @onready var working: PikminWorking = $Working
 @onready var carrying: PikminCarrying = $Carrying
 @onready var model: Node3D = $Model
@@ -48,6 +49,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	hazards.update(delta)
+	if is_queued_for_deletion():
+		return
 	carrying.update(delta)
 	if state != State.FOLLOWING:
 		jump_timer = -1.0
@@ -78,6 +82,8 @@ func _physics_process(delta: float) -> void:
 			desired_velocity = carrying.get_velocity()
 		if state == State.WORKING:
 			desired_velocity = working.get_velocity(delta)
+		if state == State.PANICKING:
+			desired_velocity = hazards.get_velocity()
 
 		velocity.x = move_toward(velocity.x, desired_velocity.x, acceleration * delta)
 		velocity.z = move_toward(velocity.z, desired_velocity.z, acceleration * delta)
@@ -207,8 +213,10 @@ func update_animation() -> void:
 		animation = "Carry"
 	if state == State.LATCHED or (state in [State.ATTACKING, State.WORKING] and animation == "Idle"):
 		animation = "Attack"
-	if animation_player.current_animation != animation:
-		animation_player.play(animation, 0.1, 4.0 if animation == "Walk" else 1.0)
+	if state == State.PANICKING:
+		animation = "Hurt" if hazards.effect == PikminHazards.Effect.ELECTRIC else "Run"
+	if animation_player.current_animation != animation or not animation_player.is_playing():
+		animation_player.play(animation, 0.1, 4.0 if animation in ["Walk", "Run"] else 1.0)
 
 
 func launch(throw_velocity: Vector3, allow_latch: bool = true) -> void:
@@ -309,7 +317,7 @@ func detach_from_enemy() -> void:
 func can_be_bitten() -> bool:
 	return not is_queued_for_deletion() and state in [
 		State.IDLE, State.FOLLOWING, State.ATTACKING,
-		State.MOVING_TO_CARRY, State.CARRYING, State.WORKING,
+		State.MOVING_TO_CARRY, State.CARRYING, State.WORKING, State.PANICKING,
 	]
 
 

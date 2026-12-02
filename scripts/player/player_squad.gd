@@ -31,11 +31,14 @@ func remove_deleted_members() -> void:
 
 
 func add_to_squad(pikmin: Pikmin) -> void:
-	if squad.has(pikmin) or pikmin.state not in [
+	if pikmin.is_queued_for_deletion() or squad.has(pikmin) or pikmin.state not in [
 		Pikmin.State.IDLE, Pikmin.State.ATTACKING, Pikmin.State.LATCHED,
 		Pikmin.State.MOVING_TO_CARRY, Pikmin.State.CARRYING, Pikmin.State.WORKING,
+		Pikmin.State.PANICKING,
 	]:
 		return
+	if pikmin.state == Pikmin.State.PANICKING:
+		pikmin.hazards.rescue()
 	squad.append(pikmin)
 	GameAudio.play_at(&"recruit", pikmin.global_position)
 	update_squad_positions()

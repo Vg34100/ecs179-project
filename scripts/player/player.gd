@@ -8,6 +8,9 @@ extends CharacterBody3D
 @export var stick_look_speed: float = 2.5
 @export var mouse_sensitivity: float = 0.003
 
+var knockback := Vector3.ZERO
+var knockback_time: float = 0.0
+
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var olimar: Node3D = $Olimar
 @onready var animation_player: AnimationPlayer = $Olimar/AnimationPlayer
@@ -47,6 +50,10 @@ func _physics_process(delta: float) -> void:
 	velocity.z = horizontal.y
 	if direction.length_squared() > 0.01:
 		squad.formation_heading = lerp_angle(squad.formation_heading, atan2(-direction.x, -direction.z), minf(rotation_speed * delta, 1.0))
+	if knockback_time > 0.0:
+		knockback_time = maxf(0.0, knockback_time - delta)
+		velocity.x = knockback.x
+		velocity.z = knockback.z
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -83,3 +90,15 @@ func rotate_camera(amount: Vector2) -> void:
 	camera_pivot.rotation.x = clampf(
 		camera_pivot.rotation.x - amount.y, deg_to_rad(-70.0), deg_to_rad(-7.0)
 	)
+
+
+func get_hit(source: Vector3) -> void:
+	if knockback_time > 0.0:
+		return
+	var direction := global_position - source
+	direction.y = 0.0
+	if direction.length_squared() < 0.01:
+		direction = Vector3.BACK
+	# a brief push wins over movement input. player health can be added later.
+	knockback = direction.normalized() * 7.0
+	knockback_time = 0.25
