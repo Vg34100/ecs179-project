@@ -100,3 +100,56 @@ text = "Red x0"
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "Z / C to switch"
+
+[node name="DayEndScreen" type="Control" parent="." unique_id=349643182]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="DayEndScreen" unique_id=123936946]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5647059)
+
+[node name="CenterContainer" type="CenterContainer" parent="DayEndScreen" unique_id=1457820122]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="DayEndScreen/CenterContainer" unique_id=1063885587]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DayEndScreen/CenterContainer/PanelContainer" unique_id=1674708624]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Label" type="Label" parent="DayEndScreen/CenterContainer/PanelContainer/VBoxContainer" unique_id=1822682820]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Day Over!"
+horizontal_alignment = 1
+
+[node name="DayEndSummary" type="Label" parent="DayEndScreen/CenterContainer/PanelContainer/VBoxContainer" unique_id=593736272]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "You finished the day with 0 Pikmin."
+horizontal_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="DayEndScreen/CenterContainer/PanelContainer/VBoxContainer" unique_id=54621604]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play Again"
