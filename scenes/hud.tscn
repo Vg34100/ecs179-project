@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://bepqxlo4k5lam"]
+
+[ext_resource type="Script" uid="uid://b4vbo1pfw80h" path="res://scripts/ui/hud.gd" id="1_ahhtf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1995656366]
+layer = 5
+script = ExtResource("1_ahhtf")
+
+[node name="DayPanel" type="PanelContainer" parent="." unique_id=2122269808]
+custom_minimum_size = Vector2(300, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 20.0
+offset_right = 150.0
+offset_bottom = 63.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DayPanel" unique_id=455821690]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DayPanel/VBoxContainer" unique_id=977800375]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="DayPanel/VBoxContainer/HBoxContainer" unique_id=1628452177]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DAY 1"
+
+[node name="TimeLabel" type="Label" parent="DayPanel/VBoxContainer/HBoxContainer" unique_id=1275025045]
+unique_name_in_owner = true
+layout_mode = 2
+text = "5:00"
+
+[node name="DayBar" type="ProgressBar" parent="DayPanel/VBoxContainer" unique_id=9731720]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+show_percentage = false
+
+[node name="SquadPanel" type="PanelContainer" parent="." unique_id=1845921148]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -81.0
+offset_right = 121.0
+offset_bottom = -20.0
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SquadPanel" unique_id=2076652452]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SquadLabel" type="Label" parent="SquadPanel/HBoxContainer" unique_id=472046989]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "0"
+
+[node name="FieldLabel" type="Label" parent="SquadPanel/HBoxContainer" unique_id=206710515]
+unique_name_in_owner = true
+layout_mode = 2
+text = "in squad
+0 on field"
+
+[node name="TypePanel" type="PanelContainer" parent="." unique_id=2050127767]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -167.0
+offset_top = -78.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TypePanel" unique_id=455767544]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TypeIcon" type="ColorRect" parent="TypePanel/HBoxContainer" unique_id=1136436027]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TypePanel/HBoxContainer" unique_id=2139035422]
+layout_mode = 2
+
+[node name="TypeLabel" type="Label" parent="TypePanel/HBoxContainer/VBoxContainer" unique_id=1746541763]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Red x0"
+
+[node name="HintLabel" type="Label" parent="TypePanel/HBoxContainer/VBoxContainer" unique_id=2125687300]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Z / C to switch"

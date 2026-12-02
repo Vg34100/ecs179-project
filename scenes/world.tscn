@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/onion.tscn" id="10_onion"]
 [ext_resource type="PackedScene" uid="uid://715hjvg28384" path="res://scenes/pause_menu.tscn" id="11_e3hyu"]
 [ext_resource type="PackedScene" uid="uid://81k6cp3bp5lk" path="res://scenes/ship.tscn" id="11_ship"]
+[ext_resource type="PackedScene" uid="uid://bepqxlo4k5lam" path="res://scenes/hud.tscn" id="12_q5onr"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -113,3 +114,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 6)
 
 [node name="PauseMenu" parent="." unique_id=160101611 instance=ExtResource("11_e3hyu")]
+
+[node name="HUD" parent="." unique_id=1995656366 instance=ExtResource("12_q5onr")]
+day_length = null

@@ -49,6 +49,7 @@ current = true
 [node name="HUD" type="CanvasLayer" parent="." unique_id=683382687]
 
 [node name="SquadCount" type="Label" parent="HUD" unique_id=1727693442]
+visible = false
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 250.0
