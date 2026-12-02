@@ -1,0 +1,424 @@
+{
+  "model_units_per_texel": 1,
+  "scale": "Existing Pikmin leaf height ~14; walls 18; passage width ~28",
+  "assets": [
+    {
+      "id": "dirt_wall_full",
+      "family": "wall",
+      "kind": "dirt_wall",
+      "stage": 3,
+      "category": "walls",
+      "label": "Dirt wall / Full",
+      "required_type": "all"
+    },
+    {
+      "id": "dirt_wall_two_thirds",
+      "family": "wall",
+      "kind": "dirt_wall",
+      "stage": 2,
+      "category": "walls",
+      "label": "Dirt wall / 2/3",
+      "required_type": "all"
+    },
+    {
+      "id": "dirt_wall_one_third",
+      "family": "wall",
+      "kind": "dirt_wall",
+      "stage": 1,
+      "category": "walls",
+      "label": "Dirt wall / 1/3",
+      "required_type": "all"
+    },
+    {
+      "id": "dirt_wall_broken",
+      "family": "wall",
+      "kind": "dirt_wall",
+      "stage": 0,
+      "category": "walls",
+      "label": "Dirt wall / Broken",
+      "required_type": "all"
+    },
+    {
+      "id": "electric_gate_full",
+      "family": "wall",
+      "kind": "electric_gate",
+      "stage": 3,
+      "category": "walls",
+      "label": "Electric gate / Full",
+      "required_type": "yellow"
+    },
+    {
+      "id": "electric_gate_two_thirds",
+      "family": "wall",
+      "kind": "electric_gate",
+      "stage": 2,
+      "category": "walls",
+      "label": "Electric gate / 2/3",
+      "required_type": "yellow"
+    },
+    {
+      "id": "electric_gate_one_third",
+      "family": "wall",
+      "kind": "electric_gate",
+      "stage": 1,
+      "category": "walls",
+      "label": "Electric gate / 1/3",
+      "required_type": "yellow"
+    },
+    {
+      "id": "electric_gate_broken",
+      "family": "wall",
+      "kind": "electric_gate",
+      "stage": 0,
+      "category": "walls",
+      "label": "Electric gate / Broken",
+      "required_type": "yellow"
+    },
+    {
+      "id": "crystal_gate_full",
+      "family": "wall",
+      "kind": "crystal_gate",
+      "stage": 3,
+      "category": "walls",
+      "label": "Crystal gate / Full",
+      "required_type": "rock"
+    },
+    {
+      "id": "crystal_gate_two_thirds",
+      "family": "wall",
+      "kind": "crystal_gate",
+      "stage": 2,
+      "category": "walls",
+      "label": "Crystal gate / 2/3",
+      "required_type": "rock"
+    },
+    {
+      "id": "crystal_gate_one_third",
+      "family": "wall",
+      "kind": "crystal_gate",
+      "stage": 1,
+      "category": "walls",
+      "label": "Crystal gate / 1/3",
+      "required_type": "rock"
+    },
+    {
+      "id": "crystal_gate_broken",
+      "family": "wall",
+      "kind": "crystal_gate",
+      "stage": 0,
+      "category": "walls",
+      "label": "Crystal gate / Broken",
+      "required_type": "rock"
+    },
+    {
+      "id": "ice_wall_full",
+      "family": "wall",
+      "kind": "ice_wall",
+      "stage": 3,
+      "category": "walls",
+      "label": "Ice wall / Full",
+      "required_type": "ice"
+    },
+    {
+      "id": "ice_wall_two_thirds",
+      "family": "wall",
+      "kind": "ice_wall",
+      "stage": 2,
+      "category": "walls",
+      "label": "Ice wall / 2/3",
+      "required_type": "ice"
+    },
+    {
+      "id": "ice_wall_one_third",
+      "family": "wall",
+      "kind": "ice_wall",
+      "stage": 1,
+      "category": "walls",
+      "label": "Ice wall / 1/3",
+      "required_type": "ice"
+    },
+    {
+      "id": "ice_wall_broken",
+      "family": "wall",
+      "kind": "ice_wall",
+      "stage": 0,
+      "category": "walls",
+      "label": "Ice wall / Broken",
+      "required_type": "ice"
+    },
+    {
+      "id": "rock_wall_full",
+      "family": "wall",
+      "kind": "rock_wall",
+      "stage": 3,
+      "category": "walls",
+      "label": "Reinforced rock wall / Full",
+      "required_type": "bomb_rock"
+    },
+    {
+      "id": "rock_wall_two_thirds",
+      "family": "wall",
+      "kind": "rock_wall",
+      "stage": 2,
+      "category": "walls",
+      "label": "Reinforced rock wall / 2/3",
+      "required_type": "bomb_rock"
+    },
+    {
+      "id": "rock_wall_one_third",
+      "family": "wall",
+      "kind": "rock_wall",
+      "stage": 1,
+      "category": "walls",
+      "label": "Reinforced rock wall / 1/3",
+      "required_type": "bomb_rock"
+    },
+    {
+      "id": "rock_wall_broken",
+      "family": "wall",
+      "kind": "rock_wall",
+      "stage": 0,
+      "category": "walls",
+      "label": "Reinforced rock wall / Broken",
+      "required_type": "bomb_rock"
+    },
+    {
+      "id": "lift_gate_down",
+      "family": "lift",
+      "state": "down",
+      "category": "devices",
+      "label": "Bamboo lift gate / Down",
+      "required_type": "winged",
+      "required_strength": 10
+    },
+    {
+      "id": "lift_gate_up",
+      "family": "lift",
+      "state": "up",
+      "category": "devices",
+      "label": "Bamboo lift gate / Up",
+      "required_type": "winged",
+      "required_strength": 10
+    },
+    {
+      "id": "fire_geyser_active",
+      "family": "emitter",
+      "kind": "fire_geyser",
+      "state": "active",
+      "category": "devices",
+      "label": "Fire geyser / Active",
+      "element": "fire",
+      "required_type": "red"
+    },
+    {
+      "id": "fire_geyser_off",
+      "family": "emitter",
+      "kind": "fire_geyser",
+      "state": "off",
+      "category": "devices",
+      "label": "Fire geyser / Off",
+      "element": "fire",
+      "required_type": "red"
+    },
+    {
+      "id": "fire_geyser_broken",
+      "family": "emitter",
+      "kind": "fire_geyser",
+      "state": "broken",
+      "category": "devices",
+      "label": "Fire geyser / Broken",
+      "element": "fire",
+      "required_type": "red"
+    },
+    {
+      "id": "electric_spewer_active",
+      "family": "emitter",
+      "kind": "electric_spewer",
+      "state": "active",
+      "category": "devices",
+      "label": "Electric spewer / Active",
+      "element": "electricity",
+      "required_type": "yellow"
+    },
+    {
+      "id": "electric_spewer_off",
+      "family": "emitter",
+      "kind": "electric_spewer",
+      "state": "off",
+      "category": "devices",
+      "label": "Electric spewer / Off",
+      "element": "electricity",
+      "required_type": "yellow"
+    },
+    {
+      "id": "electric_spewer_broken",
+      "family": "emitter",
+      "kind": "electric_spewer",
+      "state": "broken",
+      "category": "devices",
+      "label": "Electric spewer / Broken",
+      "element": "electricity",
+      "required_type": "yellow"
+    },
+    {
+      "id": "water_geyser_active",
+      "family": "emitter",
+      "kind": "water_geyser",
+      "state": "active",
+      "category": "devices",
+      "label": "Water geyser / Active",
+      "element": "water",
+      "required_type": "blue"
+    },
+    {
+      "id": "water_geyser_off",
+      "family": "emitter",
+      "kind": "water_geyser",
+      "state": "off",
+      "category": "devices",
+      "label": "Water geyser / Off",
+      "element": "water",
+      "required_type": "blue"
+    },
+    {
+      "id": "water_geyser_broken",
+      "family": "emitter",
+      "kind": "water_geyser",
+      "state": "broken",
+      "category": "devices",
+      "label": "Water geyser / Broken",
+      "element": "water",
+      "required_type": "blue"
+    },
+    {
+      "id": "poison_vent_active",
+      "family": "emitter",
+      "kind": "poison_vent",
+      "state": "active",
+      "category": "devices",
+      "label": "Poison vent / Active",
+      "element": "poison",
+      "required_type": "white"
+    },
+    {
+      "id": "poison_vent_off",
+      "family": "emitter",
+      "kind": "poison_vent",
+      "state": "off",
+      "category": "devices",
+      "label": "Poison vent / Off",
+      "element": "poison",
+      "required_type": "white"
+    },
+    {
+      "id": "poison_vent_broken",
+      "family": "emitter",
+      "kind": "poison_vent",
+      "state": "broken",
+      "category": "devices",
+      "label": "Poison vent / Broken",
+      "element": "poison",
+      "required_type": "white"
+    },
+    {
+      "id": "bomb_rock_armed",
+      "family": "bomb",
+      "state": "armed",
+      "category": "resources",
+      "label": "Bomb rock / Armed"
+    },
+    {
+      "id": "bomb_rock_spent",
+      "family": "bomb",
+      "state": "spent",
+      "category": "resources",
+      "label": "Bomb rock / Spent"
+    },
+    {
+      "id": "push_box_10",
+      "family": "box",
+      "category": "devices",
+      "number": 10,
+      "required_strength": 10,
+      "label": "Pushable cardboard box / 10"
+    },
+    {
+      "id": "push_box_blank",
+      "family": "box",
+      "category": "devices",
+      "number": null,
+      "required_strength": 10,
+      "label": "Pushable cardboard box / Blank label"
+    },
+    {
+      "id": "paper_bag_raised",
+      "family": "bag",
+      "category": "devices",
+      "state": "raised",
+      "required_strength": 20,
+      "label": "Squashable paper bag / Raised"
+    },
+    {
+      "id": "paper_bag_flat",
+      "family": "bag",
+      "category": "devices",
+      "state": "flat",
+      "required_strength": 20,
+      "label": "Squashable paper bag / Flat"
+    },
+    {
+      "id": "dig_mound_sealed",
+      "family": "dig",
+      "category": "resources",
+      "state": "sealed",
+      "label": "Dig site / Mound"
+    },
+    {
+      "id": "dig_mound_open",
+      "family": "dig",
+      "category": "resources",
+      "state": "open",
+      "label": "Dig site / Open hole"
+    },
+    {
+      "id": "pipe_entrance_blocked",
+      "family": "pipe",
+      "category": "traversal",
+      "state": "blocked",
+      "label": "Travel pipe / Blocked"
+    },
+    {
+      "id": "pipe_entrance_open",
+      "family": "pipe",
+      "category": "traversal",
+      "state": "open",
+      "label": "Travel pipe / Open"
+    },
+    {
+      "id": "bounce_mushroom",
+      "family": "mushroom",
+      "category": "traversal",
+      "label": "Bounce mushroom"
+    },
+    {
+      "id": "updraft_fan",
+      "family": "fan",
+      "category": "traversal",
+      "label": "Updraft fan"
+    },
+    {
+      "id": "climbing_stick_retracted",
+      "family": "stick",
+      "category": "traversal",
+      "state": "retracted",
+      "label": "Climbing stick / Retracted"
+    },
+    {
+      "id": "climbing_stick_extended",
+      "family": "stick",
+      "category": "traversal",
+      "state": "extended",
+      "label": "Climbing stick / Extended"
+    }
+  ]
+}

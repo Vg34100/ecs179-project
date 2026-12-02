@@ -1,0 +1,230 @@
+{
+  "id": "pipe_entrance_blocked",
+  "family": "pipe",
+  "category": "traversal",
+  "state": "blocked",
+  "label": "Travel pipe / Blocked",
+  "style": "unit_square",
+  "colliders": [
+    {
+      "name": "pipe_floor",
+      "center": [
+        0,
+        1.5,
+        -1
+      ],
+      "size": [
+        16,
+        3,
+        18
+      ],
+      "enabled": true
+    },
+    {
+      "name": "pipe_roof",
+      "center": [
+        0,
+        18.5,
+        -1
+      ],
+      "size": [
+        16,
+        3,
+        18
+      ],
+      "enabled": true
+    },
+    {
+      "name": "pipe_side_-1",
+      "center": [
+        -8.5,
+        10,
+        -1
+      ],
+      "size": [
+        3,
+        14,
+        18
+      ],
+      "enabled": true
+    },
+    {
+      "name": "pipe_side_1",
+      "center": [
+        8.5,
+        10,
+        -1
+      ],
+      "size": [
+        3,
+        14,
+        18
+      ],
+      "enabled": true
+    },
+    {
+      "name": "soil_plug",
+      "center": [
+        0,
+        10,
+        -8
+      ],
+      "size": [
+        14,
+        14,
+        2
+      ],
+      "enabled": true
+    }
+  ],
+  "areas": [
+    {
+      "name": "travel_trigger",
+      "center": [
+        0,
+        9,
+        -9
+      ],
+      "size": [
+        12,
+        14,
+        6
+      ]
+    }
+  ],
+  "default_state": "blocked",
+  "events": {
+    "DigShake": [
+      {
+        "time": 0.18,
+        "event": "dig_dust",
+        "anchor": "entry"
+      }
+    ],
+    "Clear": [
+      {
+        "time": 1.2,
+        "event": "pipe_open",
+        "anchor": "entry",
+        "asset": "pipe_entrance_open"
+      }
+    ]
+  },
+  "state_assets": {
+    "blocked": "pipe_entrance_blocked",
+    "open": "pipe_entrance_open"
+  },
+  "work_required": 40,
+  "transport_captains": true,
+  "transport_pikmin": true,
+  "destination_id": null,
+  "bbmodel": "models/traversal/pipe_entrance_blocked.bbmodel",
+  "glb": "models/traversal/pipe_entrance_blocked.glb",
+  "texture_pixels_per_unit": 1,
+  "export_structure": "rigid_node_hierarchy",
+  "geometry_elements": 12,
+  "groups": 12,
+  "bounds": {
+    "min": [
+      -10,
+      0,
+      -10
+    ],
+    "max": [
+      10,
+      20,
+      8
+    ],
+    "size": [
+      20,
+      20,
+      18
+    ]
+  },
+  "animations": [
+    {
+      "name": "DigShake",
+      "length": 0.6,
+      "loop": true
+    },
+    {
+      "name": "Clear",
+      "length": 1.2,
+      "loop": false
+    }
+  ],
+  "anchors": {
+    "entry": {
+      "node": "anchor_entry",
+      "position": [
+        0,
+        3,
+        -11
+      ]
+    },
+    "travel_inside": {
+      "node": "anchor_travel_inside",
+      "position": [
+        0,
+        3,
+        3
+      ]
+    },
+    "exit": {
+      "node": "anchor_exit",
+      "position": [
+        0,
+        3,
+        -14
+      ]
+    },
+    "work_00": {
+      "node": "anchor_work_00",
+      "position": [
+        -7.5,
+        0,
+        -13
+      ]
+    },
+    "work_01": {
+      "node": "anchor_work_01",
+      "position": [
+        -4.5,
+        0,
+        -13
+      ]
+    },
+    "work_02": {
+      "node": "anchor_work_02",
+      "position": [
+        -1.5,
+        0,
+        -13
+      ]
+    },
+    "work_03": {
+      "node": "anchor_work_03",
+      "position": [
+        1.5,
+        0,
+        -13
+      ]
+    },
+    "work_04": {
+      "node": "anchor_work_04",
+      "position": [
+        4.5,
+        0,
+        -13
+      ]
+    },
+    "work_05": {
+      "node": "anchor_work_05",
+      "position": [
+        7.5,
+        0,
+        -13
+      ]
+    }
+  }
+}

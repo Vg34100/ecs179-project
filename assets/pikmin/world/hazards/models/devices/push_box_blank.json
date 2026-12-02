@@ -1,0 +1,190 @@
+{
+  "id": "push_box_blank",
+  "family": "box",
+  "category": "devices",
+  "number": null,
+  "required_strength": 10,
+  "label": "Pushable cardboard box / Blank label",
+  "style": "unit_square",
+  "colliders": [
+    {
+      "name": "box",
+      "center": [
+        0,
+        6,
+        0
+      ],
+      "size": [
+        20,
+        12,
+        16
+      ],
+      "enabled": true
+    }
+  ],
+  "areas": [],
+  "events": {
+    "Push": [
+      {
+        "time": 0.2,
+        "event": "push_start",
+        "anchor": "push_start"
+      },
+      {
+        "time": 2,
+        "event": "path_open",
+        "anchor": "push_end"
+      }
+    ],
+    "Nudge": []
+  },
+  "number_plate": {
+    "node": "number_plate",
+    "material": "push_box_blank_number",
+    "width": 16,
+    "height": 8,
+    "display_region": [
+      0,
+      0,
+      12,
+      7
+    ],
+    "font": "3x5",
+    "default": null
+  },
+  "push_distance": 18,
+  "moving_node": "push_body",
+  "bbmodel": "models/devices/push_box_blank.bbmodel",
+  "glb": "models/devices/push_box_blank.glb",
+  "texture_pixels_per_unit": 1,
+  "export_structure": "rigid_node_hierarchy",
+  "geometry_elements": 3,
+  "groups": 15,
+  "bounds": {
+    "min": [
+      -10,
+      0,
+      -8.024999618530273
+    ],
+    "max": [
+      10,
+      12.026000022888184,
+      8
+    ],
+    "size": [
+      20,
+      12.026000022888184,
+      16.024999618530273
+    ]
+  },
+  "animations": [
+    {
+      "name": "Push",
+      "length": 2,
+      "loop": false
+    },
+    {
+      "name": "Nudge",
+      "length": 0.6,
+      "loop": false
+    }
+  ],
+  "anchors": {
+    "work_00": {
+      "node": "anchor_work_00",
+      "position": [
+        -8.1,
+        0,
+        -11
+      ]
+    },
+    "work_01": {
+      "node": "anchor_work_01",
+      "position": [
+        -6.3,
+        0,
+        -11
+      ]
+    },
+    "work_02": {
+      "node": "anchor_work_02",
+      "position": [
+        -4.5,
+        0,
+        -11
+      ]
+    },
+    "work_03": {
+      "node": "anchor_work_03",
+      "position": [
+        -2.7,
+        0,
+        -11
+      ]
+    },
+    "work_04": {
+      "node": "anchor_work_04",
+      "position": [
+        -0.9000000000000004,
+        0,
+        -11
+      ]
+    },
+    "work_05": {
+      "node": "anchor_work_05",
+      "position": [
+        0.9000000000000004,
+        0,
+        -11
+      ]
+    },
+    "work_06": {
+      "node": "anchor_work_06",
+      "position": [
+        2.6999999999999993,
+        0,
+        -11
+      ]
+    },
+    "work_07": {
+      "node": "anchor_work_07",
+      "position": [
+        4.5,
+        0,
+        -11
+      ]
+    },
+    "work_08": {
+      "node": "anchor_work_08",
+      "position": [
+        6.300000000000001,
+        0,
+        -11
+      ]
+    },
+    "work_09": {
+      "node": "anchor_work_09",
+      "position": [
+        8.100000000000001,
+        0,
+        -11
+      ]
+    },
+    "push_start": {
+      "node": "anchor_push_start",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    "push_end": {
+      "node": "anchor_push_end",
+      "position": [
+        0,
+        0,
+        18
+      ]
+    }
+  }
+}

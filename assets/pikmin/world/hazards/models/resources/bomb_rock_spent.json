@@ -1,0 +1,57 @@
+{
+  "id": "bomb_rock_spent",
+  "family": "bomb",
+  "state": "spent",
+  "category": "resources",
+  "label": "Bomb rock / Spent",
+  "style": "unit_square",
+  "colliders": [],
+  "areas": [],
+  "default_state": "spent",
+  "events": {},
+  "spent": true,
+  "carry_weight": 1,
+  "max_carriers": 1,
+  "bbmodel": "models/resources/bomb_rock_spent.bbmodel",
+  "glb": "models/resources/bomb_rock_spent.glb",
+  "texture_pixels_per_unit": 1,
+  "export_structure": "rigid_node_hierarchy",
+  "geometry_elements": 4,
+  "groups": 4,
+  "bounds": {
+    "min": [
+      -4,
+      0,
+      -3
+    ],
+    "max": [
+      4,
+      2,
+      3
+    ],
+    "size": [
+      8,
+      2,
+      6
+    ]
+  },
+  "animations": [],
+  "anchors": {
+    "carry_center": {
+      "node": "anchor_carry_center",
+      "position": [
+        0,
+        2,
+        0
+      ]
+    },
+    "blast_center": {
+      "node": "anchor_blast_center",
+      "position": [
+        0,
+        2,
+        0
+      ]
+    }
+  }
+}

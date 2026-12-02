@@ -1,0 +1,166 @@
+{
+  "id": "poison_vent_active",
+  "family": "emitter",
+  "kind": "poison_vent",
+  "state": "active",
+  "category": "devices",
+  "label": "Poison vent / Active",
+  "element": "poison",
+  "required_type": "white",
+  "style": "unit_square",
+  "colliders": [
+    {
+      "name": "vent_base",
+      "center": [
+        0,
+        2,
+        0
+      ],
+      "size": [
+        10,
+        4,
+        8
+      ],
+      "enabled": true
+    }
+  ],
+  "areas": [
+    {
+      "name": "damage_zone",
+      "center": [
+        0,
+        8,
+        0
+      ],
+      "size": [
+        10,
+        12,
+        10
+      ]
+    }
+  ],
+  "default_state": "active",
+  "events": {
+    "Hit": [
+      {
+        "time": 0.135,
+        "event": "hazard_hit",
+        "anchor": "work_target"
+      }
+    ],
+    "Pulse": [
+      {
+        "time": 0.12,
+        "event": "damage_tick",
+        "anchor": "emission",
+        "element": "poison"
+      }
+    ],
+    "Suppress": [
+      {
+        "time": 0.56,
+        "event": "hazard_off",
+        "anchor": "emission"
+      }
+    ]
+  },
+  "damage_enabled": true,
+  "effect_nodes": [
+    "hazard_fx"
+  ],
+  "state_assets": {
+    "active": "poison_vent_active",
+    "off": "poison_vent_off",
+    "broken": "poison_vent_broken"
+  },
+  "bbmodel": "models/devices/poison_vent_active.bbmodel",
+  "glb": "models/devices/poison_vent_active.glb",
+  "texture_pixels_per_unit": 1,
+  "export_structure": "rigid_node_hierarchy",
+  "geometry_elements": 9,
+  "groups": 9,
+  "bounds": {
+    "min": [
+      -6,
+      0,
+      -5
+    ],
+    "max": [
+      6,
+      16,
+      5
+    ],
+    "size": [
+      12,
+      16,
+      10
+    ]
+  },
+  "animations": [
+    {
+      "name": "Hit",
+      "length": 0.45,
+      "loop": false
+    },
+    {
+      "name": "Pulse",
+      "length": 1.2,
+      "loop": true
+    },
+    {
+      "name": "Suppress",
+      "length": 0.7,
+      "loop": false
+    }
+  ],
+  "anchors": {
+    "emission": {
+      "node": "anchor_emission",
+      "position": [
+        0,
+        5.1,
+        0
+      ]
+    },
+    "work_target": {
+      "node": "anchor_work_target",
+      "position": [
+        0,
+        4,
+        -4
+      ]
+    },
+    "work_00": {
+      "node": "anchor_work_00",
+      "position": [
+        -3.75,
+        0,
+        -7
+      ]
+    },
+    "work_01": {
+      "node": "anchor_work_01",
+      "position": [
+        -1.25,
+        0,
+        -7
+      ]
+    },
+    "work_02": {
+      "node": "anchor_work_02",
+      "position": [
+        1.25,
+        0,
+        -7
+      ]
+    },
+    "work_03": {
+      "node": "anchor_work_03",
+      "position": [
+        3.75,
+        0,
+        -7
+      ]
+    }
+  }
+}
