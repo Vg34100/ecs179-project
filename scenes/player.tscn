@@ -2,9 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cp33waubyqpfw" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://kctp4bpejphj" path="res://assets/pikmin/models/olimar/olimar.glb" id="2_olimar"]
-
-[ext_resource type="Script" path="res://scripts/player/player_aim.gd" id="3_aim"]
-[ext_resource type="Script" path="res://scripts/player/player_squad.gd" id="4_squad"]
+[ext_resource type="Script" uid="uid://dpsd48ls4jbpp" path="res://scripts/player/player_aim.gd" id="3_aim"]
+[ext_resource type="Script" uid="uid://bsskc8855lek4" path="res://scripts/player/player_squad.gd" id="4_squad"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_player"]
 radius = 0.3
@@ -64,7 +63,7 @@ offset_right = 700.0
 offset_bottom = 147.0
 text = "Move + aim: left stick / WASD | Camera: right stick / mouse
 Throw: A / Space / left click | Type: LB/RB / Z/C
-Whistle: hold B / Q / right click | Dismiss: X / E | Quit: Esc"
+Whistle: hold B / Q / right click | Dismiss: X / E | Pause: Esc"
 
 [node name="WhistleRadius" type="MeshInstance3D" parent="." unique_id=993947574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
@@ -81,8 +80,8 @@ top_level = true
 material_override = SubResource("Material_aim")
 cast_shadow = 0
 
-[node name="Aim" type="Node" parent="."]
+[node name="Aim" type="Node" parent="." unique_id=715420009]
 script = ExtResource("3_aim")
 
-[node name="Squad" type="Node" parent="."]
+[node name="Squad" type="Node" parent="." unique_id=459680662]
 script = ExtResource("4_squad")
