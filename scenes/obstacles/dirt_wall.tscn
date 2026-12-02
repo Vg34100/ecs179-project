@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/obstacles/obstacle.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/pikmin/world/hazards/models/walls/dirt_wall_broken.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://assets/pikmin/world/hazards/models/walls/dirt_wall_one_third.glb" id="3_model"]
+[ext_resource type="PackedScene" path="res://assets/pikmin/world/hazards/models/walls/dirt_wall_two_thirds.glb" id="4_model"]
+[ext_resource type="PackedScene" path="res://assets/pikmin/world/hazards/models/walls/dirt_wall_full.glb" id="5_model"]
+
+[sub_resource type="BoxShape3D" id="Shape_passage"]
+size = Vector3(2.8, 1.9, 0.6)
+
+[node name="DirtWall" type="StaticBody3D" groups=["obstacles"]]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_script")
+required_type = -1
+max_health = 60
+stages = Array[PackedScene]([ExtResource("2_model"), ExtResource("3_model"), ExtResource("4_model"), ExtResource("5_model")])
+
+[node name="Passage" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.95, 0)
+shape = SubResource("Shape_passage")
+
+[node name="Visuals" type="Node3D" parent="."]
+scale = Vector3(0.1, 0.1, 0.1)
+
+[node name="Model" parent="Visuals" instance=ExtResource("5_model")]
+
+[node name="WorkPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0.9)
+
+[node name="Progress" type="Label3D" parent="."]
+position = Vector3(0, 2.4, 0)
+billboard = 1
+font_size = 32
+pixel_size = 0.006
+text = "DirtWall"
