@@ -6,7 +6,7 @@ enum Type { RED, YELLOW, BLUE }
 # just the color for now. each type uses the same movement and combat.
 @export var pikmin_type: Type = Type.RED
 
-enum State { IDLE, FOLLOWING, THROWN, ATTACKING, LATCHED, MOVING_TO_CARRY, CARRYING }
+enum State { IDLE, FOLLOWING, THROWN, ATTACKING, LATCHED, MOVING_TO_CARRY, CARRYING, WORKING }
 
 @export var jump_velocity: float = 4.5
 @export var move_speed: float = 8.0
@@ -35,6 +35,7 @@ var is_catching_up: bool = false
 var follow_timer: float = 0.0
 var jump_timer: float = -1.0
 
+@onready var working: PikminWorking = $Working
 @onready var carrying: PikminCarrying = $Carrying
 @onready var model: Node3D = $Model
 @onready var animation_player: AnimationPlayer = $Model/Visual/AnimationPlayer
@@ -50,6 +51,7 @@ func _physics_process(delta: float) -> void:
 	carrying.update(delta)
 	if state != State.FOLLOWING:
 		jump_timer = -1.0
+	working.update(delta)
 	if state == State.CARRYING:
 		update_animation()
 		return
@@ -74,6 +76,8 @@ func _physics_process(delta: float) -> void:
 			desired_velocity = get_attack_velocity(delta)
 		if state == State.MOVING_TO_CARRY:
 			desired_velocity = carrying.get_velocity()
+		if state == State.WORKING:
+			desired_velocity = working.get_velocity(delta)
 
 		velocity.x = move_toward(velocity.x, desired_velocity.x, acceleration * delta)
 		velocity.z = move_toward(velocity.z, desired_velocity.z, acceleration * delta)
@@ -107,11 +111,12 @@ func _physics_process(delta: float) -> void:
 	if state == State.THROWN and is_on_floor():
 		if not landing_sound_played:
 			GameAudio.play_at(&"landing", global_position)
-		var enemy := find_nearby_enemy() if latch_allowed else null
-		if enemy != null:
-			start_attacking(enemy)
-		else:
-			stop_following()
+		if not working.start_landing_work():
+			var enemy := find_nearby_enemy() if latch_allowed else null
+			if enemy != null:
+				start_attacking(enemy)
+			else:
+				stop_following()
 	update_animation()
 
 
@@ -166,6 +171,7 @@ func get_separation_velocity() -> Vector3:
 
 
 func follow(target: Node3D, offset: Vector3) -> void:
+	working.cancel()
 	carrying.cancel()
 	if state in [State.ATTACKING, State.LATCHED]:
 		detach_from_enemy()
@@ -180,6 +186,7 @@ func follow(target: Node3D, offset: Vector3) -> void:
 
 func stop_following() -> void:
 	jump_timer = -1.0
+	working.cancel()
 	carrying.cancel()
 	follow_target = null
 	state = State.IDLE
@@ -198,7 +205,7 @@ func update_animation() -> void:
 	var animation := "Walk" if horizontal_velocity.length() > 0.15 else "Idle"
 	if state == State.CARRYING:
 		animation = "Carry"
-	if state == State.LATCHED or (state == State.ATTACKING and animation == "Idle"):
+	if state == State.LATCHED or (state in [State.ATTACKING, State.WORKING] and animation == "Idle"):
 		animation = "Attack"
 	if animation_player.current_animation != animation:
 		animation_player.play(animation, 0.1, 4.0 if animation == "Walk" else 1.0)
@@ -206,6 +213,7 @@ func update_animation() -> void:
 
 func launch(throw_velocity: Vector3, allow_latch: bool = true) -> void:
 	jump_timer = -1.0
+	working.cancel()
 	carrying.cancel()
 	detach_from_enemy()
 	latch_allowed = allow_latch
@@ -235,6 +243,7 @@ func find_nearby_enemy() -> Enemy:
 
 func start_attacking(enemy: Enemy) -> void:
 	jump_timer = -1.0
+	working.cancel()
 	carrying.cancel()
 	detach_from_enemy()
 	follow_target = null
@@ -267,6 +276,7 @@ func attack(delta: float) -> void:
 
 func attach_to_enemy(enemy: Enemy, slot: Node3D) -> void:
 	jump_timer = -1.0
+	working.cancel()
 	carrying.cancel()
 	attack_target = enemy
 	follow_target = null
@@ -299,12 +309,13 @@ func detach_from_enemy() -> void:
 func can_be_bitten() -> bool:
 	return not is_queued_for_deletion() and state in [
 		State.IDLE, State.FOLLOWING, State.ATTACKING,
-		State.MOVING_TO_CARRY, State.CARRYING,
+		State.MOVING_TO_CARRY, State.CARRYING, State.WORKING,
 	]
 
 
 func get_bitten() -> void:
 	GameAudio.play_at(&"death", global_position)
+	working.cancel()
 	carrying.cancel()
 	detach_from_enemy()
 	queue_free()

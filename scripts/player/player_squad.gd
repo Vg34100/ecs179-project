@@ -33,7 +33,7 @@ func remove_deleted_members() -> void:
 func add_to_squad(pikmin: Pikmin) -> void:
 	if squad.has(pikmin) or pikmin.state not in [
 		Pikmin.State.IDLE, Pikmin.State.ATTACKING, Pikmin.State.LATCHED,
-		Pikmin.State.MOVING_TO_CARRY, Pikmin.State.CARRYING,
+		Pikmin.State.MOVING_TO_CARRY, Pikmin.State.CARRYING, Pikmin.State.WORKING,
 	]:
 		return
 	squad.append(pikmin)
@@ -110,6 +110,8 @@ func throw_selected() -> void:
 	pikmin.launch(aim.get_throw_velocity())
 	if is_instance_valid(aim.aim_enemy):
 		pikmin.guide_to(aim.aim_enemy, aim.throw_time)
+	elif is_instance_valid(aim.aim_obstacle):
+		pikmin.working.requested = aim.aim_obstacle
 
 
 func get_selected_pikmin() -> Pikmin:
