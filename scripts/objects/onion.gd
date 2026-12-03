@@ -14,6 +14,7 @@ const PIKMIN_SCENES = {
 
 var spawn_index: int = 0
 
+@onready var storage: OnionStorage = $Storage
 @onready var animation_player: AnimationPlayer = $Visual/AnimationPlayer
 
 
@@ -55,12 +56,16 @@ func choose_type(crew: Array[Pikmin]) -> Pikmin.Type:
 
 func produce_pikmin(pikmin_type: Pikmin.Type, amount: int) -> void:
 	for index in range(maxi(0, amount)):
-		var pikmin: Pikmin = PIKMIN_SCENES[pikmin_type].instantiate()
-		# spread each delivery around the onion instead of making one pile.
-		var angle := spawn_index * 2.4
-		var radius := 1.8 + 0.35 * (spawn_index % 3)
-		var offset := Vector3(cos(angle), 0.0, sin(angle)) * radius
-		spawn_index += 1
-		get_tree().current_scene.add_child(pikmin)
-		pikmin.global_position = $CollectionPoint.global_position + offset + Vector3.UP * 0.1
-		# ready to whistle for now. seed landing and plucking can go here later.
+		spawn_pikmin(pikmin_type)
+
+
+func spawn_pikmin(pikmin_type: Pikmin.Type) -> Pikmin:
+	var pikmin: Pikmin = PIKMIN_SCENES[pikmin_type].instantiate()
+	# instant leaf pikmin for now. seed flight and plucking can go here later.
+	var angle := spawn_index * 2.4
+	var radius := 1.8 + 0.35 * (spawn_index % 3)
+	spawn_index += 1
+	var offset := Vector3(cos(angle), 0.0, sin(angle)) * radius
+	get_tree().current_scene.add_child(pikmin)
+	pikmin.global_position = $CollectionPoint.global_position + offset + Vector3.UP * 0.1
+	return pikmin
