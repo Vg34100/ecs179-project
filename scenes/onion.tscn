@@ -5,6 +5,8 @@
 
 [ext_resource type="Script" path="res://scripts/objects/onion_storage.gd" id="3_storage"]
 
+[ext_resource type="PackedScene" path="res://scenes/onion_menu.tscn" id="4_menu"]
+
 [sub_resource type="StandardMaterial3D" id="Material_ring"]
 shading_mode = 0
 albedo_color = Color(0.3, 1, 0.4, 1)
@@ -29,3 +31,5 @@ mesh = SubResource("Mesh_ring")
 
 [node name="Storage" type="Node" parent="."]
 script = ExtResource("3_storage")
+
+[node name="Menu" parent="." instance=ExtResource("4_menu")]
