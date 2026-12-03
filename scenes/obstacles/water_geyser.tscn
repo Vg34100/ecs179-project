@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/obstacles/hazard.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/pikmin/world/hazards/models/devices/water_geyser_broken.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://assets/pikmin/world/hazards/models/devices/water_geyser_active.glb" id="3_model"]
+[ext_resource type="PackedScene" path="res://assets/pikmin/world/hazards/models/devices/water_geyser_off.glb" id="4_model"]
+[ext_resource type="PackedScene" path="res://assets/pikmin/world/hazards/models/devices/water_geyser_active.glb" id="5_model"]
+
+[sub_resource type="BoxShape3D" id="Shape_passage"]
+size = Vector3(1, 0.4, 0.8)
+
+[sub_resource type="BoxShape3D" id="Shape_danger"]
+size = Vector3(1.6, 1.4, 1.6)
+
+[node name="WaterGeyser" type="StaticBody3D" groups=["obstacles"]]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_script")
+required_type = 2
+max_health = 30
+effect = 2
+active_model = ExtResource("3_model")
+inactive_model = ExtResource("4_model")
+stages = Array[PackedScene]([ExtResource("2_model"), ExtResource("3_model"), ExtResource("4_model"), ExtResource("5_model")])
+
+[node name="Passage" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.2, 0)
+shape = SubResource("Shape_passage")
+disabled = true
+
+[node name="Visuals" type="Node3D" parent="."]
+position = Vector3(0, -0.4, 0)
+scale = Vector3(0.1, 0.1, 0.1)
+
+[node name="Model" parent="Visuals" instance=ExtResource("4_model")]
+
+[node name="WorkPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Progress" type="Label3D" parent="."]
+position = Vector3(0, 1.6, 0)
+billboard = 1
+font_size = 32
+pixel_size = 0.006
+text = "WaterGeyser"
+
+[node name="Danger" type="Area3D" parent="."]
+position = Vector3(0, 0.5, 0)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Danger"]
+shape = SubResource("Shape_danger")
