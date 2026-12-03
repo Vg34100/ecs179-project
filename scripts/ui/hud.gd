@@ -80,7 +80,12 @@ func update_squad_info() -> void:
 		return
 	var on_field := get_tree().get_nodes_in_group("pikmin").size()
 	squad_label.text = str(squad.squad.size())
-	field_label.text = "in squad\n%d on field" % on_field
+	var onion := get_tree().get_first_node_in_group("onions")
+	if onion != null:
+		var storage: OnionStorage = onion.get_node("Storage")
+		field_label.text = "in squad\n%d / %d on field" % [on_field, storage.field_limit]
+	else:
+		field_label.text = "in squad\n%d on field" % on_field
 	
 	var selected := squad.selected_type
 	var count := squad.count_type(selected)

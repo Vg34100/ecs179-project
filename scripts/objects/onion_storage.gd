@@ -1,6 +1,9 @@
 class_name OnionStorage
 extends Node
 
+@export var field_limit: int = 20
+@export var maximum_limit: int = 100
+
 var stored: Dictionary = {}
 @onready var onion: Node3D = get_parent()
 
@@ -49,9 +52,22 @@ func deposit(squad: PlayerSquad, pikmin_type: int, amount: int) -> int:
 func withdraw(squad: PlayerSquad, pikmin_type: int, amount: int) -> int:
 	if not can_interact(squad) or not is_unlocked(pikmin_type) or amount <= 0:
 		return 0
-	var moved := mini(amount, count_stored(pikmin_type))
+	var moved := mini(mini(amount, count_stored(pikmin_type)), room_left())
 	for index in range(moved):
 		var pikmin: Pikmin = onion.call("spawn_pikmin", pikmin_type)
 		squad.add_to_squad(pikmin)
 	stored[pikmin_type] = count_stored(pikmin_type) - moved
 	return moved
+
+
+func room_left() -> int:
+	# counting the whole group includes workers, riders and airborne pikmin.
+	return maxi(0, field_limit - count_field())
+
+
+func receive_food(pikmin_type: int, amount: int) -> void:
+	var outside := mini(maxi(0, amount), room_left())
+	for index in range(outside):
+		onion.call("spawn_pikmin", pikmin_type)
+	# overflow stays in the onion instead of silently losing the reward.
+	stored[pikmin_type] = count_stored(pikmin_type) + maxi(0, amount - outside)

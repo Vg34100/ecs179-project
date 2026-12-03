@@ -55,8 +55,7 @@ func choose_type(crew: Array[Pikmin]) -> Pikmin.Type:
 
 
 func produce_pikmin(pikmin_type: Pikmin.Type, amount: int) -> void:
-	for index in range(maxi(0, amount)):
-		spawn_pikmin(pikmin_type)
+	storage.receive_food(pikmin_type, amount)
 
 
 func spawn_pikmin(pikmin_type: Pikmin.Type) -> Pikmin:

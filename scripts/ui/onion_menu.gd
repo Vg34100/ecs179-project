@@ -69,8 +69,8 @@ func open_menu() -> void:
 
 
 func update_counts() -> void:
-	counts.text = "Stored: Red %d | Yellow %d | Blue %d\nOn field: %d" % [
-		storage.count_stored(0), storage.count_stored(1), storage.count_stored(2), storage.count_field()
+	counts.text = "Stored: Red %d | Yellow %d | Blue %d\nOn field: %d / %d" % [
+		storage.count_stored(0), storage.count_stored(1), storage.count_stored(2), storage.count_field(), storage.field_limit
 	]
 
 
