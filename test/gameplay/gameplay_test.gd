@@ -1,0 +1,205 @@
+extends "res://test/support/gameplay_fixture.gd"
+
+
+func test_q_whistle_recruits_and_releasing_hides_ring() -> void:
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_Q
+	key.keycode = KEY_Q
+	await _check_whistle(key)
+
+
+func test_controller_b_whistles() -> void:
+	var button := InputEventJoypadButton.new()
+	button.button_index = JOY_BUTTON_B
+	await _check_whistle(button)
+
+
+func test_right_mouse_button_whistles() -> void:
+	var button := InputEventMouseButton.new()
+	button.button_index = MOUSE_BUTTON_RIGHT
+	await _check_whistle(button)
+
+
+func _check_whistle(event: InputEvent) -> void:
+	var members := get_tree().get_nodes_in_group("pikmin")
+	for index in range(members.size()):
+		members[index].global_position = player.global_position + Vector3((index % 3 - 1) * 0.5, 0.05, floori(index / 3.0) * 0.5)
+	aim.aim_offset = Vector3(0, 0, -3)
+	aim.update_aim(Vector3.ZERO, 0.016)
+	press(event)
+	assert_bool(Input.is_action_pressed("whistle")).is_true()
+	for tick in range(60):
+		squad.update_whistle(1.0 / 60.0)
+		await frames(1)
+	assert_int(squad.squad.size()).is_equal(members.size())
+	release(event)
+	squad.update_whistle(0.016)
+	assert_bool(player.get_node("WhistleRadius").visible).is_false()
+
+
+func test_camera_rotation_does_not_steer_reticle() -> void:
+	var offset := aim.aim_offset
+	player.rotate_camera(Vector2(0.4, 0))
+	aim.update_aim(Vector3.ZERO, 0.016)
+	assert_vector(aim.aim_offset).is_equal(offset)
+
+
+func test_switching_type_selects_a_pikmin_of_that_color() -> void:
+	recruit_all()
+	squad.cycle_type(1)
+	assert_int(squad.selected_type).is_equal(Pikmin.Type.YELLOW)
+	assert_int(squad.get_selected_pikmin().pikmin_type).is_equal(Pikmin.Type.YELLOW)
+
+
+func test_free_throw_lands_on_ground() -> void:
+	var chosen := member()
+	squad.add_to_squad(chosen)
+	aim.aim_enemy = null
+	aim.aim_obstacle = null
+	aim.aim_target = player.global_position + Vector3(0, 0, 3)
+	squad.throw_selected()
+	assert_int(chosen.state).is_equal(Pikmin.State.THROWN)
+	await frames(100)
+	assert_int(chosen.state).is_not_equal(Pikmin.State.THROWN)
+	assert_float(chosen.global_position.y).is_greater(-0.2)
+
+
+func test_guided_throw_latches_and_attacks_a_moving_bulborb() -> void:
+	var enemy := _make_enemy()
+	player.global_position = Vector3(7, 0.01, 7)
+	var chosen := member()
+	squad.add_to_squad(chosen)
+	aim.aim_offset = Vector3(0, 0, -4)
+	aim.update_aim(Vector3.ZERO, 0.016)
+	assert_object(aim.aim_enemy).is_same(enemy)
+	squad.throw_selected()
+	await frames(12)
+	enemy.global_position.x += 0.7
+	await frames(20)
+	enemy.global_position.x += 0.7
+	await frames(40)
+	assert_int(chosen.state).is_equal(Pikmin.State.LATCHED)
+	assert_vector(chosen.global_basis.get_scale()).is_equal_approx(Vector3.ONE, Vector3.ONE * 0.001)
+	# the large enemy takes attack damage, not an initial landing hit.
+	assert_int(enemy.health).is_equal(enemy.max_health)
+	await frames(55)
+	assert_int(enemy.health).is_less(enemy.max_health)
+
+
+func test_whistle_detaches_a_rider() -> void:
+	var enemy := _make_enemy()
+	var chosen := member()
+	chosen.attach_to_enemy(enemy, enemy.back_slots[0])
+	recall(chosen)
+	assert_int(chosen.state).is_equal(Pikmin.State.FOLLOWING)
+	assert_object(chosen.get_parent()).is_same(world)
+	assert_vector(chosen.scale).is_equal(Vector3.ONE)
+
+
+func test_one_carrier_cannot_move_a_two_pikmin_treasure() -> void:
+	var item := _make_treasure()
+	_assign_carrier(member(), item, 0)
+	await frames(10)
+	var waiting := item.global_position
+	await frames(30)
+	assert_int(item.get_crew().size()).is_equal(1)
+	assert_float(item.global_position.distance_to(waiting)).is_less(0.04)
+
+
+func test_an_approaching_reservation_does_not_count_as_strength() -> void:
+	var item := _make_treasure()
+	_assign_carrier(member(), item, 0)
+	await frames(10)
+	var second := member(Pikmin.Type.YELLOW)
+	second.global_position = item.global_position + Vector3(1.5, 0, 0)
+	second.carrying.find_work()
+	assert_object(second.carrying.target).is_same(item)
+	assert_int(item.get_crew().size()).is_equal(1)
+
+
+func test_two_carriers_move_the_treasure() -> void:
+	var item := _make_treasure()
+	_assign_carrier(member(), item, 0)
+	_assign_carrier(member(Pikmin.Type.YELLOW), item, 1)
+	var start := item.global_position
+	await frames(60)
+	assert_int(item.get_crew().size()).is_equal(2)
+	assert_float(item.global_position.distance_to(start)).is_greater(0.3)
+
+
+func test_recalling_carriers_clears_assignments_and_stops_treasure() -> void:
+	var item := _make_treasure()
+	var one := member()
+	_assign_carrier(one, item, 0)
+	_assign_carrier(member(Pikmin.Type.YELLOW), item, 1)
+	await frames(20)
+	recall(one)
+	await frames(2)
+	var stopped := item.global_position
+	await frames(20)
+	assert_float(item.global_position.distance_to(stopped)).is_less(0.04)
+	assert_bool(item.has_space()).is_true()
+	assert_object(one.carrying.target).is_null()
+
+
+func test_delivery_rewards_once_and_keeps_carriers_alive() -> void:
+	var item := _make_treasure()
+	item.global_position = world.get_node("Ship/CollectionPoint").global_position - Vector3(1.3, 0, 0)
+	var one := member()
+	var two := member(Pikmin.Type.YELLOW)
+	_assign_carrier(one, item, 0)
+	_assign_carrier(two, item, 1)
+	await frames(90)
+	assert_bool(is_instance_valid(item)).is_false()
+	assert_object(one.get_parent()).is_same(world)
+	assert_object(two.get_parent()).is_same(world)
+	assert_int(world.get_node("HUD").treasure_count).is_equal(1)
+	await frames(20)
+	assert_int(world.get_node("HUD").treasure_count).is_equal(1)
+
+
+func test_food_delivery_produces_the_carriers_color() -> void:
+	var onion := world.get_node("Onion")
+	var food: Carryable = load("res://scenes/food.tscn").instantiate()
+	world.add_child(food)
+	food.global_position = onion.global_position + Vector3(1.1, 0.05, 0)
+	var before := get_tree().get_nodes_in_group("pikmin").size()
+	_assign_carrier(member(Pikmin.Type.BLUE), food, 0)
+	await frames(90)
+	assert_bool(is_instance_valid(food)).is_false()
+	var blues := 0
+	for pikmin in get_tree().get_nodes_in_group("pikmin"):
+		if pikmin.pikmin_type == Pikmin.Type.BLUE:
+			blues += 1
+	assert_int(get_tree().get_nodes_in_group("pikmin").size()).is_equal(before + 3)
+	assert_int(blues).is_equal(5)
+
+
+func test_main_level_keeps_its_original_layout() -> void:
+	var original: Node3D = auto_free(load("res://scenes/world.tscn").instantiate())
+	assert_bool(original.has_node("DirtWall")).is_false()
+	assert_bool(original.has_node("Flarlic")).is_false()
+	assert_vector(original.get_node("Floor").mesh.size).is_equal(Vector2(28, 24))
+	assert_vector(original.get_node("Treasure").position).is_equal(Vector3(4, 0.05, 1))
+
+
+func _make_enemy() -> Enemy:
+	var enemy: Enemy = load("res://scenes/bulborb.tscn").instantiate()
+	world.add_child(enemy)
+	enemy.set_physics_process(false)
+	enemy.global_position = Vector3(7, 0.01, 3)
+	return enemy
+
+
+func _make_treasure() -> Carryable:
+	var item: Carryable = load("res://scenes/treasure.tscn").instantiate()
+	item.required_carriers = 2
+	item.max_carriers = 2
+	world.add_child(item)
+	item.global_position = Vector3(7, 0.05, 2)
+	return item
+
+
+func _assign_carrier(pikmin: Pikmin, item: Carryable, slot: int) -> void:
+	pikmin.global_position = item.get_slot_position(slot)
+	pikmin.carrying.find_work()

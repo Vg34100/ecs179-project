@@ -28,7 +28,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_git/plugin.cfg", "res://addons/godot_mcp/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_git/plugin.cfg", "res://addons/godot_mcp/plugin.cfg", "res://addons/gdUnit4/plugin.cfg")
 
 [godot_mcp]
 
