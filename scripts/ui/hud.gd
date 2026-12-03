@@ -1,8 +1,8 @@
 extends CanvasLayer
-# Shows the day timer, squad count, and selected Pikmin type
-# Checks the squad every frame, so the player code doesn't have to change
+# Shows the day timer, squad count, selected Pikmin type, and treasure.
+# Checks the squad every frame, so the player code doesn't have to change.
 
-@export var day_length: float = 300.0 # seconds in one day
+@export var day_length: float = 300.0 # seconds in one day.
 
 const TYPE_COLORS = {
 	Pikmin.Type.RED: Color("#ef2b30"),
@@ -13,6 +13,8 @@ const TYPE_COLORS = {
 var time_left: float = 0.0
 var squad: PlayerSquad
 var day_over: bool = false
+var treasure_count: int = 0
+var treasure_total: int = 0
 
 @onready var day_bar: ProgressBar = %DayBar
 @onready var time_label: Label = %TimeLabel
@@ -23,6 +25,7 @@ var day_over: bool = false
 @onready var day_end_screen: Control = %DayEndScreen
 @onready var day_end_summary: Label = %DayEndSummary
 @onready var play_again_button: Button = %PlayAgainButton
+@onready var treasure_label: Label = %TreasureLabel
 
 
 func _ready() -> void:
@@ -33,6 +36,12 @@ func _ready() -> void:
 		squad = player.get_node("Squad")
 	day_end_screen.hide()
 	play_again_button.pressed.connect(play_again)
+	treasure_total = count_treasure()
+	# Connect to the ship's signal so it updates when treasure arrives.
+	for point in get_tree().get_nodes_in_group("delivery_points"):
+		if point.has_signal("treasure_collected"):
+			point.connect("treasure_collected", on_treasure_collected)
+	update_treasure_label()
 
 
 func _process(delta: float) -> void:
@@ -68,7 +77,7 @@ func update_squad_info() -> void:
 func end_day() -> void:
 	day_over = true
 	var total := get_tree().get_nodes_in_group("pikmin").size()
-	day_end_summary.text = "You finished the day with %d Pikmin." % total
+	day_end_summary.text = "Treasure: %d / %d\nPikmin: %d" % [treasure_count, treasure_total, total]
 	day_end_screen.show()
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -78,3 +87,20 @@ func end_day() -> void:
 func play_again() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+
+func count_treasure() -> int:
+	var total := 0
+	for item in get_tree().get_nodes_in_group("carryables"):
+		if item.kind == Carryable.Kind.TREASURE:
+			total += 1
+	return total
+
+
+func on_treasure_collected() -> void:
+	treasure_count += 1
+	update_treasure_label()
+
+
+func update_treasure_label() -> void:
+	treasure_label.text = "Treasure: %d / %d" % [treasure_count, treasure_total]

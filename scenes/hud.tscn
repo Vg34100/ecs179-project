@@ -109,6 +109,15 @@ offset_bottom = 43.0
 theme_override_font_sizes/font_size = 14
 text = "Esc: Pause / Controls"
 
+[node name="TreasureLabel" type="Label" parent="." unique_id=89166583]
+unique_name_in_owner = true
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 148.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 20
+text = "Treasure: 0/0"
+
 [node name="DayEndScreen" type="Control" parent="." unique_id=349643182]
 unique_name_in_owner = true
 process_mode = 3

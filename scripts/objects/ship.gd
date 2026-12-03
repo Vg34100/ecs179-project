@@ -1,5 +1,7 @@
 extends Node3D
 
+signal treasure_collected
+
 @export var collection_radius: float = 0.8
 
 @onready var animation_player: AnimationPlayer = $Visual/AnimationPlayer
@@ -19,4 +21,5 @@ func receive(item: Carryable, _crew: Array[Pikmin]) -> bool:
 	# just collecting it for now. scoring or saving can be added here later.
 	animation_player.play("CaptureTreasure")
 	animation_player.queue("Idle")
+	treasure_collected.emit()
 	return true
