@@ -22,31 +22,67 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=575254362]
+[node name="MainPanel" type="PanelContainer" parent="CenterContainer" unique_id=575254362]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=404586199]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MainPanel" unique_id=404586199]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=553690191]
+[node name="Label" type="Label" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=553690191]
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
 text = "Paused"
 horizontal_alignment = 1
 
-[node name="ResumeButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=998435931]
+[node name="ResumeButton" type="Button" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=998435931]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Resume"
 
-[node name="RestartButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1659129033]
+[node name="RestartButton" type="Button" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=1659129033]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Restart"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=432625391]
+[node name="ControlsButton" type="Button" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=222572517]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Controls"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=432625391]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Quit"
+
+[node name="ControlsPanel" type="PanelContainer" parent="CenterContainer" unique_id=1133657327]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/ControlsPanel" unique_id=931758116]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="CenterContainer/ControlsPanel/VBoxContainer" unique_id=647925260]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Controls"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="CenterContainer/ControlsPanel/VBoxContainer" unique_id=941605385]
+layout_mode = 2
+text = "Move: WASD / left stick
+Camera: mouse / right stick
+Throw: left click / Space / A
+Whistle: hold right click / Q / B
+Dismiss: E / X
+Switch type: Z / C / LB / RB
+Pause: Esc"
+
+[node name="BackButton" type="Button" parent="CenterContainer/ControlsPanel/VBoxContainer" unique_id=853880213]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
