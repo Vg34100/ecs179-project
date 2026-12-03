@@ -18,6 +18,8 @@ Start opens the original main level. Obstacle test opens `scenes/test_level.tscn
 
 The automated tests load the test arena when it exists, otherwise the original level. They hold unrelated enemies still and check rules, not how nice movement feels. The reports record actual run results; commit dates are separately assigned dates.
 
+The integration suite checks shared audio, jump controls, job interruption and campaign/test-level transitions. Space / L3 jumps; left click / A throws.
+
 Before merging, try these in the editor:
 
 1. Choose Obstacle test, recall the squad, switch colors and throw at each obstacle. All colors try work. Only yellow damages the electric gate; any color can damage a geyser, but vulnerable colors panic during an active burst.

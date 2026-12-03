@@ -3,6 +3,7 @@ extends CanvasLayer
 # Checks the squad every frame, so the player code doesn't have to change.
 
 @export var day_number: int = 1
+@export var allow_day_advance: bool = true
 @export var day_length: float = 300.0 # seconds in one day.
 @export var warning_time: float = 30.0 # seconds left when timer starts flashing. 
 
@@ -93,7 +94,7 @@ func end_day(won: bool = false) -> void:
 	if day_over:
 		return
 	day_over = true
-	advance_to_next_day = won and day_number == 1
+	advance_to_next_day = won and day_number == 1 and allow_day_advance
 	play_again_button.text = "Next Day" if advance_to_next_day else "Play Again"
 	var total := get_tree().get_nodes_in_group("pikmin").size()
 	if won:

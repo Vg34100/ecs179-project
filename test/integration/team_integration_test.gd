@@ -108,3 +108,13 @@ func test_title_keeps_the_campaign_day_two_entry() -> void:
 	add_child(title)
 	var button: Button = title.get_node("%DayTwoButton")
 	assert_bool(button.pressed.is_connected(Callable(title, "start_day_two"))).is_true()
+
+
+func test_winning_the_test_arena_does_not_enter_the_campaign() -> void:
+	var hud := world.get_node("HUD")
+	hud.end_day(true)
+	assert_bool(hud.advance_to_next_day).is_false()
+	hud.play_again()
+	await frames(5)
+	use_world(get_tree().current_scene)
+	assert_str(world.scene_file_path).is_equal("res://scenes/test_level.tscn")

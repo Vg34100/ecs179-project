@@ -53,3 +53,8 @@ text = "Practice Day 2"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Quit"
+
+[node name="TestButton" type="Button" parent="CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Obstacle test"
