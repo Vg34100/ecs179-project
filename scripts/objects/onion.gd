@@ -23,12 +23,14 @@ func _ready() -> void:
 
 
 func accepts(kind: Carryable.Kind) -> bool:
-	return kind == Carryable.Kind.FOOD and not supported_types.is_empty()
+	return kind == Carryable.Kind.UPGRADE or (kind == Carryable.Kind.FOOD and not supported_types.is_empty())
 
 
 func receive(item: Carryable, crew: Array[Pikmin]) -> bool:
 	if not accepts(item.kind):
 		return false
+	if item.kind == Carryable.Kind.UPGRADE:
+		return receive_upgrade(item as OnionPickup)
 	produce_pikmin(choose_type(crew), item.seed_yield)
 	animation_player.clear_queue()
 	animation_player.play("ReceiveFood")
@@ -68,3 +70,14 @@ func spawn_pikmin(pikmin_type: Pikmin.Type) -> Pikmin:
 	get_tree().current_scene.add_child(pikmin)
 	pikmin.global_position = $CollectionPoint.global_position + offset + Vector3.UP * 0.1
 	return pikmin
+
+
+func receive_upgrade(pickup: OnionPickup) -> bool:
+	if pickup == null or pickup.applied or pickup.upgrade != 0:
+		return false
+	# the same item must never apply its reward twice.
+	pickup.applied = true
+	storage.field_limit = mini(storage.maximum_limit, storage.field_limit + maxi(0, pickup.capacity_increase))
+	animation_player.play("ReceiveFood")
+	animation_player.queue("Idle")
+	return true
