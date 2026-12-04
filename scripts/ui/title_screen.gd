@@ -9,9 +9,14 @@ func _ready() -> void:
 	# Make sure the mouse is visible. 
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	start_button.pressed.connect(start_game)
+	%DayTwoButton.pressed.connect(start_day_two)
 	quit_button.pressed.connect(get_tree().quit)
 	start_button.grab_focus()
 
 
 func start_game() -> void:
 	get_tree().change_scene_to_file("res://scenes/world.tscn")
+
+
+func start_day_two() -> void:
+	get_tree().change_scene_to_file("res://scenes/world_2.tscn")

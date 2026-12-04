@@ -2,6 +2,7 @@ extends CanvasLayer
 # Shows the day timer, squad count, selected Pikmin type, and treasure.
 # Checks the squad every frame, so the player code doesn't have to change.
 
+@export var day_number: int = 1
 @export var day_length: float = 300.0 # seconds in one day.
 @export var warning_time: float = 30.0 # seconds left when timer starts flashing. 
 
@@ -16,6 +17,7 @@ const TYPE_COLORS = {
 var time_left: float = 0.0
 var squad: PlayerSquad
 var day_over: bool = false
+var advance_to_next_day: bool = false
 var treasure_count: int = 0
 var treasure_total: int = 0
 
@@ -35,6 +37,7 @@ var treasure_total: int = 0
 
 func _ready() -> void:
 	time_left = day_length
+	$DayPanel/VBoxContainer/HBoxContainer/Label.text = "DAY %d" % day_number
 	day_bar.max_value = day_length
 	var player := get_tree().get_first_node_in_group("player")
 	if player:
@@ -87,12 +90,16 @@ func update_squad_info() -> void:
 
 
 func end_day(won: bool = false) -> void:
+	if day_over:
+		return
 	day_over = true
+	advance_to_next_day = won and day_number == 1
+	play_again_button.text = "Next Day" if advance_to_next_day else "Play Again"
 	var total := get_tree().get_nodes_in_group("pikmin").size()
 	if won:
 		# How long it took to find everything.
 		var time_used := day_length - time_left
-		day_end_title.text = "You found all the treasure!"
+		day_end_title.text = "Day 1 Complete!" if advance_to_next_day else "Expedition Complete!"
 		day_end_summary.text = "Time: %d:%02d\nPikmin: %d" % [int(time_used) / 60, int(time_used) % 60, total]
 	else:
 		day_end_title.text = "Day Over!"
@@ -105,7 +112,10 @@ func end_day(won: bool = false) -> void:
 
 func play_again() -> void:
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	if advance_to_next_day:
+		get_tree().change_scene_to_file("res://scenes/world_2.tscn")
+	else:
+		get_tree().reload_current_scene()
 
 
 func count_treasure() -> int:

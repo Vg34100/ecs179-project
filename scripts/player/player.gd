@@ -18,12 +18,13 @@ extends CharacterBody3D
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	animation_player.play("Idle")
+	var music := get_node_or_null("BackgroundMusic") as AudioStreamPlayer
+	if music != null and music.stream is AudioStreamOggVorbis:
+		var track := music.stream as AudioStreamOggVorbis
+		track.loop = true
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
-		get_tree().quit()
-
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_camera(event.relative * mouse_sensitivity)
 

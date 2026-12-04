@@ -81,7 +81,8 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "Move: WASD / left stick
 Camera: mouse / right stick
-Throw: left click / Space / A
+Throw: left click / A
+Jump: Space
 Whistle: hold right click / Q / B
 Dismiss: E / X
 Switch type: Z / C / LB / RB

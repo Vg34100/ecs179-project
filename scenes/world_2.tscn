@@ -1,0 +1,333 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bhjwiduaa2r4j" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/red_pikmin.tscn" id="2_red"]
+[ext_resource type="PackedScene" path="res://scenes/bulborb.tscn" id="4_bulborb"]
+[ext_resource type="PackedScene" path="res://scenes/dwarf_bulborb.tscn" id="5_dwarf"]
+[ext_resource type="PackedScene" path="res://scenes/yellow_pikmin.tscn" id="6_yellow"]
+[ext_resource type="PackedScene" path="res://scenes/blue_pikmin.tscn" id="7_blue"]
+[ext_resource type="PackedScene" path="res://scenes/food.tscn" id="8_food"]
+[ext_resource type="PackedScene" path="res://scenes/treasure.tscn" id="9_treasure"]
+[ext_resource type="PackedScene" path="res://scenes/onion.tscn" id="10_onion"]
+[ext_resource type="PackedScene" uid="uid://715hjvg28384" path="res://scenes/pause_menu.tscn" id="11_e3hyu"]
+[ext_resource type="PackedScene" uid="uid://81k6cp3bp5lk" path="res://scenes/ship.tscn" id="11_ship"]
+[ext_resource type="PackedScene" uid="uid://bepqxlo4k5lam" path="res://scenes/hud.tscn" id="12_q5onr"]
+
+[ext_resource type="PackedScene" path="res://scenes/forest_treasure.tscn" id="13_gold"]
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 1
+background_color = Color(0.32, 0.48, 0.52, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.9, 0.93, 1, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.6
+reflected_light_source = 1
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Material_ground"]
+albedo_color = Color(0.29, 0.40, 0.24, 1)
+roughness = 0.9
+
+[sub_resource type="PlaneMesh" id="Plane_ground"]
+material = SubResource("Material_ground")
+size = Vector2(40, 36)
+
+[sub_resource type="BoxShape3D" id="Shape_ground"]
+size = Vector3(40, 0.1, 36)
+
+[sub_resource type="StandardMaterial3D" id="Mat_North"]
+albedo_color = Color(0.24, 0.30, 0.17, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_North"]
+material = SubResource("Mat_North")
+size = Vector3(40, 1.3, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_North"]
+size = Vector3(40, 1.3, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_South"]
+albedo_color = Color(0.24, 0.30, 0.17, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_South"]
+material = SubResource("Mat_South")
+size = Vector3(40, 1.3, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_South"]
+size = Vector3(40, 1.3, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_West"]
+albedo_color = Color(0.24, 0.30, 0.17, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_West"]
+material = SubResource("Mat_West")
+size = Vector3(0.5, 1.3, 36)
+
+[sub_resource type="BoxShape3D" id="Shape_West"]
+size = Vector3(0.5, 1.3, 36)
+
+[sub_resource type="StandardMaterial3D" id="Mat_East"]
+albedo_color = Color(0.24, 0.30, 0.17, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_East"]
+material = SubResource("Mat_East")
+size = Vector3(0.5, 1.3, 36)
+
+[sub_resource type="BoxShape3D" id="Shape_East"]
+size = Vector3(0.5, 1.3, 36)
+
+[sub_resource type="StandardMaterial3D" id="Mat_JumpLog"]
+albedo_color = Color(0.42, 0.25, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_JumpLog"]
+material = SubResource("Mat_JumpLog")
+size = Vector3(5, 0.65, 1.2)
+
+[sub_resource type="BoxShape3D" id="Shape_JumpLog"]
+size = Vector3(5, 0.65, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_StepOne"]
+albedo_color = Color(0.46, 0.48, 0.37, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_StepOne"]
+material = SubResource("Mat_StepOne")
+size = Vector3(3, 0.4, 3)
+
+[sub_resource type="BoxShape3D" id="Shape_StepOne"]
+size = Vector3(3, 0.4, 3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_StepTwo"]
+albedo_color = Color(0.50, 0.51, 0.40, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_StepTwo"]
+material = SubResource("Mat_StepTwo")
+size = Vector3(3, 0.8, 3)
+
+[sub_resource type="BoxShape3D" id="Shape_StepTwo"]
+size = Vector3(3, 0.8, 3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_EastRock"]
+albedo_color = Color(0.36, 0.40, 0.39, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_EastRock"]
+material = SubResource("Mat_EastRock")
+size = Vector3(3, 1.3, 4)
+
+[sub_resource type="BoxShape3D" id="Shape_EastRock"]
+size = Vector3(3, 1.3, 4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_NorthRock"]
+albedo_color = Color(0.36, 0.40, 0.39, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_NorthRock"]
+material = SubResource("Mat_NorthRock")
+size = Vector3(4, 1.3, 2)
+
+[sub_resource type="BoxShape3D" id="Shape_NorthRock"]
+size = Vector3(4, 1.3, 2)
+
+[node name="ForestExpedition" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_world")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.81915206, 0.4055798, -0.4055798, 0, 0.70710677, 0.70710677, 0.57357645, -0.579228, 0.579228, 0, 0, 0)
+light_color = Color(1, 0.92, 0.8, 1)
+light_angular_distance = 1.0
+shadow_enabled = true
+shadow_opacity = 0.65
+directional_shadow_max_distance = 40.0
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("Plane_ground")
+
+[node name="GroundCollision" type="StaticBody3D" parent="Floor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/GroundCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+shape = SubResource("Shape_ground")
+
+[node name="North" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.65, -17.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="North"]
+mesh = SubResource("Mesh_North")
+
+[node name="Collision" type="CollisionShape3D" parent="North"]
+shape = SubResource("Shape_North")
+
+[node name="South" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.65, 17.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="South"]
+mesh = SubResource("Mesh_South")
+
+[node name="Collision" type="CollisionShape3D" parent="South"]
+shape = SubResource("Shape_South")
+
+[node name="West" type="StaticBody3D" parent="."]
+position = Vector3(-19.75, 0.65, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="West"]
+mesh = SubResource("Mesh_West")
+
+[node name="Collision" type="CollisionShape3D" parent="West"]
+shape = SubResource("Shape_West")
+
+[node name="East" type="StaticBody3D" parent="."]
+position = Vector3(19.75, 0.65, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="East"]
+mesh = SubResource("Mesh_East")
+
+[node name="Collision" type="CollisionShape3D" parent="East"]
+shape = SubResource("Shape_East")
+
+[node name="JumpLog" type="StaticBody3D" parent="."]
+position = Vector3(-13, 0.325, 3)
+
+[node name="Mesh" type="MeshInstance3D" parent="JumpLog"]
+mesh = SubResource("Mesh_JumpLog")
+
+[node name="Collision" type="CollisionShape3D" parent="JumpLog"]
+shape = SubResource("Shape_JumpLog")
+
+[node name="StepOne" type="StaticBody3D" parent="."]
+position = Vector3(-15, 0.2, -5)
+
+[node name="Mesh" type="MeshInstance3D" parent="StepOne"]
+mesh = SubResource("Mesh_StepOne")
+
+[node name="Collision" type="CollisionShape3D" parent="StepOne"]
+shape = SubResource("Shape_StepOne")
+
+[node name="StepTwo" type="StaticBody3D" parent="."]
+position = Vector3(-15, 0.4, -8)
+
+[node name="Mesh" type="MeshInstance3D" parent="StepTwo"]
+mesh = SubResource("Mesh_StepTwo")
+
+[node name="Collision" type="CollisionShape3D" parent="StepTwo"]
+shape = SubResource("Shape_StepTwo")
+
+[node name="EastRock" type="StaticBody3D" parent="."]
+position = Vector3(15, 0.65, -3)
+
+[node name="Mesh" type="MeshInstance3D" parent="EastRock"]
+mesh = SubResource("Mesh_EastRock")
+
+[node name="Collision" type="CollisionShape3D" parent="EastRock"]
+shape = SubResource("Shape_EastRock")
+
+[node name="NorthRock" type="StaticBody3D" parent="."]
+position = Vector3(-10, 0.65, -14)
+
+[node name="Mesh" type="MeshInstance3D" parent="NorthRock"]
+mesh = SubResource("Mesh_NorthRock")
+
+[node name="Collision" type="CollisionShape3D" parent="NorthRock"]
+shape = SubResource("Shape_NorthRock")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(0, 0.05, 12)
+
+[node name="Red1" parent="." instance=ExtResource("2_red")]
+position = Vector3(-2, 0.05, 10)
+
+[node name="Red2" parent="." instance=ExtResource("2_red")]
+position = Vector3(-1, 0.05, 10)
+
+[node name="Red3" parent="." instance=ExtResource("2_red")]
+position = Vector3(1, 0.05, 10)
+
+[node name="Red4" parent="." instance=ExtResource("2_red")]
+position = Vector3(2, 0.05, 10)
+
+[node name="Red5" parent="." instance=ExtResource("2_red")]
+position = Vector3(-2, 0.05, 11)
+
+[node name="Red6" parent="." instance=ExtResource("2_red")]
+position = Vector3(2, 0.05, 11)
+
+[node name="Red7" parent="." instance=ExtResource("2_red")]
+position = Vector3(-1, 0.05, 13)
+
+[node name="Red8" parent="." instance=ExtResource("2_red")]
+position = Vector3(1, 0.05, 13)
+
+[node name="Yellow1" parent="." instance=ExtResource("6_yellow")]
+position = Vector3(-4, 0.05, 10)
+
+[node name="Yellow2" parent="." instance=ExtResource("6_yellow")]
+position = Vector3(-4, 0.05, 11)
+
+[node name="Yellow3" parent="." instance=ExtResource("6_yellow")]
+position = Vector3(-4, 0.05, 12)
+
+[node name="Blue1" parent="." instance=ExtResource("7_blue")]
+position = Vector3(4, 0.05, 10)
+
+[node name="Blue2" parent="." instance=ExtResource("7_blue")]
+position = Vector3(4, 0.05, 11)
+
+[node name="Blue3" parent="." instance=ExtResource("7_blue")]
+position = Vector3(4, 0.05, 12)
+
+[node name="Bulborb1" parent="." instance=ExtResource("4_bulborb")]
+position = Vector3(-6, 0.05, -8)
+
+[node name="Bulborb2" parent="." instance=ExtResource("4_bulborb")]
+position = Vector3(9, 0.05, -10)
+
+[node name="Dwarf1" parent="." instance=ExtResource("5_dwarf")]
+position = Vector3(-5, 0.05, 1)
+
+[node name="Dwarf2" parent="." instance=ExtResource("5_dwarf")]
+position = Vector3(4, 0.05, -4)
+
+[node name="Dwarf3" parent="." instance=ExtResource("5_dwarf")]
+position = Vector3(12, 0.05, -8)
+
+[node name="Dwarf4" parent="." instance=ExtResource("5_dwarf")]
+position = Vector3(-9, 0.05, -10)
+
+[node name="Food1" parent="." instance=ExtResource("8_food")]
+position = Vector3(-7, 0.05, 6)
+
+[node name="Food2" parent="." instance=ExtResource("8_food")]
+position = Vector3(6, 0.05, 6)
+
+[node name="Food3" parent="." instance=ExtResource("8_food")]
+position = Vector3(-4, 0.05, -3)
+
+[node name="DuckTreasure" parent="." instance=ExtResource("9_treasure")]
+position = Vector3(-5, 0.05, -5)
+required_carriers = 4
+max_carriers = 7
+
+[node name="GoldTreasure" parent="." instance=ExtResource("13_gold")]
+position = Vector3(7, 0.05, -9)
+required_carriers = 6
+max_carriers = 9
+
+[node name="Onion" parent="." instance=ExtResource("10_onion")]
+position = Vector3(-7, 0, 12)
+
+[node name="Ship" parent="." instance=ExtResource("11_ship")]
+position = Vector3(7, 0, 12)
+
+[node name="PauseMenu" parent="." instance=ExtResource("11_e3hyu")]
+
+[node name="HUD" parent="." instance=ExtResource("12_q5onr")]
+day_number = 2
+day_length = 360.0
