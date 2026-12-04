@@ -28,8 +28,11 @@
 [ext_resource type="PackedScene" path="res://scenes/food.tscn" id="26_food"]
 
 
+[ext_resource type="PackedScene" path="res://scenes/flarlic.tscn" id="28_flarlic"]
 
+[ext_resource type="PackedScene" path="res://scenes/yellow_onion_pickup.tscn" id="29_yellow_onion"]
 
+[ext_resource type="PackedScene" path="res://scenes/blue_onion_pickup.tscn" id="30_blue_onion"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -156,3 +159,13 @@ position = Vector3(-3.4, 0.05, -8)
 
 [node name="Food2" parent="." instance=ExtResource("26_food")]
 position = Vector3(10, 0.05, -8)
+
+
+[node name="Flarlic" parent="." instance=ExtResource("28_flarlic")]
+position = Vector3(-3.4, 0.05, -8.7)
+
+[node name="YellowOnionPickup" parent="." instance=ExtResource("29_yellow_onion")]
+position = Vector3(-10, 0.05, -6.5)
+
+[node name="BlueOnionPickup" parent="." instance=ExtResource("30_blue_onion")]
+position = Vector3(3.4, 0.05, -8)

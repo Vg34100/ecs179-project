@@ -15,7 +15,7 @@ The command runs all cases, returns a nonzero exit code on failure, and writes t
 - `obstacles/obstacle_test.gd`: worker cancellation, cleared passages, electric knockback, geyser cycles, passable vents, immunity, panic, whistle rescue and delayed death.
 - `onion/onion_test.gd`: storage, field capacity, overflow, upgrades, unlocks, menu input and restarting.
 
-Start opens the original main level. Obstacle test opens `scenes/test_level.tscn`. The main level layout is kept unchanged.
+Start opens the original main level. Obstacle test opens `scenes/test_level.tscn`; Progression test inherits that test scene with red-only starting Pikmin. The main level layout is kept unchanged.
 
 The automated tests create their own test level and hold unrelated enemies still. They check rules, not how nice movement feels. The reports record actual run results; commit dates are separately assigned dates.
 
@@ -27,7 +27,8 @@ Before merging, try these in the editor:
 2. Recall workers halfway through. Damage should stop, then resume when they return. Check that Olimar and a carried object can pass after completion.
 3. Walk Olimar and Pikmin through a geyser while it is off. Wait for it to turn on. A vulnerable Pikmin should run away with a status label; whistle to cure it before 3.5 seconds. Leaving the geyser alone does not cure it. Red resists fire, blue resists water, and yellow resists electricity. Check that touching an electric gate pushes Olimar back.
 4. Near the Onion, press F / controller Y. Deposit and withdraw each available color. Try a full field and an empty storage count. Close with Escape and check that gameplay resumes.
-5. Complete a treasure delivery, recall carriers halfway through another delivery, and restart. Check the counts and that rewards happen once.
+5. Choose Progression test from the title screen. Start with red, collect the yellow Onion behind dirt, collect the blue Onion behind fire, then use yellow to clear the electric gate and bring back Flarlic.
+6. Complete a treasure delivery, recall carriers halfway through another delivery, and restart. Check the counts and that rewards happen once.
 
 For playtest or review evidence, record the actual commit, steps, expected result, observed result and any fix. Leave untested cases marked untested. These checks do not replace a teammate review or demonstrate a course mastery claim on their own.
 

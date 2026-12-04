@@ -194,3 +194,12 @@ func _make_pickup(scene: String) -> OnionPickup:
 	var pickup: OnionPickup = load("res://scenes/%s.tscn" % scene).instantiate()
 	world.add_child(pickup)
 	return pickup
+
+
+func test_progression_demo_starts_with_red_only_and_smaller_capacity() -> void:
+	get_tree().change_scene_to_file("res://scenes/progression_demo.tscn")
+	await frames(5)
+	use_world(get_tree().current_scene)
+	assert_int(get_tree().get_nodes_in_group("pikmin").size()).is_equal(6)
+	assert_int(world.get_node("Onion").supported_types.size()).is_equal(1)
+	assert_int(world.get_node("Onion/Storage").field_limit).is_equal(10)
