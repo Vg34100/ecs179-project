@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites id="2026-12-04" name="report_1" tests="65" failures="0" skipped="0" flaky="0" time="0.000">
+	<testsuite id="0" name="gameplay_test" package="test/gameplay" timestamp="2026-12-05T00:23:21" hostname="localhost" tests="15" failures="0" errors="0" skipped="0" flaky="0" time="14.722">
+		<testcase name="test_q_whistle_recruits_and_releasing_hides_ring" classname="gameplay_test" time="1.176">
+		</testcase>
+		<testcase name="test_controller_b_whistles" classname="gameplay_test" time="1.130">
+		</testcase>
+		<testcase name="test_right_mouse_button_whistles" classname="gameplay_test" time="1.133">
+		</testcase>
+		<testcase name="test_camera_rotation_does_not_steer_reticle" classname="gameplay_test" time="0.124">
+		</testcase>
+		<testcase name="test_switching_type_selects_a_pikmin_of_that_color" classname="gameplay_test" time="0.118">
+		</testcase>
+		<testcase name="test_free_throw_lands_on_ground" classname="gameplay_test" time="1.799">
+		</testcase>
+		<testcase name="test_guided_throw_latches_and_attacks_a_moving_bulborb" classname="gameplay_test" time="2.267">
+		</testcase>
+		<testcase name="test_whistle_detaches_a_rider" classname="gameplay_test" time="0.132">
+		</testcase>
+		<testcase name="test_one_carrier_cannot_move_a_two_pikmin_treasure" classname="gameplay_test" time="0.788">
+		</testcase>
+		<testcase name="test_an_approaching_reservation_does_not_count_as_strength" classname="gameplay_test" time="0.323">
+		</testcase>
+		<testcase name="test_two_carriers_move_the_treasure" classname="gameplay_test" time="1.138">
+		</testcase>
+		<testcase name="test_recalling_carriers_clears_assignments_and_stops_treasure" classname="gameplay_test" time="0.820">
+		</testcase>
+		<testcase name="test_delivery_rewards_once_and_keeps_carriers_alive" classname="gameplay_test" time="1.983">
+		</testcase>
+		<testcase name="test_food_delivery_produces_the_carriers_color" classname="gameplay_test" time="1.638">
+		</testcase>
+		<testcase name="test_main_level_keeps_its_original_layout" classname="gameplay_test" time="0.124">
+		</testcase>
+	</testsuite>
+	<testsuite id="1" name="team_integration_test" package="test/integration" timestamp="2026-12-05T00:23:36" hostname="localhost" tests="9" failures="0" errors="0" skipped="0" flaky="0" time="2.120">
+		<testcase name="test_shared_audio_autoload_has_loaded_streams" classname="team_integration_test" time="0.118">
+		</testcase>
+		<testcase name="test_space_jumps_without_throwing" classname="team_integration_test" time="0.392">
+		</testcase>
+		<testcase name="test_left_stick_click_jumps_without_throwing" classname="team_integration_test" time="0.443">
+		</testcase>
+		<testcase name="test_obstacle_assignment_cancels_a_scheduled_squad_jump" classname="team_integration_test" time="0.166">
+		</testcase>
+		<testcase name="test_shock_cancels_a_pending_jump_and_whistle_still_rescues" classname="team_integration_test" time="0.161">
+		</testcase>
+		<testcase name="test_campaign_win_still_advances_to_world_two" classname="team_integration_test" time="0.253">
+		</testcase>
+		<testcase name="test_losing_a_round_restarts_the_current_level" classname="team_integration_test" time="0.215">
+		</testcase>
+		<testcase name="test_title_keeps_the_campaign_day_two_entry" classname="team_integration_test" time="0.132">
+		</testcase>
+		<testcase name="test_winning_the_test_arena_does_not_enter_the_campaign" classname="team_integration_test" time="0.219">
+		</testcase>
+	</testsuite>
+	<testsuite id="2" name="obstacle_test" package="test/obstacles" timestamp="2026-12-05T00:23:38" hostname="localhost" tests="23" failures="0" errors="0" skipped="0" flaky="0" time="31.052">
+		<testcase name="test_whistle_cancels_wall_work_and_stops_damage" classname="obstacle_test" time="2.074">
+		</testcase>
+		<testcase name="test_completed_wall_opens_and_releases_worker" classname="obstacle_test" time="3.804">
+		</testcase>
+		<testcase name="test_all_colors_attempt_gate_but_only_yellow_damages_it" classname="obstacle_test" time="0.124">
+		</testcase>
+		<testcase name="test_gate_shock_clears_squad_and_work_assignment" classname="obstacle_test" time="0.268">
+		</testcase>
+		<testcase name="test_yellow_worker_is_immune_and_damages_live_gate" classname="obstacle_test" time="1.137">
+		</testcase>
+		<testcase name="test_whistle_rescues_a_shocked_pikmin" classname="obstacle_test" time="0.258">
+		</testcase>
+		<testcase name="test_unrescued_shock_is_fatal_even_after_leaving_gate" classname="obstacle_test" time="3.936">
+		</testcase>
+		<testcase name="test_live_gate_pushes_olimar_back_against_movement" classname="obstacle_test" time="0.281">
+		</testcase>
+		<testcase name="test_broken_gate_opens_and_stops_shocking" classname="obstacle_test" time="0.207">
+		</testcase>
+		<testcase name="test_fire_vent_allows_olimar_and_vulnerable_pikmin_through_while_off" classname="obstacle_test" time="1.144">
+		</testcase>
+		<testcase name="test_water_vent_allows_olimar_and_vulnerable_pikmin_through_while_off" classname="obstacle_test" time="1.140">
+		</testcase>
+		<testcase name="test_fire_cycles_on_and_off" classname="obstacle_test" time="1.239">
+		</testcase>
+		<testcase name="test_water_cycles_on_and_off" classname="obstacle_test" time="1.244">
+		</testcase>
+		<testcase name="test_fire_only_panics_vulnerable_colors" classname="obstacle_test" time="0.398">
+		</testcase>
+		<testcase name="test_water_only_panics_vulnerable_colors" classname="obstacle_test" time="0.426">
+		</testcase>
+		<testcase name="test_every_color_can_damage_fire_while_on_or_off" classname="obstacle_test" time="0.153">
+		</testcase>
+		<testcase name="test_every_color_can_damage_water_while_on_or_off" classname="obstacle_test" time="0.140">
+		</testcase>
+		<testcase name="test_whistle_cures_burning_with_a_short_grace_period" classname="obstacle_test" time="1.473">
+		</testcase>
+		<testcase name="test_whistle_cures_drowning_with_a_short_grace_period" classname="obstacle_test" time="1.451">
+		</testcase>
+		<testcase name="test_uncured_burning_is_fatal_after_escape" classname="obstacle_test" time="3.836">
+		</testcase>
+		<testcase name="test_uncured_drowning_is_fatal_after_escape" classname="obstacle_test" time="3.840">
+		</testcase>
+		<testcase name="test_cleared_fire_does_not_restart_or_harm_pikmin" classname="obstacle_test" time="1.209">
+		</testcase>
+		<testcase name="test_cleared_water_does_not_restart_or_harm_pikmin" classname="obstacle_test" time="1.224">
+		</testcase>
+	</testsuite>
+	<testsuite id="3" name="onion_test" package="test/onion" timestamp="2026-12-05T00:24:09" hostname="localhost" tests="18" failures="0" errors="0" skipped="0" flaky="0" time="4.102">
+		<testcase name="test_deposit_and_withdraw_preserve_population" classname="onion_test" time="0.125">
+		</testcase>
+		<testcase name="test_zero_and_negative_transfer_amounts_are_rejected" classname="onion_test" time="0.125">
+		</testcase>
+		<testcase name="test_only_following_pikmin_are_deposited" classname="onion_test" time="0.115">
+		</testcase>
+		<testcase name="test_transfers_require_the_player_to_be_near_onion" classname="onion_test" time="0.155">
+		</testcase>
+		<testcase name="test_full_field_blocks_withdrawal" classname="onion_test" time="0.121">
+		</testcase>
+		<testcase name="test_withdrawal_uses_only_remaining_field_space" classname="onion_test" time="0.130">
+		</testcase>
+		<testcase name="test_same_frame_deposit_and_withdrawal_respect_cap" classname="onion_test" time="0.117">
+		</testcase>
+		<testcase name="test_food_overflow_is_stored_instead_of_lost" classname="onion_test" time="0.130">
+		</testcase>
+		<testcase name="test_food_uses_majority_supported_color_and_inspector_order_for_ties" classname="onion_test" time="0.133">
+		</testcase>
+		<testcase name="test_flarlic_increases_capacity_only_once" classname="onion_test" time="0.133">
+		</testcase>
+		<testcase name="test_flarlic_stops_at_maximum_capacity" classname="onion_test" time="0.131">
+		</testcase>
+		<testcase name="test_yellow_onion_unlocks_stored_pikmin_and_applies_once" classname="onion_test" time="0.132">
+		</testcase>
+		<testcase name="test_blue_onion_unlocks_stored_pikmin_and_applies_once" classname="onion_test" time="0.132">
+		</testcase>
+		<testcase name="test_upgrades_are_not_counted_as_treasure" classname="onion_test" time="0.149">
+		</testcase>
+		<testcase name="test_carried_flarlic_is_delivered_and_releases_carrier" classname="onion_test" time="1.624">
+		</testcase>
+		<testcase name="test_f_opens_menu_and_escape_closes_only_that_menu" classname="onion_test" time="0.202">
+		</testcase>
+		<testcase name="test_controller_y_opens_onion_menu" classname="onion_test" time="0.195">
+		</testcase>
+		<testcase name="test_restart_resets_storage_capacity_and_population" classname="onion_test" time="0.215">
+		</testcase>
+	</testsuite>
+</testsuites>
