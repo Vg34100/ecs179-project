@@ -153,7 +153,8 @@ custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Label" type="Label" parent="DayEndScreen/CenterContainer/PanelContainer/VBoxContainer" unique_id=1822682820]
+[node name="DayEndTitle" type="Label" parent="DayEndScreen/CenterContainer/PanelContainer/VBoxContainer" unique_id=1822682820]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Day Over!"

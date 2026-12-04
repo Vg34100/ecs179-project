@@ -3,7 +3,7 @@ extends CanvasLayer
 # Checks the squad every frame, so the player code doesn't have to change.
 
 @export var day_length: float = 300.0 # seconds in one day.
-@export var warning_time: float = 30.0 # seconds left when timer starts flashing 
+@export var warning_time: float = 30.0 # seconds left when timer starts flashing. 
 
 const WARNING_COLOR = Color("ff4d4dff")
 
@@ -30,6 +30,7 @@ var treasure_total: int = 0
 @onready var play_again_button: Button = %PlayAgainButton
 @onready var treasure_label: Label = %TreasureLabel
 @onready var main_menu_button: Button = %MainMenuButton
+@onready var day_end_title: Label = %DayEndTitle
 
 
 func _ready() -> void:
@@ -85,10 +86,17 @@ func update_squad_info() -> void:
 	type_icon.modulate.a = 1.0 if count > 0 else 0.35
 
 
-func end_day() -> void:
+func end_day(won: bool = false) -> void:
 	day_over = true
 	var total := get_tree().get_nodes_in_group("pikmin").size()
-	day_end_summary.text = "Treasure: %d / %d\nPikmin: %d" % [treasure_count, treasure_total, total]
+	if won:
+		# How long it took to find everything.
+		var time_used := day_length - time_left
+		day_end_title.text = "You found all the treasure!"
+		day_end_summary.text = "Time: %d:%02d\nPikmin: %d" % [int(time_used) / 60, int(time_used) % 60, total]
+	else:
+		day_end_title.text = "Day Over!"
+		day_end_summary.text = "Treasure: %d / %d\nPikmin: %d" % [treasure_count, treasure_total, total]
 	day_end_screen.show()
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -111,6 +119,8 @@ func count_treasure() -> int:
 func on_treasure_collected() -> void:
 	treasure_count += 1
 	update_treasure_label()
+	if treasure_count >= treasure_total:
+		end_day(true)
 
 
 func update_treasure_label() -> void:
