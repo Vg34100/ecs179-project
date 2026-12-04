@@ -83,6 +83,7 @@ func attach() -> void:
 	pikmin.collision_layer = 0
 	pikmin.collision_mask = 0
 	pikmin.state = Pikmin.State.CARRYING
+	GameAudio.play_at(&"carry", pikmin.global_position)
 
 
 func cancel() -> void:

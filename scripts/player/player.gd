@@ -1,6 +1,9 @@
 extends CharacterBody3D
 
 @export var move_speed: float = 6.0
+@export var acceleration: float = 24.0
+@export var deceleration: float = 36.0
+@export var rotation_speed: float = 12.0
 @export var stick_look_speed: float = 2.5
 @export var mouse_sensitivity: float = 0.003
 
@@ -17,6 +20,9 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		get_tree().quit()
+
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_camera(event.relative * mouse_sensitivity)
 
@@ -31,15 +37,21 @@ func _physics_process(delta: float) -> void:
 	var move_input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction := Vector3(move_input.x, 0.0, move_input.y)
 	direction = direction.rotated(Vector3.UP, camera_pivot.rotation.y)
-	velocity.x = direction.x * move_speed
-	velocity.z = direction.z * move_speed
+	var horizontal := Vector2(velocity.x, velocity.z)
+	var target := Vector2(direction.x, direction.z) * move_speed
+	var rate := acceleration if target.length_squared() > 0.0 else deceleration
+	horizontal = horizontal.move_toward(target, rate * delta)
+	velocity.x = horizontal.x
+	velocity.z = horizontal.y
+	if direction.length_squared() > 0.01:
+		squad.formation_heading = lerp_angle(squad.formation_heading, atan2(-direction.x, -direction.z), minf(rotation_speed * delta, 1.0))
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	move_and_slide()
 
 	if direction.length_squared() > 0.0:
-		olimar.rotation.y = atan2(-direction.x, -direction.z)
+		olimar.rotation.y = lerp_angle(olimar.rotation.y, atan2(-direction.x, -direction.z), minf(rotation_speed * delta, 1.0))
 
 	var horizontal_velocity := Vector2(get_real_velocity().x, get_real_velocity().z)
 	var animation := "Walk" if horizontal_velocity.length() > 0.01 else "Idle"
@@ -58,6 +70,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("throw"):
 		squad.throw_selected()
 	squad.update_whistle(delta)
+	$PlayerAudio.update_movement(delta, horizontal_velocity.length(), is_on_floor())
 
 
 func rotate_camera(amount: Vector2) -> void:

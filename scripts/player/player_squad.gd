@@ -4,6 +4,7 @@ extends Node
 @export var whistle_max_radius: float = 6.5
 @export var whistle_growth_speed: float = 8.0
 
+var formation_heading: float = 0.0
 var squad: Array[Pikmin] = []
 var whistle_radius: float = 0.0
 var selected_type: Pikmin.Type = Pikmin.Type.RED
@@ -33,6 +34,7 @@ func add_to_squad(pikmin: Pikmin) -> void:
 	]:
 		return
 	squad.append(pikmin)
+	GameAudio.play_at(&"recruit", pikmin.global_position)
 	update_squad_positions()
 
 
@@ -46,6 +48,8 @@ func remove_from_squad(pikmin: Pikmin) -> void:
 
 
 func dismiss_squad() -> void:
+	if not squad.is_empty():
+		GameAudio.play_at(&"dismiss", player.global_position)
 	for pikmin in squad:
 		if is_instance_valid(pikmin):
 			pikmin.stop_following()
@@ -54,7 +58,7 @@ func dismiss_squad() -> void:
 
 
 func update_squad_positions() -> void:
-	# Three columns in a small grid. Offsets stay on the world axes for now.
+	# Three columns in a local grid, rotated by the last movement heading.
 	for index in range(squad.size()):
 		var column := index % 3
 		var row := floori(index / 3.0)
@@ -65,6 +69,8 @@ func update_squad_positions() -> void:
 
 
 func update_whistle(delta: float) -> void:
+	if Input.is_action_just_pressed("whistle"):
+		GameAudio.play_at(&"whistle", player.global_position)
 	if not Input.is_action_pressed("whistle"):
 		whistle_radius = 0.0
 		player.get_node("WhistleRadius").hide()
@@ -93,6 +99,7 @@ func throw_selected() -> void:
 	var pikmin := get_selected_pikmin()
 	if pikmin == null:
 		return
+	GameAudio.play_at(&"throw", player.global_position)
 	remove_from_squad(pikmin)
 	var direction := aim.aim_target - player.global_position
 	olimar.rotation.y = atan2(-direction.x, -direction.z)
@@ -119,6 +126,7 @@ func count_type(pikmin_type: Pikmin.Type) -> int:
 
 
 func cycle_type(direction: int) -> void:
+	var old_type := selected_type
 	var current_index := TYPE_ORDER.find(selected_type)
 	# skip colors we don't have. an empty squad just keeps its last selection.
 	for step in range(1, TYPE_ORDER.size() + 1):
@@ -127,6 +135,8 @@ func cycle_type(direction: int) -> void:
 		if count_type(candidate) > 0:
 			selected_type = candidate
 			break
+	if selected_type != old_type:
+		GameAudio.play_at(&"select", player.global_position)
 	update_count_label()
 
 

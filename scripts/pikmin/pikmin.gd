@@ -13,6 +13,9 @@ enum State { IDLE, FOLLOWING, THROWN, ATTACKING, LATCHED, MOVING_TO_CARRY, CARRY
 @export var start_distance: float = 0.9
 @export var stop_distance: float = 0.3
 @export var reaction_delay: float = 0.15
+@export var catchup_bonus: float = 3.0
+@export var separation_radius: float = 0.55
+@export var separation_speed: float = 2.5
 
 @export var attack_damage: int = 5
 @export var attack_interval: float = 0.8
@@ -80,6 +83,7 @@ func _physics_process(delta: float) -> void:
 	if state == State.THROWN or not is_on_floor():
 		velocity += get_gravity() * delta
 	var was_falling := velocity.y < 0.0
+	var landing_sound_played := false
 	move_and_slide()
 	if state == State.THROWN and was_falling:
 		for index in range(get_slide_collision_count()):
@@ -87,11 +91,17 @@ func _physics_process(delta: float) -> void:
 			var enemy := collision.get_collider() as Enemy
 			if enemy != null and enemy.state != Enemy.State.DEAD:
 				if collision.get_normal().y > 0.5:
+					GameAudio.play_at(&"landing", global_position)
+					landing_sound_played = true
 					enemy.receive_landing(self, collision.get_position(), latch_allowed)
 				elif latch_allowed:
+					GameAudio.play_at(&"landing", global_position)
+					landing_sound_played = true
 					start_attacking(enemy)
 				break
 	if state == State.THROWN and is_on_floor():
+		if not landing_sound_played:
+			GameAudio.play_at(&"landing", global_position)
 		var enemy := find_nearby_enemy() if latch_allowed else null
 		if enemy != null:
 			start_attacking(enemy)
@@ -101,7 +111,11 @@ func _physics_process(delta: float) -> void:
 
 
 func get_follow_velocity(delta: float) -> Vector3:
-	var direction := follow_target.global_position + follow_offset - global_position
+	var offset := follow_offset
+	var squad_node := follow_target.get_node_or_null("Squad") as PlayerSquad
+	if squad_node != null:
+		offset = offset.rotated(Vector3.UP, squad_node.formation_heading)
+	var direction := follow_target.global_position + offset - global_position
 	direction.y = 0.0
 	var distance := direction.length()
 
@@ -119,11 +133,31 @@ func get_follow_velocity(delta: float) -> Vector3:
 		follow_timer = 0.0
 
 	if not is_catching_up:
-		return Vector3.ZERO
+		return get_separation_velocity()
 
 	# Slow down on approach rather than running full speed into the slot.
-	var speed := minf(move_speed, distance * 4.0)
-	return direction.normalized() * speed
+	var max_speed := move_speed + catchup_bonus * clampf((distance - 2.0) / 4.0, 0.0, 1.0)
+	var speed := minf(max_speed, distance * 4.0)
+	return (direction.normalized() * speed + get_separation_velocity()).limit_length(max_speed)
+
+
+func get_separation_velocity() -> Vector3:
+	var repulsion := Vector3.ZERO
+	for node in get_tree().get_nodes_in_group("pikmin"):
+		var other := node as Pikmin
+		if other == null or other == self or other.state != State.FOLLOWING:
+			continue
+		var away := global_position - other.global_position
+		if absf(away.y) > 0.6:
+			continue
+		away.y = 0.0
+		var distance := away.length()
+		if distance >= separation_radius:
+			continue
+		if distance < 0.001:
+			away = Vector3.RIGHT if get_instance_id() > other.get_instance_id() else Vector3.LEFT
+		repulsion += away.normalized() * (1.0 - distance / separation_radius)
+	return (repulsion * separation_speed).limit_length(separation_speed)
 
 
 func follow(target: Node3D, offset: Vector3) -> void:
@@ -175,6 +209,7 @@ func launch(throw_velocity: Vector3, allow_latch: bool = true) -> void:
 	velocity = throw_velocity
 	model.rotation.y = atan2(-velocity.x, -velocity.z)
 	animation_player.play("Throw", 0.1)
+	GameAudio.play_at(&"pikmin_throw", global_position)
 
 
 func find_nearby_enemy() -> Enemy:
@@ -217,6 +252,7 @@ func attack(delta: float) -> void:
 	attack_timer += delta
 	if attack_timer >= attack_interval:
 		attack_timer -= attack_interval
+		GameAudio.play_at(&"attack", global_position)
 		attack_target.take_damage(attack_damage)
 
 
@@ -257,6 +293,7 @@ func can_be_bitten() -> bool:
 
 
 func get_bitten() -> void:
+	GameAudio.play_at(&"death", global_position)
 	carrying.cancel()
 	detach_from_enemy()
 	queue_free()

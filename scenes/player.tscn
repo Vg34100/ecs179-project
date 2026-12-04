@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://kctp4bpejphj" path="res://assets/pikmin/models/olimar/olimar.glb" id="2_olimar"]
 [ext_resource type="Script" uid="uid://dpsd48ls4jbpp" path="res://scripts/player/player_aim.gd" id="3_aim"]
 [ext_resource type="Script" uid="uid://bsskc8855lek4" path="res://scripts/player/player_squad.gd" id="4_squad"]
+[ext_resource type="Script" uid="uid://3isi8oh6e653" path="res://scripts/audio/player_audio.gd" id="5_audio"]
+[ext_resource type="AudioStream" uid="uid://5gaji0umiu3e" path="res://assets/audio/background.ogg" id="6_bgm"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_player"]
 radius = 0.3
@@ -87,3 +89,11 @@ script = ExtResource("3_aim")
 
 [node name="Squad" type="Node" parent="." unique_id=459680662]
 script = ExtResource("4_squad")
+
+[node name="PlayerAudio" type="Node" parent="." unique_id=269426550]
+script = ExtResource("5_audio")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1728730174]
+stream = ExtResource("6_bgm")
+volume_db = -15.0
+autoplay = true
