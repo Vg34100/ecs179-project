@@ -73,11 +73,14 @@ func spawn_pikmin(pikmin_type: Pikmin.Type) -> Pikmin:
 
 
 func receive_upgrade(pickup: OnionPickup) -> bool:
-	if pickup == null or pickup.applied or pickup.upgrade != 0:
+	if pickup == null or pickup.applied:
 		return false
 	# the same item must never apply its reward twice.
 	pickup.applied = true
-	storage.field_limit = mini(storage.maximum_limit, storage.field_limit + maxi(0, pickup.capacity_increase))
+	if pickup.upgrade == 0:
+		storage.field_limit = mini(storage.maximum_limit, storage.field_limit + maxi(0, pickup.capacity_increase))
+	else:
+		storage.unlock(pickup.unlock_type)
 	animation_player.play("ReceiveFood")
 	animation_player.queue("Idle")
 	return true

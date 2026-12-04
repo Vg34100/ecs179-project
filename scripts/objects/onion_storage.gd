@@ -71,3 +71,11 @@ func receive_food(pikmin_type: int, amount: int) -> void:
 		onion.call("spawn_pikmin", pikmin_type)
 	# overflow stays in the onion instead of silently losing the reward.
 	stored[pikmin_type] = count_stored(pikmin_type) + maxi(0, amount - outside)
+
+
+func unlock(pikmin_type: int) -> void:
+	var types: Array = onion.get("supported_types")
+	if not types.has(pikmin_type):
+		types.append(pikmin_type)
+	# three stored pikmin make a new color usable, including duplicate pickups.
+	stored[pikmin_type] = count_stored(pikmin_type) + 3
