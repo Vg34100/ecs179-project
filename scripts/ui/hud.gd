@@ -3,11 +3,14 @@ extends CanvasLayer
 # Checks the squad every frame, so the player code doesn't have to change.
 
 @export var day_length: float = 300.0 # seconds in one day.
+@export var warning_time: float = 30.0 # seconds left when timer starts flashing 
+
+const WARNING_COLOR = Color("ff4d4dff")
 
 const TYPE_COLORS = {
-	Pikmin.Type.RED: Color("#ef2b30"),
-	Pikmin.Type.YELLOW: Color("#ffe735"),
-	Pikmin.Type.BLUE: Color("#287df5"),
+	Pikmin.Type.RED: Color("ef2b30"),
+	Pikmin.Type.YELLOW: Color("ffe735"),
+	Pikmin.Type.BLUE: Color("287df5"),
 } 
 
 var time_left: float = 0.0
@@ -55,6 +58,12 @@ func update_timer(delta: float) -> void:
 	time_left = maxf(time_left - delta, 0.0)
 	day_bar.value = time_left
 	time_label.text = "%d:%02d" % [int(time_left) / 60, int(time_left) % 60]
+	if time_left <= warning_time:
+		# Juice addition: flash red when the day is almost over.
+		var pulse := (sin(Time.get_ticks_msec() / 150.0) + 1.0) / 2.0
+		var flash := Color.WHITE.lerp(WARNING_COLOR, pulse)
+		day_bar.modulate = flash
+		time_label.modulate = flash
 	if time_left <= 0.0:
 		end_day()
 
