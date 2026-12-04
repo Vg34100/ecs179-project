@@ -8,6 +8,7 @@ enum Type { RED, YELLOW, BLUE }
 
 enum State { IDLE, FOLLOWING, THROWN, ATTACKING, LATCHED, MOVING_TO_CARRY, CARRYING }
 
+@export var jump_velocity: float = 4.5
 @export var move_speed: float = 8.0
 @export var acceleration: float = 24.0
 @export var start_distance: float = 0.9
@@ -32,6 +33,7 @@ var follow_offset := Vector3.ZERO
 var state: State = State.IDLE
 var is_catching_up: bool = false
 var follow_timer: float = 0.0
+var jump_timer: float = -1.0
 
 @onready var carrying: PikminCarrying = $Carrying
 @onready var model: Node3D = $Model
@@ -46,6 +48,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	carrying.update(delta)
+	if state != State.FOLLOWING:
+		jump_timer = -1.0
 	if state == State.CARRYING:
 		update_animation()
 		return
@@ -82,6 +86,7 @@ func _physics_process(delta: float) -> void:
 
 	if state == State.THROWN or not is_on_floor():
 		velocity += get_gravity() * delta
+	update_wave_jump(delta)
 	var was_falling := velocity.y < 0.0
 	var landing_sound_played := false
 	move_and_slide()
@@ -165,6 +170,7 @@ func follow(target: Node3D, offset: Vector3) -> void:
 	if state in [State.ATTACKING, State.LATCHED]:
 		detach_from_enemy()
 	if follow_target != target or state != State.FOLLOWING:
+		jump_timer = -1.0
 		is_catching_up = false
 		follow_timer = 0.0
 	follow_target = target
@@ -173,6 +179,7 @@ func follow(target: Node3D, offset: Vector3) -> void:
 
 
 func stop_following() -> void:
+	jump_timer = -1.0
 	carrying.cancel()
 	follow_target = null
 	state = State.IDLE
@@ -198,6 +205,7 @@ func update_animation() -> void:
 
 
 func launch(throw_velocity: Vector3, allow_latch: bool = true) -> void:
+	jump_timer = -1.0
 	carrying.cancel()
 	detach_from_enemy()
 	latch_allowed = allow_latch
@@ -226,6 +234,7 @@ func find_nearby_enemy() -> Enemy:
 
 
 func start_attacking(enemy: Enemy) -> void:
+	jump_timer = -1.0
 	carrying.cancel()
 	detach_from_enemy()
 	follow_target = null
@@ -257,6 +266,7 @@ func attack(delta: float) -> void:
 
 
 func attach_to_enemy(enemy: Enemy, slot: Node3D) -> void:
+	jump_timer = -1.0
 	carrying.cancel()
 	attack_target = enemy
 	follow_target = null
@@ -273,6 +283,7 @@ func attach_to_enemy(enemy: Enemy, slot: Node3D) -> void:
 
 
 func detach_from_enemy() -> void:
+	jump_timer = -1.0
 	throw_target = null
 	flight_time_left = 0.0
 	if state == State.LATCHED:
@@ -328,3 +339,21 @@ func update_throw_guidance(delta: float) -> void:
 		flight_time_left = maxf(0.0, flight_time_left - delta)
 	if horizontal.length_squared() > 0.01:
 		model.rotation.y = atan2(-velocity.x, -velocity.z)
+
+
+func schedule_jump(delay: float) -> void:
+	if state == State.FOLLOWING and jump_timer < 0.0:
+		jump_timer = maxf(delay, 0.0)
+
+
+func update_wave_jump(delta: float) -> void:
+	if state != State.FOLLOWING or not is_instance_valid(follow_target):
+		jump_timer = -1.0
+		return
+	if jump_timer < 0.0:
+		return
+	jump_timer -= delta
+	if jump_timer <= 0.0:
+		jump_timer = -1.0
+		if is_on_floor():
+			velocity.y = jump_velocity

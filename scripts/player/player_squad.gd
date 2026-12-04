@@ -4,6 +4,9 @@ extends Node
 @export var whistle_max_radius: float = 6.5
 @export var whistle_growth_speed: float = 8.0
 
+@export var wave_initial_delay: float = 0.10
+@export var wave_jump_interval: float = 0.12
+
 var formation_heading: float = 0.0
 var squad: Array[Pikmin] = []
 var whistle_radius: float = 0.0
@@ -150,3 +153,14 @@ func update_count_label() -> void:
 	player.get_node("HUD/SquadCount").text = "Squad: %d | %s: %d" % [
 		squad.size(), TYPE_NAMES[selected_type], count_type(selected_type)
 	]
+
+
+func wave_jump() -> void:
+	for index in range(squad.size()):
+		var pikmin := squad[index]
+		if not is_instance_valid(pikmin) or pikmin.is_queued_for_deletion():
+			continue
+		if pikmin.state != Pikmin.State.FOLLOWING:
+			continue
+		var row := floori(index / 3.0)
+		pikmin.schedule_jump(wave_initial_delay + row * wave_jump_interval)

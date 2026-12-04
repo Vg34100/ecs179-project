@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+@export var jump_velocity: float = 5.0
 @export var move_speed: float = 6.0
 @export var acceleration: float = 24.0
 @export var deceleration: float = 36.0
@@ -48,6 +49,9 @@ func _physics_process(delta: float) -> void:
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity.y = jump_velocity
+		squad.wave_jump()
 	move_and_slide()
 
 	if direction.length_squared() > 0.0:
