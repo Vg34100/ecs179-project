@@ -52,6 +52,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Controls"
 
+[node name="MainMenuButton" type="Button" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=608047557]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Main Menu"
+
 [node name="QuitButton" type="Button" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=432625391]
 unique_name_in_owner = true
 layout_mode = 2

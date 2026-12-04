@@ -8,6 +8,7 @@ extends CanvasLayer
 @onready var controls_panel: Control = %ControlsPanel
 @onready var controls_button: Button = %ControlsButton
 @onready var back_button: Button = %BackButton
+@onready var main_menu_button: Button = %MainMenuButton
 
 
 func _ready() -> void:
@@ -18,6 +19,7 @@ func _ready() -> void:
 	quit_button.pressed.connect(get_tree().quit)
 	controls_button.pressed.connect(show_controls)
 	back_button.pressed.connect(hide_controls)
+	main_menu_button.pressed.connect(go_to_title_screen)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -64,3 +66,8 @@ func hide_controls() -> void:
 	controls_panel.hide()
 	main_panel.show()
 	controls_button.grab_focus()
+
+
+func go_to_title_screen() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/title_screen.tscn")

@@ -29,6 +29,7 @@ var treasure_total: int = 0
 @onready var day_end_summary: Label = %DayEndSummary
 @onready var play_again_button: Button = %PlayAgainButton
 @onready var treasure_label: Label = %TreasureLabel
+@onready var main_menu_button: Button = %MainMenuButton
 
 
 func _ready() -> void:
@@ -45,6 +46,7 @@ func _ready() -> void:
 		if point.has_signal("treasure_collected"):
 			point.connect("treasure_collected", on_treasure_collected)
 	update_treasure_label()
+	main_menu_button.pressed.connect(go_to_title_screen)
 
 
 func _process(delta: float) -> void:
@@ -79,7 +81,7 @@ func update_squad_info() -> void:
 	var count := squad.count_type(selected)
 	type_label.text = "%s x%d" % [squad.TYPE_NAMES[selected], count]
 	type_icon.color = TYPE_COLORS[selected]
-	# Juice addition: fade the icon when you have none of this type
+	# Juice addition: fade the icon when you have none of this type.
 	type_icon.modulate.a = 1.0 if count > 0 else 0.35
 
 
@@ -113,3 +115,8 @@ func on_treasure_collected() -> void:
 
 func update_treasure_label() -> void:
 	treasure_label.text = "Treasure: %d / %d" % [treasure_count, treasure_total]
+
+
+func go_to_title_screen() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
