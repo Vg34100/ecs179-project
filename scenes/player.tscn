@@ -67,7 +67,7 @@ offset_right = 700.0
 offset_bottom = 147.0
 text = "Move + aim: left stick / WASD | Camera: right stick / mouse
 Throw: A / left click | Jump: Space / L3 | Type: LB/RB / Z/C
-Whistle: hold B / Q / right click | Dismiss: X / E | Pause: Esc"
+Whistle: hold B / Q / right click | Dismiss: X / E | Onion: F / Y | Pause: Esc"
 
 [node name="WhistleRadius" type="MeshInstance3D" parent="." unique_id=993947574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)

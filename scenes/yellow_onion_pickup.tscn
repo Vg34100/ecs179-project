@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/carryable.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/objects/onion_pickup.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://assets/pikmin/world/models/onions/yellow_onion_dormant.glb" id="3_model"]
+
+[node name="Yellow_Onion_Pickup" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+kind = 2
+required_carriers = 1
+max_carriers = 2
+seed_yield = 0
+upgrade = 1
+unlock_type = 1
+
+[node name="Visual" parent="Visuals" instance=ExtResource("3_model")]
+scale = Vector3(0.08, 0.08, 0.08)
