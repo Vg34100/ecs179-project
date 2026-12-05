@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://vo6riaxs7m4q"]
+
+[ext_resource type="Script" uid="uid://c84qvhslldomg" path="res://scripts/world/hill.gd" id="1_0uvyr"]
+
+[node name="Hill" type="StaticBody3D" unique_id=354064610]
+script = ExtResource("1_0uvyr")
