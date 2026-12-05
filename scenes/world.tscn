@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://biw3hgsa8ihhm"]
 
 [ext_resource type="PackedScene" uid="uid://bhjwiduaa2r4j" path="res://scenes/player.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://scenes/red_pikmin.tscn" id="2_red"]
+[ext_resource type="PackedScene" uid="uid://cuf8fccua1h2h" path="res://scenes/red_pikmin.tscn" id="2_red"]
 [ext_resource type="PackedScene" path="res://scenes/bulborb.tscn" id="4_bulborb"]
 [ext_resource type="PackedScene" path="res://scenes/dwarf_bulborb.tscn" id="5_dwarf"]
 [ext_resource type="PackedScene" path="res://scenes/yellow_pikmin.tscn" id="6_yellow"]

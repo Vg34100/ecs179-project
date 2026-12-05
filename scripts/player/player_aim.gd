@@ -7,6 +7,9 @@ extends Node
 @export var aim_release_distance: float = 3.5
 @export var throw_time: float = 0.9
 
+@export var mouse_aim: bool = false
+@export var mouse_cursor_speed: float = 0.01
+
 var aim_target := Vector3.ZERO
 var aim_enemy: Enemy
 var aim_carryable: Carryable
@@ -25,7 +28,8 @@ func _ready() -> void:
 func update_aim(direction: Vector3, delta: float) -> void:
 	# The left stick steers a cursor offset around Olimar. Releasing holds it.
 	# Camera rotation alone does not change this world-space offset.
-	aim_offset += direction * aim_speed * delta
+	if not mouse_aim:
+		aim_offset += direction * aim_speed * delta
 	aim_offset = aim_offset.limit_length(aim_max_distance)
 	aim_target = player.global_position + aim_offset
 
@@ -157,3 +161,9 @@ func update_obstacle_aim() -> bool:
 	aim_target = aim_obstacle.get_aim_point()
 	aim_material.albedo_color = Color(0.6, 0.85, 1.0)
 	return true
+	
+# Function to allow the mouse to move the cursor
+func move_cursor(relative: Vector2, camera_yaw: float) -> void:
+	var move := Vector3(relative.x, 0.0, relative.y).rotated(Vector3.UP, camera_yaw)
+	aim_offset += move * mouse_cursor_speed
+	aim_offset = aim_offset.limit_length(aim_max_distance)

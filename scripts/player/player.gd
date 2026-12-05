@@ -29,7 +29,10 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		rotate_camera(event.relative * mouse_sensitivity)
+		if aim.mouse_aim and not Input.is_action_pressed("camera_drag"):
+			aim.move_cursor(event.relative, camera_pivot.rotation.y)
+		else:
+			rotate_camera(event.relative * mouse_sensitivity)
 
 
 func _physics_process(delta: float) -> void:
