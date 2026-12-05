@@ -23,6 +23,12 @@ enum State { IDLE, FOLLOWING, THROWN, ATTACKING, LATCHED, MOVING_TO_CARRY, CARRY
 @export var attack_range: float = 1.2
 @export var guidance_speed_limit: float = 14.0
 
+# Added this exclusively for the red pikmin
+# because attack damage affects obstacles too. Maybe we 
+# can separate different types of bonuses later if we add
+# rock pikmin.
+@export var enemy_damage_bonus: int = 0
+
 var throw_target: Enemy
 var flight_time_left: float = 0.0
 var attack_target: Enemy
@@ -283,7 +289,7 @@ func attack(delta: float) -> void:
 	if attack_timer >= attack_interval:
 		attack_timer -= attack_interval
 		GameAudio.play_at(&"attack", global_position)
-		attack_target.take_damage(attack_damage)
+		attack_target.take_damage(attack_damage + enemy_damage_bonus)
 
 
 func attach_to_enemy(enemy: Enemy, slot: Node3D) -> void:

@@ -1,9 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cuf8fccua1h2h"]
 
 [ext_resource type="PackedScene" path="res://scenes/pikmin.tscn" id="1_base"]
-[ext_resource type="PackedScene" path="res://assets/pikmin/models/red/red_pikmin_leaf.glb" id="2_model"]
+[ext_resource type="PackedScene" uid="uid://b1gibq521jsh1" path="res://assets/pikmin/models/red/red_pikmin_leaf.glb" id="2_model"]
 
-[node name="RedPikmin" instance=ExtResource("1_base")]
-pikmin_type = 0
+[node name="RedPikmin" unique_id=1456814396 instance=ExtResource("1_base")]
+enemy_damage_bonus = 2
 
-[node name="Visual" parent="Model" instance=ExtResource("2_model")]
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="Model" parent="." index="1"]
+transform = Transform3D(0.06, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 0, 0)
+
+[node name="Visual" parent="Model" index="0" unique_id=1988156781 instance=ExtResource("2_model")]
