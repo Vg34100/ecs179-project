@@ -1,0 +1,127 @@
+{
+  "id": "updraft_fan",
+  "family": "fan",
+  "category": "traversal",
+  "label": "Updraft fan",
+  "style": "unit_square",
+  "colliders": [
+    {
+      "name": "fan_body",
+      "center": [
+        0,
+        2,
+        0
+      ],
+      "size": [
+        20,
+        4,
+        20
+      ],
+      "enabled": true
+    }
+  ],
+  "areas": [
+    {
+      "name": "updraft_area",
+      "center": [
+        0,
+        14,
+        0
+      ],
+      "size": [
+        16,
+        24,
+        16
+      ]
+    }
+  ],
+  "events": {
+    "Spin": [
+      {
+        "time": 0.1,
+        "event": "updraft_tick",
+        "anchor": "updraft"
+      }
+    ],
+    "Start": [
+      {
+        "time": 0.7,
+        "event": "updraft_on",
+        "anchor": "updraft"
+      }
+    ],
+    "Stop": [
+      {
+        "time": 0.96,
+        "event": "updraft_off",
+        "anchor": "updraft"
+      }
+    ]
+  },
+  "launch_velocity": [
+    0,
+    18,
+    0
+  ],
+  "effect_nodes": [
+    "wind_fx"
+  ],
+  "bbmodel": "models/traversal/updraft_fan.bbmodel",
+  "glb": "models/traversal/updraft_fan.glb",
+  "texture_pixels_per_unit": 1,
+  "export_structure": "rigid_node_hierarchy",
+  "geometry_elements": 13,
+  "groups": 10,
+  "bounds": {
+    "min": [
+      -10,
+      0,
+      -10
+    ],
+    "max": [
+      10,
+      13,
+      10
+    ],
+    "size": [
+      20,
+      13,
+      20
+    ]
+  },
+  "animations": [
+    {
+      "name": "Spin",
+      "length": 1,
+      "loop": true
+    },
+    {
+      "name": "Start",
+      "length": 1.4,
+      "loop": false
+    },
+    {
+      "name": "Stop",
+      "length": 1.2,
+      "loop": false
+    }
+  ],
+  "anchors": {
+    "updraft": {
+      "node": "anchor_updraft",
+      "position": [
+        0,
+        5,
+        0
+      ]
+    },
+    "landing_target": {
+      "node": "anchor_landing_target",
+      "position": [
+        0,
+        25,
+        0
+      ]
+    }
+  }
+}

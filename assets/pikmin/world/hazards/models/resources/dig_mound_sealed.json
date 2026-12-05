@@ -1,0 +1,162 @@
+{
+  "id": "dig_mound_sealed",
+  "family": "dig",
+  "category": "resources",
+  "state": "sealed",
+  "label": "Dig site / Mound",
+  "style": "unit_square",
+  "colliders": [],
+  "areas": [
+    {
+      "name": "dig_zone",
+      "center": [
+        0,
+        2,
+        0
+      ],
+      "size": [
+        16,
+        6,
+        12
+      ]
+    }
+  ],
+  "default_state": "sealed",
+  "events": {
+    "DigShake": [
+      {
+        "time": 0.15,
+        "event": "dig_dust",
+        "anchor": "dig_entry"
+      }
+    ],
+    "Unearth": [
+      {
+        "time": 0.605,
+        "event": "spawn_contents",
+        "anchor": "item_eject"
+      },
+      {
+        "time": 1.1,
+        "event": "dig_completed",
+        "anchor": "dig_entry",
+        "asset": "dig_mound_open"
+      }
+    ]
+  },
+  "state_assets": {
+    "sealed": "dig_mound_sealed",
+    "open": "dig_mound_open"
+  },
+  "contents_count": 1,
+  "work_required": 30,
+  "bbmodel": "models/resources/dig_mound_sealed.bbmodel",
+  "glb": "models/resources/dig_mound_sealed.glb",
+  "texture_pixels_per_unit": 1,
+  "export_structure": "rigid_node_hierarchy",
+  "geometry_elements": 3,
+  "groups": 12,
+  "bounds": {
+    "min": [
+      -9,
+      0,
+      -7
+    ],
+    "max": [
+      9,
+      8,
+      7
+    ],
+    "size": [
+      18,
+      8,
+      14
+    ]
+  },
+  "animations": [
+    {
+      "name": "DigShake",
+      "length": 0.6,
+      "loop": true
+    },
+    {
+      "name": "Unearth",
+      "length": 1.1,
+      "loop": false
+    }
+  ],
+  "anchors": {
+    "dig_entry": {
+      "node": "anchor_dig_entry",
+      "position": [
+        0,
+        0,
+        -5
+      ]
+    },
+    "underground": {
+      "node": "anchor_underground",
+      "position": [
+        0,
+        -4,
+        0
+      ]
+    },
+    "item_eject": {
+      "node": "anchor_item_eject",
+      "position": [
+        0,
+        3,
+        0
+      ]
+    },
+    "work_00": {
+      "node": "anchor_work_00",
+      "position": [
+        -5.833333333333333,
+        0,
+        -9
+      ]
+    },
+    "work_01": {
+      "node": "anchor_work_01",
+      "position": [
+        -3.5,
+        0,
+        -9
+      ]
+    },
+    "work_02": {
+      "node": "anchor_work_02",
+      "position": [
+        -1.166666666666667,
+        0,
+        -9
+      ]
+    },
+    "work_03": {
+      "node": "anchor_work_03",
+      "position": [
+        1.166666666666666,
+        0,
+        -9
+      ]
+    },
+    "work_04": {
+      "node": "anchor_work_04",
+      "position": [
+        3.5,
+        0,
+        -9
+      ]
+    },
+    "work_05": {
+      "node": "anchor_work_05",
+      "position": [
+        5.833333333333334,
+        0,
+        -9
+      ]
+    }
+  }
+}

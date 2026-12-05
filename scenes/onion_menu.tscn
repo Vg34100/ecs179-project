@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/onion_menu.gd" id="1_script"]
+
+[node name="OnionMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("1_script")
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 420.0
+offset_top = 620.0
+offset_right = 800.0
+offset_bottom = 650.0
+text = "Onion: F / Y"
+
+[node name="Panel" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dim" type="ColorRect" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.65)
+
+[node name="Center" type="CenterContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Box" type="PanelContainer" parent="Panel/Center"]
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Panel/Center/Box"]
+layout_mode = 2
+custom_minimum_size = Vector2(450, 0)
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Panel/Center/Box/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Onion"
+horizontal_alignment = 1
+
+[node name="Counts" type="Label" parent="Panel/Center/Box/Rows"]
+layout_mode = 2
+
+[node name="Colors" type="OptionButton" parent="Panel/Center/Box/Rows"]
+layout_mode = 2
+
+[node name="Amount" type="SpinBox" parent="Panel/Center/Box/Rows"]
+layout_mode = 2
+min_value = 1.0
+max_value = 100.0
+value = 5.0
+
+[node name="Deposit" type="Button" parent="Panel/Center/Box/Rows"]
+layout_mode = 2
+text = "Deposit"
+
+[node name="Withdraw" type="Button" parent="Panel/Center/Box/Rows"]
+layout_mode = 2
+text = "Withdraw"
+
+[node name="Status" type="Label" parent="Panel/Center/Box/Rows"]
+layout_mode = 2
+
+[node name="Close" type="Button" parent="Panel/Center/Box/Rows"]
+layout_mode = 2
+text = "Close (F / Y / Esc)"

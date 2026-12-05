@@ -1,0 +1,236 @@
+{
+  "id": "lift_gate_up",
+  "family": "lift",
+  "state": "up",
+  "category": "devices",
+  "label": "Bamboo lift gate / Up",
+  "required_type": "winged",
+  "required_strength": 10,
+  "style": "unit_square",
+  "colliders": [
+    {
+      "name": "moving_panel",
+      "center": [
+        0,
+        29,
+        0
+      ],
+      "size": [
+        28,
+        18,
+        4
+      ],
+      "enabled": true
+    },
+    {
+      "name": "gate_frame_-1",
+      "center": [
+        -17,
+        20.5,
+        0
+      ],
+      "size": [
+        2,
+        41,
+        4
+      ],
+      "enabled": true
+    },
+    {
+      "name": "gate_frame_1",
+      "center": [
+        17,
+        20.5,
+        0
+      ],
+      "size": [
+        2,
+        41,
+        4
+      ],
+      "enabled": true
+    },
+    {
+      "name": "gate_header",
+      "center": [
+        0,
+        42.5,
+        0
+      ],
+      "size": [
+        36,
+        3,
+        4
+      ],
+      "enabled": true
+    }
+  ],
+  "areas": [
+    {
+      "name": "passage_sensor",
+      "center": [
+        0,
+        8,
+        0
+      ],
+      "size": [
+        28,
+        16,
+        8
+      ]
+    }
+  ],
+  "default_state": "up",
+  "events": {
+    "Raise": [
+      {
+        "time": 1.19,
+        "event": "passage_open",
+        "anchor": "passage"
+      }
+    ],
+    "Lower": [
+      {
+        "time": 0.135,
+        "event": "passage_blocked",
+        "anchor": "passage"
+      }
+    ],
+    "Hold": []
+  },
+  "lift_distance": 20,
+  "clearance_when_open": 20,
+  "moving_node": "lifting_panel",
+  "closed_asset": "lift_gate_down",
+  "open_asset": "lift_gate_up",
+  "bbmodel": "models/devices/lift_gate_up.bbmodel",
+  "glb": "models/devices/lift_gate_up.glb",
+  "texture_pixels_per_unit": 1,
+  "export_structure": "rigid_node_hierarchy",
+  "geometry_elements": 16,
+  "groups": 14,
+  "bounds": {
+    "min": [
+      -19,
+      0,
+      -3
+    ],
+    "max": [
+      19,
+      44,
+      3
+    ],
+    "size": [
+      38,
+      44,
+      6
+    ]
+  },
+  "animations": [
+    {
+      "name": "Raise",
+      "length": 1.4,
+      "loop": false
+    },
+    {
+      "name": "Lower",
+      "length": 0.9,
+      "loop": false
+    },
+    {
+      "name": "Hold",
+      "length": 2,
+      "loop": true
+    }
+  ],
+  "anchors": {
+    "winged_handle_0_-1": {
+      "node": "anchor_winged_handle_0_-1",
+      "position": [
+        -13,
+        40,
+        0
+      ]
+    },
+    "winged_handle_0_1": {
+      "node": "anchor_winged_handle_0_1",
+      "position": [
+        -11,
+        40,
+        0
+      ]
+    },
+    "winged_handle_1_-1": {
+      "node": "anchor_winged_handle_1_-1",
+      "position": [
+        -7,
+        40,
+        0
+      ]
+    },
+    "winged_handle_1_1": {
+      "node": "anchor_winged_handle_1_1",
+      "position": [
+        -5,
+        40,
+        0
+      ]
+    },
+    "winged_handle_2_-1": {
+      "node": "anchor_winged_handle_2_-1",
+      "position": [
+        -1,
+        40,
+        0
+      ]
+    },
+    "winged_handle_2_1": {
+      "node": "anchor_winged_handle_2_1",
+      "position": [
+        1,
+        40,
+        0
+      ]
+    },
+    "winged_handle_3_-1": {
+      "node": "anchor_winged_handle_3_-1",
+      "position": [
+        5,
+        40,
+        0
+      ]
+    },
+    "winged_handle_3_1": {
+      "node": "anchor_winged_handle_3_1",
+      "position": [
+        7,
+        40,
+        0
+      ]
+    },
+    "winged_handle_4_-1": {
+      "node": "anchor_winged_handle_4_-1",
+      "position": [
+        11,
+        40,
+        0
+      ]
+    },
+    "winged_handle_4_1": {
+      "node": "anchor_winged_handle_4_1",
+      "position": [
+        13,
+        40,
+        0
+      ]
+    },
+    "passage": {
+      "node": "anchor_passage",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

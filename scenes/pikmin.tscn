@@ -4,6 +4,10 @@
 
 [ext_resource type="Script" path="res://scripts/pikmin/pikmin_carrying.gd" id="3_carrying"]
 
+[ext_resource type="Script" path="res://scripts/pikmin/pikmin_working.gd" id="4_working"]
+
+[ext_resource type="Script" path="res://scripts/pikmin/pikmin_hazards.gd" id="5_hazards"]
+
 [sub_resource type="CapsuleShape3D" id="Shape_pikmin"]
 radius = 0.15
 height = 0.6
@@ -22,3 +26,16 @@ scale = Vector3(0.06, 0.06, 0.06)
 
 [node name="Carrying" type="Node" parent="."]
 script = ExtResource("3_carrying")
+
+[node name="Working" type="Node" parent="."]
+script = ExtResource("4_working")
+
+[node name="Hazards" type="Node" parent="."]
+script = ExtResource("5_hazards")
+
+[node name="HazardStatus" type="Label3D" parent="."]
+visible = false
+position = Vector3(0, 1.0, 0)
+billboard = 1
+font_size = 28
+pixel_size = 0.005

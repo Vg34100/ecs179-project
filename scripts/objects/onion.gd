@@ -14,6 +14,7 @@ const PIKMIN_SCENES = {
 
 var spawn_index: int = 0
 
+@onready var storage: OnionStorage = $Storage
 @onready var animation_player: AnimationPlayer = $Visual/AnimationPlayer
 
 
@@ -22,12 +23,14 @@ func _ready() -> void:
 
 
 func accepts(kind: Carryable.Kind) -> bool:
-	return kind == Carryable.Kind.FOOD and not supported_types.is_empty()
+	return kind == Carryable.Kind.UPGRADE or (kind == Carryable.Kind.FOOD and not supported_types.is_empty())
 
 
 func receive(item: Carryable, crew: Array[Pikmin]) -> bool:
 	if not accepts(item.kind):
 		return false
+	if item.kind == Carryable.Kind.UPGRADE:
+		return receive_upgrade(item as OnionPickup)
 	produce_pikmin(choose_type(crew), item.seed_yield)
 	animation_player.clear_queue()
 	animation_player.play("ReceiveFood")
@@ -54,13 +57,30 @@ func choose_type(crew: Array[Pikmin]) -> Pikmin.Type:
 
 
 func produce_pikmin(pikmin_type: Pikmin.Type, amount: int) -> void:
-	for index in range(maxi(0, amount)):
-		var pikmin: Pikmin = PIKMIN_SCENES[pikmin_type].instantiate()
-		# spread each delivery around the onion instead of making one pile.
-		var angle := spawn_index * 2.4
-		var radius := 1.8 + 0.35 * (spawn_index % 3)
-		var offset := Vector3(cos(angle), 0.0, sin(angle)) * radius
-		spawn_index += 1
-		get_tree().current_scene.add_child(pikmin)
-		pikmin.global_position = $CollectionPoint.global_position + offset + Vector3.UP * 0.1
-		# ready to whistle for now. seed landing and plucking can go here later.
+	storage.receive_food(pikmin_type, amount)
+
+
+func spawn_pikmin(pikmin_type: Pikmin.Type) -> Pikmin:
+	var pikmin: Pikmin = PIKMIN_SCENES[pikmin_type].instantiate()
+	# instant leaf pikmin for now. seed flight and plucking can go here later.
+	var angle := spawn_index * 2.4
+	var radius := 1.8 + 0.35 * (spawn_index % 3)
+	spawn_index += 1
+	var offset := Vector3(cos(angle), 0.0, sin(angle)) * radius
+	get_tree().current_scene.add_child(pikmin)
+	pikmin.global_position = $CollectionPoint.global_position + offset + Vector3.UP * 0.1
+	return pikmin
+
+
+func receive_upgrade(pickup: OnionPickup) -> bool:
+	if pickup == null or pickup.applied:
+		return false
+	# the same item must never apply its reward twice.
+	pickup.applied = true
+	if pickup.upgrade == 0:
+		storage.field_limit = mini(storage.maximum_limit, storage.field_limit + maxi(0, pickup.capacity_increase))
+	else:
+		storage.unlock(pickup.unlock_type)
+	animation_player.play("ReceiveFood")
+	animation_player.queue("Idle")
+	return true

@@ -1,0 +1,116 @@
+{
+  "id": "bomb_rock_armed",
+  "family": "bomb",
+  "state": "armed",
+  "category": "resources",
+  "label": "Bomb rock / Armed",
+  "style": "unit_square",
+  "colliders": [
+    {
+      "name": "bomb_body",
+      "center": [
+        0,
+        2,
+        0
+      ],
+      "size": [
+        4,
+        4,
+        4
+      ],
+      "enabled": true
+    }
+  ],
+  "areas": [
+    {
+      "name": "pickup_zone",
+      "center": [
+        0,
+        2,
+        0
+      ],
+      "size": [
+        6,
+        6,
+        6
+      ]
+    }
+  ],
+  "default_state": "armed",
+  "events": {
+    "Arm": [
+      {
+        "time": 0.45,
+        "event": "fuse_lit",
+        "anchor": "blast_center"
+      }
+    ],
+    "Countdown": [
+      {
+        "time": 3,
+        "event": "explode",
+        "anchor": "blast_center",
+        "radius": 14,
+        "swap": "bomb_rock_spent"
+      }
+    ]
+  },
+  "fuse_seconds": 3,
+  "blast_radius": 14,
+  "spent_asset": "bomb_rock_spent",
+  "carry_weight": 1,
+  "max_carriers": 1,
+  "bbmodel": "models/resources/bomb_rock_armed.bbmodel",
+  "glb": "models/resources/bomb_rock_armed.glb",
+  "texture_pixels_per_unit": 1,
+  "export_structure": "rigid_node_hierarchy",
+  "geometry_elements": 4,
+  "groups": 5,
+  "bounds": {
+    "min": [
+      -2,
+      0,
+      -2
+    ],
+    "max": [
+      2,
+      9.120502093752982,
+      2
+    ],
+    "size": [
+      4,
+      9.120502093752982,
+      4
+    ]
+  },
+  "animations": [
+    {
+      "name": "Arm",
+      "length": 0.45,
+      "loop": false
+    },
+    {
+      "name": "Countdown",
+      "length": 3,
+      "loop": false
+    }
+  ],
+  "anchors": {
+    "carry_center": {
+      "node": "anchor_carry_center",
+      "position": [
+        0,
+        2,
+        0
+      ]
+    },
+    "blast_center": {
+      "node": "anchor_blast_center",
+      "position": [
+        0,
+        2,
+        0
+      ]
+    }
+  }
+}

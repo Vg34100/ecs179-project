@@ -1,0 +1,136 @@
+{
+  "id": "climbing_stick_extended",
+  "family": "stick",
+  "category": "traversal",
+  "state": "extended",
+  "label": "Climbing stick / Extended",
+  "style": "unit_square",
+  "colliders": [
+    {
+      "name": "climbing_stick",
+      "center": [
+        0,
+        16,
+        0
+      ],
+      "size": [
+        3,
+        30,
+        3
+      ],
+      "enabled": true
+    }
+  ],
+  "areas": [],
+  "default_state": "extended",
+  "events": {
+    "Retract": [
+      {
+        "time": 0,
+        "event": "climb_route_disabled",
+        "anchor": "climb_start"
+      }
+    ],
+    "Sway": []
+  },
+  "work_required": 30,
+  "extension": 20,
+  "state_assets": {
+    "retracted": "climbing_stick_retracted",
+    "extended": "climbing_stick_extended"
+  },
+  "climb_pikmin_only": true,
+  "bbmodel": "models/traversal/climbing_stick_extended.bbmodel",
+  "glb": "models/traversal/climbing_stick_extended.glb",
+  "texture_pixels_per_unit": 1,
+  "export_structure": "rigid_node_hierarchy",
+  "geometry_elements": 6,
+  "groups": 15,
+  "bounds": {
+    "min": [
+      -4,
+      0,
+      -3
+    ],
+    "max": [
+      4,
+      33.5076142302396,
+      3
+    ],
+    "size": [
+      8,
+      33.5076142302396,
+      6
+    ]
+  },
+  "animations": [
+    {
+      "name": "Retract",
+      "length": 1.3,
+      "loop": false
+    },
+    {
+      "name": "Sway",
+      "length": 3,
+      "loop": true
+    }
+  ],
+  "anchors": {
+    "climb_start": {
+      "node": "anchor_climb_start",
+      "position": [
+        0,
+        1,
+        -2
+      ]
+    },
+    "climb_top": {
+      "node": "anchor_climb_top",
+      "position": [
+        0,
+        31,
+        -1
+      ]
+    },
+    "landing": {
+      "node": "anchor_landing",
+      "position": [
+        0,
+        32,
+        -3
+      ]
+    },
+    "work_00": {
+      "node": "anchor_work_00",
+      "position": [
+        -3,
+        0,
+        -5
+      ]
+    },
+    "work_01": {
+      "node": "anchor_work_01",
+      "position": [
+        -1,
+        0,
+        -5
+      ]
+    },
+    "work_02": {
+      "node": "anchor_work_02",
+      "position": [
+        1,
+        0,
+        -5
+      ]
+    },
+    "work_03": {
+      "node": "anchor_work_03",
+      "position": [
+        3,
+        0,
+        -5
+      ]
+    }
+  }
+}

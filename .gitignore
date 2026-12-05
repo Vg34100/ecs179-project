@@ -4,3 +4,6 @@
 
 # Temporary copies of the Git editor plugin library.
 /addons/godot_git/bin/windows/~*
+
+/addons/gdUnit4/GdUnitRunner.cfg
+/reports/report_*/

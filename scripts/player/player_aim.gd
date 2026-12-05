@@ -10,6 +10,7 @@ extends Node
 var aim_target := Vector3.ZERO
 var aim_enemy: Enemy
 var aim_carryable: Carryable
+var aim_obstacle: Obstacle
 var aim_offset := Vector3(0, 0, -3)
 var trajectory_mesh := ImmediateMesh.new()
 
@@ -44,9 +45,10 @@ func update_aim(direction: Vector3, delta: float) -> void:
 	if is_instance_valid(aim_enemy):
 		# keep enemy priority so a nearby corpse doesn't steal a combat throw.
 		aim_carryable = null
+		aim_obstacle = null
 		aim_target = aim_enemy.get_aim_point()
 		aim_material.albedo_color = Color(1, 0.35, 0.2)
-	else:
+	elif not update_obstacle_aim():
 		update_carryable_aim()
 	player.get_node("AimTarget").global_position = aim_target + Vector3.UP * 0.03
 
@@ -132,3 +134,26 @@ func find_aim_carryable() -> Carryable:
 			best_distance = offset.length()
 			closest = item
 	return closest
+
+
+func update_obstacle_aim() -> bool:
+	if is_instance_valid(aim_obstacle):
+		if aim_obstacle.is_complete() or not can_snap_to_point(aim_obstacle.get_aim_point(), aim_release_distance):
+			aim_obstacle = null
+	if not is_instance_valid(aim_obstacle):
+		var distance := aim_snap_distance
+		for node in get_tree().get_nodes_in_group("obstacles"):
+			var obstacle := node as Obstacle
+			if obstacle.is_complete() or not can_snap_to_point(obstacle.get_aim_point(), aim_snap_distance):
+				continue
+			var offset := obstacle.get_aim_point() - (player.global_position + aim_offset)
+			offset.y = 0.0
+			if offset.length() < distance:
+				distance = offset.length()
+				aim_obstacle = obstacle
+	if not is_instance_valid(aim_obstacle):
+		return false
+	aim_carryable = null
+	aim_target = aim_obstacle.get_aim_point()
+	aim_material.albedo_color = Color(0.6, 0.85, 1.0)
+	return true

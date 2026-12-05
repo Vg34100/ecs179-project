@@ -1,0 +1,143 @@
+{
+  "id": "climbing_stick_retracted",
+  "family": "stick",
+  "category": "traversal",
+  "state": "retracted",
+  "label": "Climbing stick / Retracted",
+  "style": "unit_square",
+  "colliders": [
+    {
+      "name": "climbing_stick",
+      "center": [
+        0,
+        6,
+        0
+      ],
+      "size": [
+        3,
+        10,
+        3
+      ],
+      "enabled": true
+    }
+  ],
+  "areas": [],
+  "default_state": "retracted",
+  "events": {
+    "WorkShake": [
+      {
+        "time": 0.18,
+        "event": "bark_dust",
+        "anchor": "climb_start"
+      }
+    ],
+    "Extend": [
+      {
+        "time": 1.8,
+        "event": "climb_route_enabled",
+        "anchor": "climb_top",
+        "asset": "climbing_stick_extended"
+      }
+    ]
+  },
+  "work_required": 30,
+  "extension": 20,
+  "state_assets": {
+    "retracted": "climbing_stick_retracted",
+    "extended": "climbing_stick_extended"
+  },
+  "climb_pikmin_only": true,
+  "bbmodel": "models/traversal/climbing_stick_retracted.bbmodel",
+  "glb": "models/traversal/climbing_stick_retracted.glb",
+  "texture_pixels_per_unit": 1,
+  "export_structure": "rigid_node_hierarchy",
+  "geometry_elements": 6,
+  "groups": 15,
+  "bounds": {
+    "min": [
+      -4,
+      0,
+      -3
+    ],
+    "max": [
+      4,
+      13.5076142302396,
+      3
+    ],
+    "size": [
+      8,
+      13.5076142302396,
+      6
+    ]
+  },
+  "animations": [
+    {
+      "name": "WorkShake",
+      "length": 0.6,
+      "loop": true
+    },
+    {
+      "name": "Extend",
+      "length": 1.8,
+      "loop": false
+    }
+  ],
+  "anchors": {
+    "climb_start": {
+      "node": "anchor_climb_start",
+      "position": [
+        0,
+        1,
+        -2
+      ]
+    },
+    "climb_top": {
+      "node": "anchor_climb_top",
+      "position": [
+        0,
+        11,
+        -1
+      ]
+    },
+    "landing": {
+      "node": "anchor_landing",
+      "position": [
+        0,
+        12,
+        -3
+      ]
+    },
+    "work_00": {
+      "node": "anchor_work_00",
+      "position": [
+        -3,
+        0,
+        -5
+      ]
+    },
+    "work_01": {
+      "node": "anchor_work_01",
+      "position": [
+        -1,
+        0,
+        -5
+      ]
+    },
+    "work_02": {
+      "node": "anchor_work_02",
+      "position": [
+        1,
+        0,
+        -5
+      ]
+    },
+    "work_03": {
+      "node": "anchor_work_03",
+      "position": [
+        3,
+        0,
+        -5
+      ]
+    }
+  }
+}

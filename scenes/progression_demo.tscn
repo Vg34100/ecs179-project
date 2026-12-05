@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/test_level.tscn" id="1_world"]
+[ext_resource type="Script" path="res://scripts/objects/progression_demo.gd" id="2_script"]
+
+[node name="ProgressionDemo" instance=ExtResource("1_world")]
+script = ExtResource("2_script")

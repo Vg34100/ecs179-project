@@ -1,0 +1,104 @@
+{
+  "id": "bounce_mushroom",
+  "family": "mushroom",
+  "category": "traversal",
+  "label": "Bounce mushroom",
+  "style": "unit_square",
+  "colliders": [
+    {
+      "name": "mushroom_stem",
+      "center": [
+        0,
+        4,
+        0
+      ],
+      "size": [
+        5,
+        8,
+        5
+      ],
+      "enabled": true
+    }
+  ],
+  "areas": [
+    {
+      "name": "bounce_trigger",
+      "center": [
+        0,
+        16,
+        0
+      ],
+      "size": [
+        16,
+        2,
+        12
+      ]
+    }
+  ],
+  "events": {
+    "Bounce": [
+      {
+        "time": 0.262,
+        "event": "launch",
+        "anchor": "launch",
+        "velocity": [
+          0,
+          22,
+          8
+        ]
+      }
+    ],
+    "IdleSway": []
+  },
+  "launch_velocity": [
+    0,
+    22,
+    8
+  ],
+  "cooldown": 0.6,
+  "bbmodel": "models/traversal/bounce_mushroom.bbmodel",
+  "glb": "models/traversal/bounce_mushroom.glb",
+  "texture_pixels_per_unit": 1,
+  "export_structure": "rigid_node_hierarchy",
+  "geometry_elements": 5,
+  "groups": 5,
+  "bounds": {
+    "min": [
+      -10,
+      0,
+      -8
+    ],
+    "max": [
+      10,
+      15,
+      8
+    ],
+    "size": [
+      20,
+      15,
+      16
+    ]
+  },
+  "animations": [
+    {
+      "name": "Bounce",
+      "length": 0.75,
+      "loop": false
+    },
+    {
+      "name": "IdleSway",
+      "length": 3,
+      "loop": true
+    }
+  ],
+  "anchors": {
+    "launch": {
+      "node": "anchor_launch",
+      "position": [
+        0,
+        15,
+        0
+      ]
+    }
+  }
+}

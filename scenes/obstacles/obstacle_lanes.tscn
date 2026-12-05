@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Rail_material"]
+albedo_color = Color(0.32, 0.36, 0.31, 1)
+
+[sub_resource type="BoxMesh" id="Rail_mesh"]
+size = Vector3(0.4, 1.4, 8)
+material = SubResource("Rail_material")
+
+[sub_resource type="BoxShape3D" id="Rail_shape"]
+size = Vector3(0.4, 1.4, 8)
+
+[node name="ObstacleLanes" type="Node3D"]
+
+[node name="Rail0_Left" type="StaticBody3D" parent="."]
+position = Vector3(-11.6, 0.7, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rail0_Left"]
+shape = SubResource("Rail_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rail0_Left"]
+mesh = SubResource("Rail_mesh")
+
+[node name="Rail0_Right" type="StaticBody3D" parent="."]
+position = Vector3(-8.4, 0.7, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rail0_Right"]
+shape = SubResource("Rail_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rail0_Right"]
+mesh = SubResource("Rail_mesh")
+
+[node name="Hint0" type="Label3D" parent="."]
+position = Vector3(-10, 2.5, -3)
+billboard = 1
+font_size = 32
+pixel_size = 0.008
+text = "Any Pikmin"
+
+[node name="Rail1_Left" type="StaticBody3D" parent="."]
+position = Vector3(-5.0, 0.7, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rail1_Left"]
+shape = SubResource("Rail_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rail1_Left"]
+mesh = SubResource("Rail_mesh")
+
+[node name="Rail1_Right" type="StaticBody3D" parent="."]
+position = Vector3(-1.7999999999999998, 0.7, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rail1_Right"]
+shape = SubResource("Rail_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rail1_Right"]
+mesh = SubResource("Rail_mesh")
+
+[node name="Hint1" type="Label3D" parent="."]
+position = Vector3(-3.4, 2.5, -3)
+billboard = 1
+font_size = 32
+pixel_size = 0.008
+text = "Electric gate: yellow immune"
+
+[node name="Rail2_Left" type="StaticBody3D" parent="."]
+position = Vector3(1.7999999999999998, 0.7, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rail2_Left"]
+shape = SubResource("Rail_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rail2_Left"]
+mesh = SubResource("Rail_mesh")
+
+[node name="Rail2_Right" type="StaticBody3D" parent="."]
+position = Vector3(5.0, 0.7, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rail2_Right"]
+shape = SubResource("Rail_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rail2_Right"]
+mesh = SubResource("Rail_mesh")
+
+[node name="Hint2" type="Label3D" parent="."]
+position = Vector3(3.4, 2.5, -3)
+billboard = 1
+font_size = 32
+pixel_size = 0.008
+text = "Fire: red immune"
+
+[node name="Rail3_Left" type="StaticBody3D" parent="."]
+position = Vector3(8.4, 0.7, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rail3_Left"]
+shape = SubResource("Rail_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rail3_Left"]
+mesh = SubResource("Rail_mesh")
+
+[node name="Rail3_Right" type="StaticBody3D" parent="."]
+position = Vector3(11.6, 0.7, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rail3_Right"]
+shape = SubResource("Rail_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rail3_Right"]
+mesh = SubResource("Rail_mesh")
+
+[node name="Hint3" type="Label3D" parent="."]
+position = Vector3(10, 2.5, -3)
+billboard = 1
+font_size = 32
+pixel_size = 0.008
+text = "Water: blue immune"

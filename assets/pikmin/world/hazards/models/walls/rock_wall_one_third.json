@@ -1,0 +1,162 @@
+{
+  "id": "rock_wall_one_third",
+  "family": "wall",
+  "kind": "rock_wall",
+  "stage": 1,
+  "category": "walls",
+  "label": "Reinforced rock wall / 1/3",
+  "required_type": "bomb_rock",
+  "style": "unit_square",
+  "colliders": [
+    {
+      "name": "passage_blocker",
+      "center": [
+        0,
+        9.0,
+        0
+      ],
+      "size": [
+        28,
+        18,
+        6
+      ],
+      "enabled": true
+    }
+  ],
+  "areas": [],
+  "default_state": 1,
+  "events": {
+    "Hit": [
+      {
+        "time": 0.113,
+        "event": "impact",
+        "anchor": "damage_target"
+      }
+    ]
+  },
+  "health_fraction": 0.3333333333333333,
+  "remaining_stage": 1,
+  "max_health": 300,
+  "state_assets": {
+    "0": "rock_wall_broken",
+    "1": "rock_wall_one_third",
+    "2": "rock_wall_two_thirds",
+    "3": "rock_wall_full"
+  },
+  "explosives_only": true,
+  "bomb_hits": 3,
+  "blocking": true,
+  "break_swap": "rock_wall_broken",
+  "bbmodel": "models/walls/rock_wall_one_third.bbmodel",
+  "glb": "models/walls/rock_wall_one_third.glb",
+  "texture_pixels_per_unit": 1,
+  "export_structure": "rigid_node_hierarchy",
+  "geometry_elements": 10,
+  "groups": 13,
+  "bounds": {
+    "min": [
+      -16.5,
+      0,
+      -4
+    ],
+    "max": [
+      16.5,
+      18,
+      3.5
+    ],
+    "size": [
+      33,
+      18,
+      7.5
+    ]
+  },
+  "animations": [
+    {
+      "name": "Hit",
+      "length": 0.45,
+      "loop": false
+    }
+  ],
+  "anchors": {
+    "work_00": {
+      "node": "anchor_work_00",
+      "position": [
+        -10.5,
+        0,
+        -5
+      ]
+    },
+    "work_01": {
+      "node": "anchor_work_01",
+      "position": [
+        -7.5,
+        0,
+        -5
+      ]
+    },
+    "work_02": {
+      "node": "anchor_work_02",
+      "position": [
+        -4.5,
+        0,
+        -5
+      ]
+    },
+    "work_03": {
+      "node": "anchor_work_03",
+      "position": [
+        -1.5,
+        0,
+        -5
+      ]
+    },
+    "work_04": {
+      "node": "anchor_work_04",
+      "position": [
+        1.5,
+        0,
+        -5
+      ]
+    },
+    "work_05": {
+      "node": "anchor_work_05",
+      "position": [
+        4.5,
+        0,
+        -5
+      ]
+    },
+    "work_06": {
+      "node": "anchor_work_06",
+      "position": [
+        7.5,
+        0,
+        -5
+      ]
+    },
+    "work_07": {
+      "node": "anchor_work_07",
+      "position": [
+        10.5,
+        0,
+        -5
+      ]
+    },
+    "damage_target": {
+      "node": "anchor_damage_target",
+      "position": [
+        0,
+        9,
+        -3
+      ]
+    },
+    "path_center": {
+      "node": "anchor_path_center",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

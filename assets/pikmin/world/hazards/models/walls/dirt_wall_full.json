@@ -1,0 +1,160 @@
+{
+  "id": "dirt_wall_full",
+  "family": "wall",
+  "kind": "dirt_wall",
+  "stage": 3,
+  "category": "walls",
+  "label": "Dirt wall / Full",
+  "required_type": "all",
+  "style": "unit_square",
+  "colliders": [
+    {
+      "name": "passage_blocker",
+      "center": [
+        0,
+        9.5,
+        0
+      ],
+      "size": [
+        28,
+        19,
+        6
+      ],
+      "enabled": true
+    }
+  ],
+  "areas": [],
+  "default_state": 3,
+  "events": {
+    "Hit": [
+      {
+        "time": 0.113,
+        "event": "impact",
+        "anchor": "damage_target"
+      }
+    ]
+  },
+  "health_fraction": 1,
+  "remaining_stage": 3,
+  "max_health": 300,
+  "state_assets": {
+    "0": "dirt_wall_broken",
+    "1": "dirt_wall_one_third",
+    "2": "dirt_wall_two_thirds",
+    "3": "dirt_wall_full"
+  },
+  "blocking": true,
+  "break_swap": "dirt_wall_two_thirds",
+  "bbmodel": "models/walls/dirt_wall_full.bbmodel",
+  "glb": "models/walls/dirt_wall_full.glb",
+  "texture_pixels_per_unit": 1,
+  "export_structure": "rigid_node_hierarchy",
+  "geometry_elements": 6,
+  "groups": 13,
+  "bounds": {
+    "min": [
+      -16,
+      0,
+      -3
+    ],
+    "max": [
+      16,
+      19,
+      3
+    ],
+    "size": [
+      32,
+      19,
+      6
+    ]
+  },
+  "animations": [
+    {
+      "name": "Hit",
+      "length": 0.45,
+      "loop": false
+    }
+  ],
+  "anchors": {
+    "work_00": {
+      "node": "anchor_work_00",
+      "position": [
+        -10.5,
+        0,
+        -5
+      ]
+    },
+    "work_01": {
+      "node": "anchor_work_01",
+      "position": [
+        -7.5,
+        0,
+        -5
+      ]
+    },
+    "work_02": {
+      "node": "anchor_work_02",
+      "position": [
+        -4.5,
+        0,
+        -5
+      ]
+    },
+    "work_03": {
+      "node": "anchor_work_03",
+      "position": [
+        -1.5,
+        0,
+        -5
+      ]
+    },
+    "work_04": {
+      "node": "anchor_work_04",
+      "position": [
+        1.5,
+        0,
+        -5
+      ]
+    },
+    "work_05": {
+      "node": "anchor_work_05",
+      "position": [
+        4.5,
+        0,
+        -5
+      ]
+    },
+    "work_06": {
+      "node": "anchor_work_06",
+      "position": [
+        7.5,
+        0,
+        -5
+      ]
+    },
+    "work_07": {
+      "node": "anchor_work_07",
+      "position": [
+        10.5,
+        0,
+        -5
+      ]
+    },
+    "damage_target": {
+      "node": "anchor_damage_target",
+      "position": [
+        0,
+        9,
+        -3
+      ]
+    },
+    "path_center": {
+      "node": "anchor_path_center",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

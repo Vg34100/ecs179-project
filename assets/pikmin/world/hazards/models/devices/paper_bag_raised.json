@@ -1,0 +1,178 @@
+{
+  "id": "paper_bag_raised",
+  "family": "bag",
+  "category": "devices",
+  "state": "raised",
+  "required_strength": 20,
+  "label": "Squashable paper bag / Raised",
+  "style": "unit_square",
+  "colliders": [
+    {
+      "name": "paper_bag",
+      "center": [
+        0,
+        7,
+        0
+      ],
+      "size": [
+        16,
+        14,
+        12
+      ],
+      "enabled": true
+    }
+  ],
+  "areas": [
+    {
+      "name": "weight_area",
+      "center": [
+        0,
+        16,
+        0
+      ],
+      "size": [
+        14,
+        3,
+        10
+      ]
+    }
+  ],
+  "default_state": "raised",
+  "events": {
+    "Wobble": [
+      {
+        "time": 0.12,
+        "event": "paper_rustle",
+        "anchor": "weight_surface"
+      }
+    ],
+    "Crush": [
+      {
+        "time": 0.26,
+        "event": "weight_threshold_reached",
+        "anchor": "weight_surface"
+      },
+      {
+        "time": 1.3,
+        "event": "swap_to_flat",
+        "anchor": "weight_surface",
+        "asset": "paper_bag_flat"
+      }
+    ]
+  },
+  "purple_weight": 10,
+  "state_assets": {
+    "raised": "paper_bag_raised",
+    "flat": "paper_bag_flat"
+  },
+  "permanent_after_crush": true,
+  "bbmodel": "models/devices/paper_bag_raised.bbmodel",
+  "glb": "models/devices/paper_bag_raised.glb",
+  "texture_pixels_per_unit": 1,
+  "export_structure": "rigid_node_hierarchy",
+  "geometry_elements": 7,
+  "groups": 16,
+  "bounds": {
+    "min": [
+      -8,
+      0,
+      -6
+    ],
+    "max": [
+      8,
+      15,
+      6
+    ],
+    "size": [
+      16,
+      15,
+      12
+    ]
+  },
+  "animations": [
+    {
+      "name": "Wobble",
+      "length": 0.6,
+      "loop": false
+    },
+    {
+      "name": "Crush",
+      "length": 1.3,
+      "loop": false
+    }
+  ],
+  "anchors": {
+    "weight_surface": {
+      "node": "anchor_weight_surface",
+      "position": [
+        0,
+        15,
+        0
+      ]
+    },
+    "work_00": {
+      "node": "anchor_work_00",
+      "position": [
+        -5.25,
+        15,
+        0
+      ]
+    },
+    "work_01": {
+      "node": "anchor_work_01",
+      "position": [
+        -3.75,
+        15,
+        0
+      ]
+    },
+    "work_02": {
+      "node": "anchor_work_02",
+      "position": [
+        -2.25,
+        15,
+        0
+      ]
+    },
+    "work_03": {
+      "node": "anchor_work_03",
+      "position": [
+        -0.75,
+        15,
+        0
+      ]
+    },
+    "work_04": {
+      "node": "anchor_work_04",
+      "position": [
+        0.75,
+        15,
+        0
+      ]
+    },
+    "work_05": {
+      "node": "anchor_work_05",
+      "position": [
+        2.25,
+        15,
+        0
+      ]
+    },
+    "work_06": {
+      "node": "anchor_work_06",
+      "position": [
+        3.75,
+        15,
+        0
+      ]
+    },
+    "work_07": {
+      "node": "anchor_work_07",
+      "position": [
+        5.25,
+        15,
+        0
+      ]
+    }
+  }
+}

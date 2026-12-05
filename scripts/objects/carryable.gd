@@ -1,7 +1,7 @@
 class_name Carryable
 extends CharacterBody3D
 
-enum Kind { FOOD, TREASURE }
+enum Kind { FOOD, TREASURE, UPGRADE }
 
 @export var kind: Kind = Kind.FOOD
 @export_range(1, 30) var required_carriers: int = 1
