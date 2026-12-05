@@ -34,7 +34,7 @@ func add_to_squad(pikmin: Pikmin) -> void:
 	if pikmin.is_queued_for_deletion() or squad.has(pikmin) or pikmin.state not in [
 		Pikmin.State.IDLE, Pikmin.State.ATTACKING, Pikmin.State.LATCHED,
 		Pikmin.State.MOVING_TO_CARRY, Pikmin.State.CARRYING, Pikmin.State.WORKING,
-		Pikmin.State.PANICKING,
+		Pikmin.State.PANICKING, Pikmin.State.CHARGING
 	]:
 		return
 	if pikmin.state == Pikmin.State.PANICKING:
@@ -169,3 +169,14 @@ func wave_jump() -> void:
 			continue
 		var row := floori(index / 3.0)
 		pikmin.schedule_jump(wave_initial_delay + row * wave_jump_interval)
+	
+# Squad charges at the cursor	
+func charge() -> void:
+	if squad.is_empty():
+		return
+	GameAudio.play_at(&"whistle", player.global_position)
+	for pikmin in squad:
+		if is_instance_valid(pikmin):
+			pikmin.charge_to(aim.aim_target)
+	squad.clear()
+	update_squad_positions()

@@ -6,7 +6,7 @@ enum Type { RED, YELLOW, BLUE }
 # just the color for now. each type uses the same movement and combat.
 @export var pikmin_type: Type = Type.RED
 
-enum State { IDLE, FOLLOWING, THROWN, ATTACKING, LATCHED, MOVING_TO_CARRY, CARRYING, WORKING, PANICKING }
+enum State { IDLE, FOLLOWING, THROWN, ATTACKING, LATCHED, MOVING_TO_CARRY, CARRYING, WORKING, PANICKING, CHARGING }
 
 @export var jump_velocity: float = 4.5
 @export var move_speed: float = 8.0
@@ -34,6 +34,8 @@ var state: State = State.IDLE
 var is_catching_up: bool = false
 var follow_timer: float = 0.0
 var jump_timer: float = -1.0
+var charge_point := Vector3.ZERO
+var charge_time: float = 0.0
 
 @onready var hazards: PikminHazards = $Hazards
 @onready var working: PikminWorking = $Working
@@ -84,6 +86,8 @@ func _physics_process(delta: float) -> void:
 			desired_velocity = working.get_velocity(delta)
 		if state == State.PANICKING:
 			desired_velocity = hazards.get_velocity()
+		if state == State.CHARGING:
+			desired_velocity = get_charge_velocity(delta)
 
 		velocity.x = move_toward(velocity.x, desired_velocity.x, acceleration * delta)
 		velocity.z = move_toward(velocity.z, desired_velocity.z, acceleration * delta)
@@ -317,7 +321,8 @@ func detach_from_enemy() -> void:
 func can_be_bitten() -> bool:
 	return not is_queued_for_deletion() and state in [
 		State.IDLE, State.FOLLOWING, State.ATTACKING,
-		State.MOVING_TO_CARRY, State.CARRYING, State.WORKING, State.PANICKING,
+		State.MOVING_TO_CARRY, State.CARRYING, State.WORKING, 
+		State.PANICKING, State.CHARGING
 	]
 
 
@@ -376,3 +381,32 @@ func update_wave_jump(delta: float) -> void:
 		jump_timer = -1.0
 		if is_on_floor():
 			velocity.y = jump_velocity
+
+# Sets the charging state
+func charge_to(point: Vector3) -> void:
+	jump_timer = -1.0
+	working.cancel()
+	carrying.cancel()
+	detach_from_enemy()
+	follow_target = null
+	charge_point = point
+	charge_time = 0.0
+	state = State.CHARGING
+	collision_mask = 1
+
+# Carries out the charge
+func get_charge_velocity(delta: float) -> Vector3:
+	charge_time += delta
+	var direction := charge_point - global_position
+	direction.y = 0.0
+	# Timeout for the charge
+	if direction.length() > 1.2 and charge_time < 5.0:
+		return direction.normalized() * move_speed
+	# Arrived. Idle already finds items and obstacles,
+	# so manual check for enemies
+	var enemy := find_nearby_enemy()
+	if enemy != null:
+		start_attacking(enemy)
+	else:
+		stop_following()
+	return Vector3.ZERO

@@ -81,6 +81,8 @@ func _physics_process(delta: float) -> void:
 		squad.cycle_type(1)
 	if Input.is_action_just_pressed("throw"):
 		squad.throw_selected()
+	if Input.is_action_just_pressed("charge"):
+		squad.charge()
 	squad.update_whistle(delta)
 	$PlayerAudio.update_movement(delta, horizontal_velocity.length(), is_on_floor())
 
