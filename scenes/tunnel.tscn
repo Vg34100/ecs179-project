@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dvr3aqdue70eo"]
+
+[ext_resource type="Script" uid="uid://d0r28yoeuucdf" path="res://scripts/world/tunnel.gd" id="1_yxtfq"]
+
+[node name="Tunnel" type="Node3D" unique_id=1945299564]
+script = ExtResource("1_yxtfq")
