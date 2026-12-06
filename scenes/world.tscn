@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://biw3hgsa8ihhm"]
 
+[ext_resource type="PackedScene" uid="uid://vo6riaxs7m4q" path="res://scenes/hill.tscn" id="1_jhx03"]
 [ext_resource type="PackedScene" uid="uid://bhjwiduaa2r4j" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://cuf8fccua1h2h" path="res://scenes/red_pikmin.tscn" id="2_red"]
 [ext_resource type="PackedScene" path="res://scenes/bulborb.tscn" id="4_bulborb"]
@@ -47,8 +48,52 @@ shadow_enabled = true
 shadow_opacity = 0.65
 directional_shadow_max_distance = 40.0
 
+[node name="WallWest" parent="." unique_id=354064610 instance=ExtResource("1_jhx03")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.547603, 0, 0.28759575)
+top_size = Vector2(1, 24)
+height = 2.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.1882353, 0.2509804, 0.21176471, 1)
+side_color = Color(0.1882353, 0.2509804, 0.21176471, 1)
+
+[node name="WallEast" parent="." unique_id=230877612 instance=ExtResource("1_jhx03")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.532068, 0, 0.33112305)
+top_size = Vector2(1, 24)
+height = 2.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.1882353, 0.2509804, 0.21176471, 1)
+side_color = Color(0.1882353, 0.2509804, 0.21176471, 1)
+
+[node name="WallSouth" parent="." unique_id=1582863708 instance=ExtResource("1_jhx03")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 11.82851)
+top_size = Vector2(28, 1)
+height = 2.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.1882353, 0.2509804, 0.21176471, 1)
+side_color = Color(0.1882353, 0.2509804, 0.21176471, 1)
+
+[node name="WallNorth" parent="." unique_id=333392670 instance=ExtResource("1_jhx03")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.215315)
+top_size = Vector2(28, 1)
+height = 2.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.1882353, 0.2509804, 0.21176471, 1)
+side_color = Color(0.1882353, 0.2509804, 0.21176471, 1)
+
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=479041898]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1525574e-07, 0, 0.0046688914)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00787425, 0.03332901, 0.15265626)
 mesh = SubResource("Plane_ground")
 
 [node name="GroundCollision" type="StaticBody3D" parent="Floor" unique_id=1347180662]
