@@ -112,7 +112,7 @@ Charge: F
 Onion menu: F (near Onion) / Y
 Dismiss: E / X
 Switch type: Z / C / LB / RB
-Pause: Esc"
+Pause: Esc / Start"
 
 [node name="AimModeButton" type="CheckButton" parent="CenterContainer/ControlsPanel/VBoxContainer" unique_id=2127200391]
 unique_name_in_owner = true
