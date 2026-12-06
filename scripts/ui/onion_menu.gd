@@ -1,28 +1,39 @@
 extends CanvasLayer
+# Onion menu. Store Pikmin in the Onion.
+
+@onready var panel: Control = $Panel
+@onready var hint:  Label = $Hint
+@onready var amount: SpinBox = %Amount
+@onready var status: Label = %Status
+@onready var field_text:  Label = %FieldText
+@onready var field_bar:  ProgressBar = %FieldBar
+@onready var withdraw_button: Button = %Withdraw
+
+
+const COLOR_NAMES = ["Red", "Yellow", "Blue"]
 
 var storage: OnionStorage
-@onready var panel: Control = $Panel
-@onready var colors: OptionButton = $Panel/Center/Box/Rows/Colors
-@onready var amount: SpinBox = $Panel/Center/Box/Rows/Amount
-@onready var counts: Label = $Panel/Center/Box/Rows/Counts
-@onready var status: Label = $Panel/Center/Box/Rows/Status
-@onready var withdraw_button: Button = $Panel/Center/Box/Rows/Withdraw
+var selected_color: int = 0
+var cards: Array[Button] = []
 
 
 func _ready() -> void:
 	panel.hide()
-	for color in ["Red", "Yellow", "Blue"]:
-		colors.add_item(color)
-	$Panel/Center/Box/Rows/Deposit.pressed.connect(transfer.bind(true))
+	cards = [%RedCard, %YellowCard, %BlueCard]
+	var group := ButtonGroup.new()
+	for color in cards.size():
+		cards[color].button_group = group
+		cards[color].pressed.connect(select_color.bind(color))
+	%Deposit.pressed.connect(transfer.bind(true))
 	withdraw_button.pressed.connect(transfer.bind(false))
-	$Panel/Center/Box/Rows/Close.pressed.connect(close_menu)
+	%Close.pressed.connect(close_menu)
 
 
 func _process(_delta: float) -> void:
 	if panel.visible:
 		update_counts()
 	else:
-		$Hint.visible = not get_tree().paused and find_storage() != null
+		hint.visible = not get_tree().paused and find_storage() != null
 
 
 func _input(event: InputEvent) -> void:
@@ -53,14 +64,12 @@ func find_storage() -> OnionStorage:
 func open_menu() -> void:
 	if not is_instance_valid(storage):
 		return
-	var selected := false
-	for color in range(3):
-		colors.set_item_disabled(color, not storage.is_unlocked(color))
-		if storage.is_unlocked(color) and not selected:
-			colors.select(color)
-			selected = true
+	for color in cards.size():
+		if storage.is_unlocked(color):
+			select_color(color)
+			break
 	status.text = "Only following Pikmin are deposited."
-	$Hint.hide()
+	hint.hide()
 	panel.show()
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -68,10 +77,22 @@ func open_menu() -> void:
 	update_counts()
 
 
+func select_color(color: int) -> void:
+	selected_color = color
+	cards[color].button_pressed = true
+
+
 func update_counts() -> void:
-	counts.text = "Stored: Red %d | Yellow %d | Blue %d\nOn field: %d / %d" % [
-		storage.count_stored(0), storage.count_stored(1), storage.count_stored(2), storage.count_field(), storage.field_limit
-	]
+	for color in cards.size():
+		var card := cards[color]
+		var unlocked := storage.is_unlocked(color)
+		card.disabled = not unlocked
+		card.modulate.a = 1.0 if unlocked else 0.5
+		var count_label: Label = card.get_node("VBoxContainer/Count")
+		count_label.text = "Stored: %d" % storage.count_stored(color) if unlocked else "Locked"
+	field_text.text = "%d / %d" % [storage.count_field(), storage.field_limit]
+	field_bar.max_value = storage.field_limit
+	field_bar.value = storage.count_field()
 
 
 func transfer(depositing: bool) -> void:
@@ -79,10 +100,10 @@ func transfer(depositing: bool) -> void:
 	var squad: PlayerSquad = player.get_node("Squad")
 	var moved := 0
 	if depositing:
-		moved = storage.deposit(squad, colors.selected, int(amount.value))
+		moved = storage.deposit(squad, selected_color, int(amount.value))
 	else:
-		moved = storage.withdraw(squad, colors.selected, int(amount.value))
-	status.text = "%s %d Pikmin." % ["Stored" if depositing else "Withdrew", moved]
+		moved = storage.withdraw(squad, selected_color, int(amount.value))
+	status.text = "%s %d %s Pikmin." % ["Stored" if depositing else "Withdrew", moved, COLOR_NAMES[selected_color]]
 	update_counts()
 
 
