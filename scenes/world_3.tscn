@@ -4,7 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://bhjwiduaa2r4j" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://dvr3aqdue70eo" path="res://scenes/tunnel.tscn" id="2_b3666"]
 [ext_resource type="PackedScene" uid="uid://cuf8fccua1h2h" path="res://scenes/red_pikmin.tscn" id="2_red"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/electric_gate.tscn" id="3_obkij"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/dirt_wall.tscn" id="3_oyiwx"]
 [ext_resource type="PackedScene" path="res://scenes/bulborb.tscn" id="4_bulborb"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/water_geyser.tscn" id="5_7dsii"]
 [ext_resource type="PackedScene" path="res://scenes/dwarf_bulborb.tscn" id="5_dwarf"]
 [ext_resource type="PackedScene" path="res://scenes/yellow_pikmin.tscn" id="6_yellow"]
 [ext_resource type="PackedScene" path="res://scenes/blue_pikmin.tscn" id="7_blue"]
@@ -129,7 +132,7 @@ side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
 
 [node name="RidgeMidEast" parent="." unique_id=1582608423 instance=ExtResource("1_lkfvj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -4)
-top_size = Vector2(6, 4)
+top_size = Vector2(8, 4)
 height = 4.0
 slope_north = 0.6
 slope_south = 0.6
@@ -139,8 +142,8 @@ top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
 side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
 
 [node name="RidgeEast" parent="." unique_id=1397443263 instance=ExtResource("1_lkfvj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.75, 0, -4)
-top_size = Vector2(12.5, 4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.61308, 0, -4)
+top_size = Vector2(14, 4)
 height = 4.0
 slope_north = 0.6
 slope_south = 0.6
@@ -201,7 +204,7 @@ top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
 side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
 
 [node name="Boulder2" parent="." unique_id=914763550 instance=ExtResource("1_lkfvj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.25, 0, -24.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.25, 0, -24.75)
 top_size = Vector2(2.5, 2.5)
 height = 2.1999999999999997
 slope_north = 0.0
@@ -249,8 +252,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -4)
 length = 5.2
 rock_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
 
+[node name="Tunnel2" parent="." unique_id=859130719 instance=ExtResource("2_b3666")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -26.627)
+length = 5.2
+inner_width = 4.0
+total_height = 4.0
+rock_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+
+[node name="Tunnel3" parent="." unique_id=1133542217 instance=ExtResource("2_b3666")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -21.574)
+length = 5.2
+inner_width = 4.0
+total_height = 4.0
+rock_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+
+[node name="DirtWall" parent="." unique_id=1883560977 instance=ExtResource("3_oyiwx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.962936, 0, -2.5837498)
+
+[node name="ElectricGate" parent="." unique_id=308193494 instance=ExtResource("3_obkij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.007, 0, -19.758)
+max_health = 100
+
+[node name="WaterGeyser" parent="." unique_id=127197874 instance=ExtResource("5_7dsii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.922638, 0.05, -27.498846)
+
+[node name="WaterGeyser2" parent="." unique_id=895961608 instance=ExtResource("5_7dsii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.875975, 0.05, -24.194847)
+
 [node name="JumpLog2" type="StaticBody3D" parent="." unique_id=2118453370]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.192, -15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.192, -20)
 
 [node name="Mesh" type="MeshInstance3D" parent="JumpLog2" unique_id=1697231462]
 mesh = SubResource("BoxMesh_lkfvj")
@@ -259,7 +289,7 @@ mesh = SubResource("BoxMesh_lkfvj")
 shape = SubResource("BoxShape3D_b3666")
 
 [node name="JumpLog" type="StaticBody3D" parent="." unique_id=2145071570]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.192, -18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.192, -24)
 
 [node name="Mesh" type="MeshInstance3D" parent="JumpLog" unique_id=1795776854]
 mesh = SubResource("BoxMesh_lkfvj")
@@ -268,7 +298,7 @@ mesh = SubResource("BoxMesh_lkfvj")
 shape = SubResource("BoxShape3D_b3666")
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=1001700886]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42868948, -0.18132901, 0.70724463)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25460768, -0.14051938, 0.79404616)
 mesh = SubResource("Plane_ground")
 
 [node name="GroundCollision" type="StaticBody3D" parent="Floor" unique_id=564777090]
@@ -328,6 +358,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.05, -25)
 [node name="Bulborb2" parent="." unique_id=2071389641 instance=ExtResource("4_bulborb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.05, -15)
 
+[node name="Bulborb3" parent="." unique_id=1129453422 instance=ExtResource("4_bulborb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.439, 2.2, -3.819)
+
+[node name="Bulborb4" parent="." unique_id=1741222632 instance=ExtResource("4_bulborb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.009626, 0.05, -5.903901)
+
 [node name="Dwarf1" parent="." unique_id=859675043 instance=ExtResource("5_dwarf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.2, -4)
 
@@ -335,7 +371,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.2, -4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.05, -4)
 
 [node name="Dwarf3" parent="." unique_id=24061738 instance=ExtResource("5_dwarf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.05, -8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7569733, 0.05, -12.909105)
 
 [node name="Dwarf4" parent="." unique_id=701275915 instance=ExtResource("5_dwarf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.05, -15)
@@ -350,12 +386,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.05, 6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, -3)
 
 [node name="DuckTreasure" parent="." unique_id=187973261 instance=ExtResource("9_treasure")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.05, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.985863, 0.05, -27.592745)
 required_carriers = 4
 max_carriers = 7
 
 [node name="GoldTreasure" parent="." unique_id=1768715094 instance=ExtResource("13_gold")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.05, -9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.014, 0.05, -25.261)
 required_carriers = 6
 max_carriers = 9
 
