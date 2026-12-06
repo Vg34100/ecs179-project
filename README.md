@@ -91,7 +91,7 @@ The XML files are snapshots of actual runs, not proof that every future revision
 | Pablo Rodriguez Quinonez | [Vg34100](https://github.com/Vg34100) | Game Logic | Game Feel |
 | Jocelyn Vu | [jocelynvu](https://github.com/jocelynvu) | User Interface and Input | Press Kit and Trailer |
 | Pei Yu Lin / Jasmine | [LinpyJasmine](https://github.com/LinpyJasmine) | Movement/Physics | Audio |
-| Henry Nguyen | [] | Level and World Designer | Gameplay Testing |
+| Henry Nguyen | [henrynguyen05](https://github.com/henrynguyen05) | Level and World Designer | Gameplay Testing |
 | Johnny Betmansour | [] | AI and Behavior Designer | Player Onboarding and Tutorial Design |
 | William Tulius | [] | User Interface and Input | [] |
 
@@ -205,23 +205,58 @@ The [gameplay recording](.github/videos/gameplay-demo.mp4) shows a delivery bein
 []
 
 ---
-## Henry Nguyen — []
+## Henry Nguyen — henrynguyen05
 
-### Main role: []
+### Main role: Level and World Designer
 
-[]
+I designed and built the game's third level, Day 3. The layout decision was based around the existing systems that were already built. From the logic to the (straight-line carrying, Olimar's 1.28 m jump, CharacterBody3D slope limits) so the level works with the team's code without changing it.
 
-### Subrole: []
+#### Day 3 level: (scenes/world_3.tscn)
+The map is 64 x 60, so it more than twice the area of Day 2 (40 x 36 m). It is split by a 4.5 m rock ridge running east to west across the middle. Base camp (Ship, Onion, starting squad) sits in the south; most treasure sits north of the ridge, so every trip to get across the ridge is a challenge. 
 
-[]
+- **Three ways across the ridge, each with a different feel:**
+  - Tunnel (center): the shortest route. Blocked with a dirt wall (needs Pikmins to break it) to create more resistance. 
+  - Ridge Pass (west): a raised ramp with 20-degree ramps on both ends. Slower, but Olimar and the whole squad can walk over it. One of the rubber duck treasures comes home this way. Where it is blocked by Fire Geysers making it so that only the red Pikmins can go through. 
+  - East Gap: a opening at ground level, framed by two short rock pillars so it reads from base camp. Also blocked by a dirt wall to make it harder to pass. The gold nugget treasure comes home through it.
+- **Obstacles**: two fallen logs, five boulders, and 4 m boundary walls on all four sides.
+- **Hidden Bunker**: A bunnker in the top right corner with a electrical gate (only yellow Pikmins can destroy it) to protect the Gold Treasure
+
+Designing around straight-line carrying. Our carry code walks items in a straight line to the nearest Ship (treasure) or Onion (food), with no pathfinding. A treasure placed behind a wall would be stuck forever. I placed every treasure and food item so that its straight line home runs through one of the three crossings: the item, the center of its crossing and its drop-off point are all on one line.
+
+#### Hill system (scripts/world/hill.gd, scenes/hill.tscn)
+
+A reusable terrain block that builds its own 3D mesh and collision from numbers in the Inspector: top size, height, and a separate slope width for each of the four sides. One script makes hills, ramps, plateaus, cliffs, walls, logs and boulders; all terrain pieces in Day 3 are Hill nodes with different settings.
+
+- **Walkable vs. wall is a design setting.** Slope angle = atan(height / slope width). Under 45°, Olimar, Pikmin, enemies and carried treasure walk up it; steeper, or a slope of 0, makes a cliff.
+
+- **Separate top and side colours** so hills read as grass on top with dirt or rock sides.
+Collision matches the mesh exactly, since both are built from the same eight corner points (a ConvexPolygonShape3D).
+
+#### Tunnel system (scripts/world/tunnel.gd, scenes/tunnel.tscn)
+
+A passage through rock with two walls and a roof, sized from the Inspector (length, inner width and height, wall thickness, total height).
+
+- The roof fades while Olimar is inside. Our camera follows from behind and above, so inside a tunnel the roof would hide Olimar completely. An Area3D inside the tunnel fades the roof to 12% opacity over 0.25 s when Olimar enters and brings it back when he leaves. It checks the player group, so Pikmin walking through don't trigger it.
+- Aiming still works inside. The roof's collider is placed from 2.6 m to 4.5 m high. Olimar's aim ray starts 4 m above him, which is inside the roof, so the ray ignores the roof and the aim circle lands on the tunnel floor instead of on top of the tunnel.
+- Sized for big treasure: a 5 m wide passage so the engine and its 8 carriers fit through.
+- Also used to make the den/bunker in the top right corner
+
+
+### Subrole: Gameplay Testing
+
+- I tested every route, obstacle and wall in all three levels by playing them and pushing on the edges: jumping at every wall, carrying every treasure home, and trying to climb things that should be unclimbable.
+- I made sure all the treasures can get back to the Ship. To ensure that they don't get stuck and the game will not be complete.
+- I made sure all the foods can get back to the Onion so that they can duplicate so that the other features in the map can be completed as well
+- Made sure the levels were able to be completed
 
 ### Contributions outside these roles
 
-[]
+Level progression to Day 3 (scripts/ui/hud.gd, scenes/world.tscn, scenes/world_2.tscn): the day-end screen originally only knew how to go from Day 1 to Day 2. I worked on making each level's HUD point to the next level, so winning Day 2 now leads to Day 3, the end screen shows the correct day number.
 
 ### Joint contributions
 
-[]
+- **Carrying system**: Day 3's layout depends on the team's carryable.gd, especially its straight-line movement to the nearest delivery point. The three new carryables are inherited scenes of the shared carryable.tscn. Worked with the team to ensure the pathfinding was correct and implemented the same as all the other levels. 
+- **HUD and day flow**: the hud.gd progression change sits inside the HUD's existing day-end logic and needed to fit with its newer Allow Day Advance setting.
 
 ### Competency claims
 
