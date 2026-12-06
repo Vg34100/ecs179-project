@@ -2,6 +2,28 @@
 
 [ext_resource type="Script" uid="uid://cumuwi4a3uopn" path="res://scripts/ui/pause_menu.gd" id="1_n87rw"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dpuig"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.10980392, 0.12156863, 0.14901961, 0.9019608)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04r50"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.10980392, 0.12156863, 0.14901961, 0.9019608)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
 [node name="PauseMenu" type="CanvasLayer" unique_id=160101611]
 process_mode = 3
 layer = 10
@@ -25,6 +47,7 @@ grow_vertical = 2
 [node name="MainPanel" type="PanelContainer" parent="CenterContainer" unique_id=575254362]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dpuig")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MainPanel" unique_id=404586199]
 custom_minimum_size = Vector2(260, 0)
@@ -34,7 +57,7 @@ theme_override_constants/separation = 12
 [node name="Label" type="Label" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=553690191]
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
-text = "Paused"
+text = "PAUSED"
 horizontal_alignment = 1
 
 [node name="ResumeButton" type="Button" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=998435931]
@@ -65,6 +88,7 @@ text = "Quit"
 [node name="ControlsPanel" type="PanelContainer" parent="CenterContainer" unique_id=1133657327]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_04r50")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/ControlsPanel" unique_id=931758116]
 custom_minimum_size = Vector2(360, 0)
@@ -74,7 +98,7 @@ theme_override_constants/separation = 12
 [node name="Label" type="Label" parent="CenterContainer/ControlsPanel/VBoxContainer" unique_id=647925260]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "Controls"
+text = "CONTROLS"
 horizontal_alignment = 1
 
 [node name="Label2" type="Label" parent="CenterContainer/ControlsPanel/VBoxContainer" unique_id=941605385]
