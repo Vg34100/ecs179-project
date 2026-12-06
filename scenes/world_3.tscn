@@ -250,7 +250,7 @@ length = 5.2
 rock_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
 
 [node name="JumpLog2" type="StaticBody3D" parent="." unique_id=2118453370]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.192, -15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.192, -20)
 
 [node name="Mesh" type="MeshInstance3D" parent="JumpLog2" unique_id=1697231462]
 mesh = SubResource("BoxMesh_lkfvj")
@@ -259,7 +259,7 @@ mesh = SubResource("BoxMesh_lkfvj")
 shape = SubResource("BoxShape3D_b3666")
 
 [node name="JumpLog" type="StaticBody3D" parent="." unique_id=2145071570]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.192, -18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.192, -24)
 
 [node name="Mesh" type="MeshInstance3D" parent="JumpLog" unique_id=1795776854]
 mesh = SubResource("BoxMesh_lkfvj")
