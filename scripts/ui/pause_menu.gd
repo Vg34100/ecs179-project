@@ -11,7 +11,7 @@ extends CanvasLayer
 @onready var main_menu_button: Button = %MainMenuButton
 @onready var aim_mode_button: CheckButton = %AimModeButton
 @onready var sensitivity_slider: HSlider = %SensitivitySlider
-@onready var sensitivity_box: HBoxContainer = %SensitivityBox
+@onready var sensitivity_box: VBoxContainer = %SensitivityBox
 
 func _ready() -> void:
 	hide()

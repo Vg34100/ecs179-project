@@ -7,9 +7,12 @@ extends CharacterBody3D
 @export var rotation_speed: float = 12.0
 @export var stick_look_speed: float = 2.5
 @export var mouse_sensitivity: float = 0.003
+@export var max_health: int = 5
 
 var knockback := Vector3.ZERO
 var knockback_time: float = 0.0
+
+var health: int = 0
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var olimar: Node3D = $Olimar
@@ -17,6 +20,7 @@ var knockback_time: float = 0.0
 @onready var aim: PlayerAim = $Aim
 @onready var squad: PlayerSquad = $Squad
 
+signal died
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -25,6 +29,8 @@ func _ready() -> void:
 	if music != null and music.stream is AudioStreamOggVorbis:
 		var track := music.stream as AudioStreamOggVorbis
 		track.loop = true
+	
+	health = max_health
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -98,12 +104,20 @@ func rotate_camera(amount: Vector2) -> void:
 
 
 func get_hit(source: Vector3) -> void:
-	if knockback_time > 0.0:
+	if knockback_time > 0.0 or health <= 0:
 		return
 	var direction := global_position - source
 	direction.y = 0.0
 	if direction.length_squared() < 0.01:
 		direction = Vector3.BACK
-	# a brief push wins over movement input. player health can be added later.
+	# a brief push wins over movement input.
 	knockback = direction.normalized() * 7.0
 	knockback_time = 0.25
+	health -= 1
+	if health <= 0:
+		died.emit()
+
+# get_hit was already implemented, and anything with get_bitten
+# can get attacked by enemies, so I just made get_bitten call get_hit
+func get_bitten(source: Vector3) -> void:
+	get_hit(source)
