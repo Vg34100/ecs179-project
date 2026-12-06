@@ -16,6 +16,79 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n87rw"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.10980392, 0.12156863, 0.14901961, 0.9372549)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahhtf"]
+bg_color = Color(0.23921569, 0.2509804, 0.28627452, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oo0fn"]
+bg_color = Color(0.18039216, 0.19215687, 0.23921569, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ysmq"]
+bg_color = Color(0.3019608, 0.31764707, 0.36078432, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6fi6k"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uo2fv"]
+bg_color = Color(0.23921569, 0.2509804, 0.28627452, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_047uy"]
+bg_color = Color(0.18039216, 0.19215687, 0.23921569, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5pdws"]
+bg_color = Color(0.3019608, 0.31764707, 0.36078432, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hd3ao"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="HUD" type="CanvasLayer" unique_id=1995656366]
 layer = 5
 script = ExtResource("1_ahhtf")
@@ -204,6 +277,7 @@ grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="DayEndScreen/CenterContainer" unique_id=1063885587]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n87rw")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="DayEndScreen/CenterContainer/PanelContainer" unique_id=1674708624]
 custom_minimum_size = Vector2(320, 0)
@@ -227,9 +301,17 @@ horizontal_alignment = 1
 [node name="PlayAgainButton" type="Button" parent="DayEndScreen/CenterContainer/PanelContainer/VBoxContainer" unique_id=54621604]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahhtf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oo0fn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5ysmq")
+theme_override_styles/focus = SubResource("StyleBoxFlat_6fi6k")
 text = "Play Again"
 
 [node name="MainMenuButton" type="Button" parent="DayEndScreen/CenterContainer/PanelContainer/VBoxContainer" unique_id=659864351]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_uo2fv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_047uy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5pdws")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hd3ao")
 text = "Main Menu"

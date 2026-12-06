@@ -13,6 +13,37 @@ corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahhtf"]
+bg_color = Color(0.23921569, 0.2509804, 0.28627452, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ysmq"]
+bg_color = Color(0.18039216, 0.19215687, 0.23921569, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oo0fn"]
+bg_color = Color(0.3019608, 0.31764707, 0.36078432, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6fi6k"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04r50"]
 content_margin_left = 24.0
 content_margin_top = 24.0
@@ -63,26 +94,46 @@ horizontal_alignment = 1
 [node name="ResumeButton" type="Button" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=998435931]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahhtf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5ysmq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oo0fn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_6fi6k")
 text = "Resume"
 
 [node name="RestartButton" type="Button" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=1659129033]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahhtf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5ysmq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oo0fn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_6fi6k")
 text = "Restart"
 
 [node name="ControlsButton" type="Button" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=222572517]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahhtf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5ysmq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oo0fn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_6fi6k")
 text = "Controls"
 
 [node name="MainMenuButton" type="Button" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=608047557]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahhtf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5ysmq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oo0fn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_6fi6k")
 text = "Main Menu"
 
 [node name="QuitButton" type="Button" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=432625391]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahhtf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5ysmq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oo0fn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_6fi6k")
 text = "Quit"
 
 [node name="ControlsPanel" type="PanelContainer" parent="CenterContainer" unique_id=1133657327]
@@ -150,4 +201,8 @@ text = "Drag Camera: middle mouse / left alt"
 [node name="BackButton" type="Button" parent="CenterContainer/ControlsPanel/VBoxContainer" unique_id=853880213]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahhtf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5ysmq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oo0fn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_6fi6k")
 text = "Back"
