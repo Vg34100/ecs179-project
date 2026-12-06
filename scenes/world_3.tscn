@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/obstacles/electric_gate.tscn" id="3_obkij"]
 [ext_resource type="PackedScene" path="res://scenes/obstacles/dirt_wall.tscn" id="3_oyiwx"]
 [ext_resource type="PackedScene" path="res://scenes/bulborb.tscn" id="4_bulborb"]
-[ext_resource type="PackedScene" path="res://scenes/obstacles/fire_geyser.tscn" id="5_7dsii"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/water_geyser.tscn" id="5_7dsii"]
 [ext_resource type="PackedScene" path="res://scenes/dwarf_bulborb.tscn" id="5_dwarf"]
 [ext_resource type="PackedScene" path="res://scenes/yellow_pikmin.tscn" id="6_yellow"]
 [ext_resource type="PackedScene" path="res://scenes/blue_pikmin.tscn" id="7_blue"]
@@ -273,11 +273,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.962936, 0, -2.5837498)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.007, 0, -19.758)
 max_health = 100
 
-[node name="FireGeyser" parent="." unique_id=7003158 instance=ExtResource("5_7dsii")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.242907, 0.05, -27.313992)
+[node name="WaterGeyser" parent="." unique_id=127197874 instance=ExtResource("5_7dsii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.922638, 0.05, -27.498846)
 
-[node name="FireGeyser2" parent="." unique_id=388848516 instance=ExtResource("5_7dsii")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.932894, 0.05, -24.531588)
+[node name="WaterGeyser2" parent="." unique_id=895961608 instance=ExtResource("5_7dsii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.875975, 0.05, -24.194847)
 
 [node name="JumpLog2" type="StaticBody3D" parent="." unique_id=2118453370]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.192, -20)
