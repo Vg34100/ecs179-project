@@ -9,7 +9,9 @@ extends CanvasLayer
 @onready var controls_button: Button = %ControlsButton
 @onready var back_button: Button = %BackButton
 @onready var main_menu_button: Button = %MainMenuButton
-
+@onready var aim_mode_button: CheckButton = %AimModeButton
+@onready var sensitivity_slider: HSlider = %SensitivitySlider
+@onready var sensitivity_box: HBoxContainer = %SensitivityBox
 
 func _ready() -> void:
 	hide()
@@ -20,6 +22,15 @@ func _ready() -> void:
 	controls_button.pressed.connect(show_controls)
 	back_button.pressed.connect(hide_controls)
 	main_menu_button.pressed.connect(go_to_title_screen)
+	
+	# Aiming mode toggle + sensitivity
+	aim_mode_button.button_pressed = PlayerAim.mouse_aim
+	aim_mode_button.toggled.connect(set_mouse_aim)
+	
+	sensitivity_box.visible = PlayerAim.mouse_aim
+	
+	sensitivity_slider.value = PlayerAim.mouse_cursor_speed
+	sensitivity_slider.value_changed.connect(set_cursor_speed)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -71,3 +82,12 @@ func hide_controls() -> void:
 func go_to_title_screen() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
+	
+# Functions to allow for toggling of aim mode and sensitivity
+# in the controls menu
+func set_mouse_aim(on: bool) -> void:
+	PlayerAim.mouse_aim = on
+	sensitivity_box.visible = on
+	
+func set_cursor_speed(value: float) -> void:
+	PlayerAim.mouse_cursor_speed = value
