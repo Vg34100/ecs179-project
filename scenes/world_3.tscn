@@ -9,8 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/bulborb.tscn" id="4_bulborb"]
 [ext_resource type="PackedScene" path="res://scenes/obstacles/water_geyser.tscn" id="5_7dsii"]
 [ext_resource type="PackedScene" path="res://scenes/dwarf_bulborb.tscn" id="5_dwarf"]
-[ext_resource type="PackedScene" path="res://scenes/yellow_pikmin.tscn" id="6_yellow"]
-[ext_resource type="PackedScene" path="res://scenes/blue_pikmin.tscn" id="7_blue"]
+[ext_resource type="PackedScene" path="res://scenes/obstacles/fire_geyser.tscn" id="6_retbw"]
 [ext_resource type="PackedScene" path="res://scenes/food.tscn" id="8_food"]
 [ext_resource type="PackedScene" path="res://scenes/treasure.tscn" id="9_treasure"]
 [ext_resource type="PackedScene" path="res://scenes/onion.tscn" id="10_onion"]
@@ -18,6 +17,9 @@
 [ext_resource type="PackedScene" uid="uid://81k6cp3bp5lk" path="res://scenes/ship.tscn" id="11_ship"]
 [ext_resource type="PackedScene" uid="uid://bepqxlo4k5lam" path="res://scenes/hud.tscn" id="12_q5onr"]
 [ext_resource type="PackedScene" path="res://scenes/forest_treasure.tscn" id="13_gold"]
+[ext_resource type="PackedScene" path="res://scenes/yellow_onion_pickup.tscn" id="51_yonion"]
+[ext_resource type="PackedScene" path="res://scenes/blue_onion_pickup.tscn" id="52_bonion"]
+[ext_resource type="PackedScene" path="res://scenes/flarlic.tscn" id="53_flarlic"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -101,6 +103,50 @@ side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 0, 0)
 top_size = Vector2(1, 58)
 height = 4.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="GuantletWallWest" parent="." unique_id=808280122 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -20.042273)
+top_size = Vector2(1, 18)
+height = 3.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="GuantletWallEast" parent="." unique_id=1033997699 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -20.042)
+top_size = Vector2(1, 18)
+height = 3.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="GuantletWallLeft" parent="." unique_id=502726036 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, -13.1695595)
+top_size = Vector2(2.5, 1)
+height = 3.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="GuantletWallRight" parent="." unique_id=460646989 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.795321, 0, -13.1695595)
+top_size = Vector2(2.5, 1)
+height = 3.0
 slope_north = 0.0
 slope_south = 0.0
 slope_east = 0.0
@@ -269,15 +315,95 @@ rock_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
 [node name="DirtWall" parent="." unique_id=1883560977 instance=ExtResource("3_oyiwx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.962936, 0, -2.5837498)
 
+[node name="TunnelDirtWall" parent="." unique_id=237419305 instance=ExtResource("3_oyiwx")]
+transform = Transform3D(1.8, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -1.7155266)
+max_health = 120
+
 [node name="ElectricGate" parent="." unique_id=308193494 instance=ExtResource("3_obkij")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.007, 0, -19.758)
+max_health = 100
+
+[node name="GuantletGate" parent="." unique_id=1586592915 instance=ExtResource("3_obkij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -13.12923)
 max_health = 100
 
 [node name="WaterGeyser" parent="." unique_id=127197874 instance=ExtResource("5_7dsii")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.922638, 0.05, -27.498846)
 
+[node name="GuantletWater1" parent="." unique_id=946499328 instance=ExtResource("5_7dsii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.169, 0.05, -20)
+
+[node name="GuantletWater2" parent="." unique_id=2096424635 instance=ExtResource("5_7dsii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.364, 0.05, -20)
+
+[node name="GuantletWater3" parent="." unique_id=72198247 instance=ExtResource("5_7dsii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.947, 0.05, -20)
+
+[node name="GuantletWater4" parent="." unique_id=920633508 instance=ExtResource("5_7dsii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.547, 0.05, -20)
+
+[node name="GuantletWater5" parent="." unique_id=1018395690 instance=ExtResource("5_7dsii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.163, 0.05, -20)
+
 [node name="WaterGeyser2" parent="." unique_id=895961608 instance=ExtResource("5_7dsii")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.875975, 0.05, -24.194847)
+
+[node name="YellowOnionWater1" parent="." unique_id=819153767 instance=ExtResource("5_7dsii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.05, 18)
+
+[node name="YellowOnionWater2" parent="." unique_id=1677930415 instance=ExtResource("5_7dsii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0.05, 20)
+
+[node name="YellowOnionWater3" parent="." unique_id=684360906 instance=ExtResource("5_7dsii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0.05, 16)
+
+[node name="YellowOnionWater4" parent="." unique_id=1008424176 instance=ExtResource("5_7dsii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.05, 18)
+
+[node name="RampFire1" parent="." unique_id=1290349522 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2.5, -2.6)
+
+[node name="RampFire2" parent="." unique_id=388172776 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.6, 2.5, -2.6)
+
+[node name="RampFire3" parent="." unique_id=698793291 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2, 2.5, -2.6)
+
+[node name="RampFire4" parent="." unique_id=765930658 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 2.5, -2.6)
+
+[node name="RampFire5" parent="." unique_id=369923259 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.4, 2.5, -2.6)
+
+[node name="RampFire6" parent="." unique_id=1552893339 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.5, -2.6)
+
+[node name="GuantletFire1" parent="." unique_id=1349463159 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16852741, 0.5, -16.508007)
+
+[node name="GuantletFire2" parent="." unique_id=1115937590 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3642126, 0.5, -16.508)
+
+[node name="GuantletFire3" parent="." unique_id=248139454 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9472094, 0.5, -16.508)
+
+[node name="GuantletFire4" parent="." unique_id=188329970 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5469546, 0.5, -16.508)
+
+[node name="GuantletFire5" parent="." unique_id=1290307485 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.163453, 0.5, -16.508)
+
+[node name="KnollFire1" parent="." unique_id=1409148436 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.75, 8.5)
+
+[node name="KnollFire2" parent="." unique_id=120289950 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.75, 11.5)
+
+[node name="KnollFire3" parent="." unique_id=1600297869 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 1.75, 10)
+
+[node name="KnollFire4" parent="." unique_id=1595759908 instance=ExtResource("6_retbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 1.75, 10)
 
 [node name="JumpLog2" type="StaticBody3D" parent="." unique_id=2118453370]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.192, -20)
@@ -298,7 +424,7 @@ mesh = SubResource("BoxMesh_lkfvj")
 shape = SubResource("BoxShape3D_b3666")
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=1001700886]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25460768, -0.14051938, 0.79404616)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31249285, -0.14051938, 0.74880767)
 mesh = SubResource("Plane_ground")
 
 [node name="GroundCollision" type="StaticBody3D" parent="Floor" unique_id=564777090]
@@ -334,47 +460,60 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.05, 13)
 [node name="Red8" parent="." unique_id=1563478026 instance=ExtResource("2_red")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.05, 13)
 
-[node name="Yellow1" parent="." unique_id=1421730906 instance=ExtResource("6_yellow")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, 10)
-
-[node name="Yellow2" parent="." unique_id=684639508 instance=ExtResource("6_yellow")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, 11)
-
-[node name="Yellow3" parent="." unique_id=92855017 instance=ExtResource("6_yellow")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, 12)
-
-[node name="Blue1" parent="." unique_id=164683115 instance=ExtResource("7_blue")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.05, 10)
-
-[node name="Blue2" parent="." unique_id=1731063591 instance=ExtResource("7_blue")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.05, 11)
-
-[node name="Blue3" parent="." unique_id=496956070 instance=ExtResource("7_blue")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.05, 12)
-
 [node name="Bulborb1" parent="." unique_id=583838369 instance=ExtResource("4_bulborb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.05, -25)
 
+[node name="FinalGuard" parent="." unique_id=2044897541 instance=ExtResource("4_bulborb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -27.5)
+up_direction = Vector3(0.94868326, 0.31622776, 0)
+
 [node name="Bulborb2" parent="." unique_id=2071389641 instance=ExtResource("4_bulborb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.05, -15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.720016, 0.05, -24.706081)
 
 [node name="Bulborb3" parent="." unique_id=1129453422 instance=ExtResource("4_bulborb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.439, 2.2, -3.819)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.46423, 2.2, -5.5549088)
 
 [node name="Bulborb4" parent="." unique_id=1741222632 instance=ExtResource("4_bulborb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.009626, 0.05, -5.903901)
 
+[node name="KnollBulborb" parent="." unique_id=1612993716 instance=ExtResource("4_bulborb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.1, 14)
+
+[node name="DuckBulborb" parent="." unique_id=1024586316 instance=ExtResource("4_bulborb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.1, -22)
+
 [node name="Dwarf1" parent="." unique_id=859675043 instance=ExtResource("5_dwarf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.2, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.2, -5.0126133)
 
 [node name="Dwarf2" parent="." unique_id=1747451859 instance=ExtResource("5_dwarf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.05, -4)
 
 [node name="Dwarf3" parent="." unique_id=24061738 instance=ExtResource("5_dwarf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7569733, 0.05, -12.909105)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0227995, 0.05, -10.005373)
 
 [node name="Dwarf4" parent="." unique_id=701275915 instance=ExtResource("5_dwarf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.05, -15)
+
+[node name="MeadowDwarf1" parent="." unique_id=131994833 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.1, 13)
+
+[node name="FieldDwarf1" parent="." unique_id=1285672581 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.493692, 0.1, 0.88479614)
+
+[node name="MeadowDwarf2" parent="." unique_id=761256068 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.1, 17.712831)
+
+[node name="YellowGuard" parent="." unique_id=965222475 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0.1, 22)
+
+[node name="GoldGuard" parent="." unique_id=970175390 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.1, -16.129799)
+
+[node name="FinalGuardHelpers" parent="." unique_id=594837571 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3474274, 0.05, -22.57847)
+
+[node name="FinalGuardHelpers2" parent="." unique_id=171392676 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.533373, 0.05, -22.57847)
 
 [node name="Food1" parent="." unique_id=713767087 instance=ExtResource("8_food")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.05, 6)
@@ -390,13 +529,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.985863, 0.05, -27.592745)
 required_carriers = 4
 max_carriers = 7
 
+[node name="MeadowTreasure" parent="." unique_id=1650493614 instance=ExtResource("9_treasure")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.05, 15)
+required_carriers = 5
+max_carriers = 8
+
+[node name="KnollTreasure" parent="." unique_id=1825975595 instance=ExtResource("9_treasure")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.75, 10)
+required_carriers = 6
+max_carriers = 9
+
 [node name="GoldTreasure" parent="." unique_id=1768715094 instance=ExtResource("13_gold")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.014, 0.05, -25.261)
 required_carriers = 6
 max_carriers = 9
 
+[node name="FinalTreasure" parent="." unique_id=1842797654 instance=ExtResource("13_gold")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.05, -25)
+required_carriers = 20
+max_carriers = 25
+carry_speed = 1.0
+
 [node name="Onion" parent="." unique_id=1370614367 instance=ExtResource("10_onion")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 24)
+supported_types = Array[int]([0])
 
 [node name="Ship" parent="." unique_id=1358889974 instance=ExtResource("11_ship")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 24)
@@ -406,3 +562,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 24)
 [node name="HUD" parent="." unique_id=1964055787 instance=ExtResource("12_q5onr")]
 day_number = 3
 day_length = 480.0
+
+[node name="YellowOnionPickup" parent="." unique_id=776377943 instance=ExtResource("51_yonion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0.05, 18)
+capacity_increase = 10
+
+[node name="BlueOnionPickup" parent="." unique_id=1500166874 instance=ExtResource("52_bonion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.05, -10)
+capacity_increase = 10
+
+[node name="FlarlicPickup" parent="." unique_id=777613947 instance=ExtResource("53_flarlic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.971455, 0.05, -24.651375)
+capacity_increase = 10
