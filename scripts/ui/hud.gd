@@ -22,6 +22,7 @@ var day_over: bool = false
 var advance_to_next_day: bool = false
 var treasure_count: int = 0
 var treasure_total: int = 0
+var captain: Node
 
 @onready var day_bar: ProgressBar = %DayBar
 @onready var time_label: Label = %TimeLabel
@@ -35,6 +36,7 @@ var treasure_total: int = 0
 @onready var treasure_label: Label = %TreasureLabel
 @onready var main_menu_button: Button = %MainMenuButton
 @onready var day_end_title: Label = %DayEndTitle
+@onready var health_bar: ProgressBar = %HealthBar
 
 
 func _ready() -> void:
@@ -43,7 +45,10 @@ func _ready() -> void:
 	day_bar.max_value = day_length
 	var player := get_tree().get_first_node_in_group("player")
 	if player:
+		captain = player
 		squad = player.get_node("Squad")
+		health_bar.max_value = captain.max_health
+		captain.died.connect(on_captain_died)
 	day_end_screen.hide()
 	play_again_button.pressed.connect(play_again)
 	treasure_total = count_treasure()
@@ -60,6 +65,7 @@ func _process(delta: float) -> void:
 		return
 	update_timer(delta)
 	update_squad_info()
+	update_health()
 
 
 func update_timer(delta: float) -> void:
@@ -95,6 +101,15 @@ func update_squad_info() -> void:
 	# Juice addition: fade the icon when you have none of this type.
 	type_icon.modulate.a = 1.0 if count > 0 else 0.35
 
+func update_health() -> void:
+	if captain != null:
+		health_bar.value = captain.health
+
+func on_captain_died() -> void:
+	if day_over:
+		return
+	end_day()
+	day_end_title.text = "Captain Down!"
 
 func end_day(won: bool = false) -> void:
 	if day_over:

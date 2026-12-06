@@ -210,6 +210,8 @@ func bite() -> void:
 			victim = pikmin
 	if victim != null:
 		victim.get_bitten()
+	elif target != null and target.is_in_group("player"):
+		target.get_bitten(global_position)
 
 
 func update_health_label() -> void:

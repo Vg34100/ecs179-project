@@ -90,6 +90,39 @@ Dismiss: E / X
 Switch type: Z / C / LB / RB
 Pause: Esc"
 
+[node name="AimModeButton" type="CheckButton" parent="CenterContainer/ControlsPanel/VBoxContainer" unique_id=2127200391]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mouse Aiming Mode"
+alignment = 1
+
+[node name="SensitivityBox" type="VBoxContainer" parent="CenterContainer/ControlsPanel/VBoxContainer" unique_id=82616949]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/ControlsPanel/VBoxContainer/SensitivityBox" unique_id=975063192]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/ControlsPanel/VBoxContainer/SensitivityBox/HBoxContainer" unique_id=1979737551]
+layout_mode = 2
+text = "Sensitivity  "
+
+[node name="CenterContainer" type="CenterContainer" parent="CenterContainer/ControlsPanel/VBoxContainer/SensitivityBox/HBoxContainer" unique_id=650950826]
+layout_mode = 2
+
+[node name="SensitivitySlider" type="HSlider" parent="CenterContainer/ControlsPanel/VBoxContainer/SensitivityBox/HBoxContainer/CenterContainer" unique_id=1757527396]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+min_value = 0.005
+max_value = 0.03
+step = 0.001
+value = 0.01
+
+[node name="Label3" type="Label" parent="CenterContainer/ControlsPanel/VBoxContainer/SensitivityBox" unique_id=13933723]
+layout_mode = 2
+text = "Drag Camera: middle mouse / left alt"
+
 [node name="BackButton" type="Button" parent="CenterContainer/ControlsPanel/VBoxContainer" unique_id=853880213]
 unique_name_in_owner = true
 layout_mode = 2

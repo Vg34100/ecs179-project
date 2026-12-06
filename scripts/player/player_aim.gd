@@ -7,8 +7,8 @@ extends Node
 @export var aim_release_distance: float = 3.5
 @export var throw_time: float = 0.9
 
-@export var mouse_aim: bool = false
-@export var mouse_cursor_speed: float = 0.01
+static var mouse_aim: bool = true
+static var mouse_cursor_speed: float = 0.01
 
 var aim_target := Vector3.ZERO
 var aim_enemy: Enemy
