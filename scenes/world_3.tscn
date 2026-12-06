@@ -1,0 +1,372 @@
+[gd_scene format=3 uid="uid://25tew1qi4e20"]
+
+[ext_resource type="PackedScene" uid="uid://vo6riaxs7m4q" path="res://scenes/hill.tscn" id="1_lkfvj"]
+[ext_resource type="PackedScene" uid="uid://bhjwiduaa2r4j" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://dvr3aqdue70eo" path="res://scenes/tunnel.tscn" id="2_b3666"]
+[ext_resource type="PackedScene" uid="uid://cuf8fccua1h2h" path="res://scenes/red_pikmin.tscn" id="2_red"]
+[ext_resource type="PackedScene" path="res://scenes/bulborb.tscn" id="4_bulborb"]
+[ext_resource type="PackedScene" path="res://scenes/dwarf_bulborb.tscn" id="5_dwarf"]
+[ext_resource type="PackedScene" path="res://scenes/yellow_pikmin.tscn" id="6_yellow"]
+[ext_resource type="PackedScene" path="res://scenes/blue_pikmin.tscn" id="7_blue"]
+[ext_resource type="PackedScene" path="res://scenes/food.tscn" id="8_food"]
+[ext_resource type="PackedScene" path="res://scenes/treasure.tscn" id="9_treasure"]
+[ext_resource type="PackedScene" path="res://scenes/onion.tscn" id="10_onion"]
+[ext_resource type="PackedScene" uid="uid://715hjvg28384" path="res://scenes/pause_menu.tscn" id="11_e3hyu"]
+[ext_resource type="PackedScene" uid="uid://81k6cp3bp5lk" path="res://scenes/ship.tscn" id="11_ship"]
+[ext_resource type="PackedScene" uid="uid://bepqxlo4k5lam" path="res://scenes/hud.tscn" id="12_q5onr"]
+[ext_resource type="PackedScene" path="res://scenes/forest_treasure.tscn" id="13_gold"]
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 1
+background_color = Color(0.4, 0.52156866, 0.6, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.9, 0.93, 1, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.45
+reflected_light_source = 1
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_JumpLog"]
+albedo_color = Color(0.42, 0.25, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_lkfvj"]
+material = SubResource("Mat_JumpLog")
+size = Vector3(5, 0.65, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b3666"]
+size = Vector3(5, 0.65, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="Material_ground"]
+albedo_color = Color(0.2509804, 0.34117648, 0.18039216, 1)
+roughness = 0.9
+
+[sub_resource type="PlaneMesh" id="Plane_ground"]
+material = SubResource("Material_ground")
+size = Vector2(64, 60)
+
+[sub_resource type="BoxShape3D" id="Shape_ground"]
+size = Vector3(64, 0.1, 60)
+
+[node name="ForestExpedition" type="Node3D" unique_id=1450748115]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=526244564]
+environment = SubResource("Environment_world")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=344520851]
+transform = Transform3D(0.81915206, 0.4055798, -0.4055798, 0, 0.70710677, 0.70710677, 0.57357645, -0.579228, 0.579228, 0, 0, 0)
+light_color = Color(1, 0.8392157, 0.65882355, 1)
+light_angular_distance = 1.0
+shadow_enabled = true
+shadow_opacity = 0.65
+directional_shadow_max_distance = 50.0
+
+[node name="WallNorth" parent="." unique_id=354064610 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -29.5)
+top_size = Vector2(64, 1)
+height = 4.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="WallSouth" parent="." unique_id=216879908 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 29.5)
+top_size = Vector2(64, 1)
+height = 4.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="WallWest" parent="." unique_id=1744555894 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.5, 0, 0)
+top_size = Vector2(1, 58)
+height = 4.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="WallEast" parent="." unique_id=1553314985 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 0, 0)
+top_size = Vector2(1, 58)
+height = 4.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="RidgeWest" parent="." unique_id=1403218136 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -4)
+top_size = Vector2(10, 4)
+height = 4.0
+slope_north = 0.6
+slope_south = 0.6
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="RidgeMidWest" parent="." unique_id=152281416 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 0, -4)
+top_size = Vector2(5.5, 4)
+height = 4.0
+slope_north = 0.6
+slope_south = 0.6
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="RidgeMidEast" parent="." unique_id=1582608423 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -4)
+top_size = Vector2(6, 4)
+height = 4.0
+slope_north = 0.6
+slope_south = 0.6
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="RidgeEast" parent="." unique_id=1397443263 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.75, 0, -4)
+top_size = Vector2(12.5, 4)
+height = 4.0
+slope_north = 0.6
+slope_south = 0.6
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="GapPillarWest" parent="." unique_id=859869816 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 0, 0.9)
+top_size = Vector2(1, 1)
+height = 2.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="GapPillarEast" parent="." unique_id=551072376 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 0, 0.9)
+top_size = Vector2(1, 1)
+height = 2.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="RidgePass" parent="." unique_id=1883430973 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, -0.133, -4)
+top_size = Vector2(14, 4)
+height = 2.1999999999999997
+slope_north = 6.0
+slope_south = 6.0
+top_color = Color(0.2509804, 0.34117648, 0.18039216, 1)
+side_color = Color(0.2509804, 0.34117648, 0.18039216, 1)
+
+[node name="SunnyKnoll" parent="." unique_id=870537256 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 10)
+top_size = Vector2(6, 5)
+height = 1.7
+slope_north = 0.35
+slope_south = 0.35
+slope_east = 0.35
+slope_west = 0.35
+
+[node name="Boulder1" parent="." unique_id=731698304 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.05, 0, -14)
+top_size = Vector2(2, 2)
+height = 1.8
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="Boulder2" parent="." unique_id=914763550 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.25, 0, -24.75)
+top_size = Vector2(2.5, 2.5)
+height = 2.1999999999999997
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="Boulder3" parent="." unique_id=684040093 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.05, 0, -12)
+top_size = Vector2(2, 2)
+height = 1.5
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="Boulder4" parent="." unique_id=794055952 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.05, 0, 25)
+top_size = Vector2(3, 3)
+height = 2.0
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="Boulder5" parent="." unique_id=1854080492 instance=ExtResource("1_lkfvj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 0, 24.5)
+top_size = Vector2(3, 3)
+height = 2.4
+slope_north = 0.0
+slope_south = 0.0
+slope_east = 0.0
+slope_west = 0.0
+top_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+side_color = Color(0.2901961, 0.3019608, 0.30980393, 1)
+
+[node name="Tunnel" parent="." unique_id=1945299564 instance=ExtResource("2_b3666")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -4)
+length = 5.2
+rock_color = Color(0.32941177, 0.34901962, 0.32156864, 1)
+
+[node name="JumpLog2" type="StaticBody3D" parent="." unique_id=2118453370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.192, -15)
+
+[node name="Mesh" type="MeshInstance3D" parent="JumpLog2" unique_id=1697231462]
+mesh = SubResource("BoxMesh_lkfvj")
+
+[node name="Collision" type="CollisionShape3D" parent="JumpLog2" unique_id=435084322]
+shape = SubResource("BoxShape3D_b3666")
+
+[node name="JumpLog" type="StaticBody3D" parent="." unique_id=2145071570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.192, -18)
+
+[node name="Mesh" type="MeshInstance3D" parent="JumpLog" unique_id=1795776854]
+mesh = SubResource("BoxMesh_lkfvj")
+
+[node name="Collision" type="CollisionShape3D" parent="JumpLog" unique_id=2077335926]
+shape = SubResource("BoxShape3D_b3666")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1001700886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42868948, -0.18132901, 0.70724463)
+mesh = SubResource("Plane_ground")
+
+[node name="GroundCollision" type="StaticBody3D" parent="Floor" unique_id=564777090]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/GroundCollision" unique_id=1534789254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+shape = SubResource("Shape_ground")
+
+[node name="Player" parent="." unique_id=715515287 instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 20)
+
+[node name="Red1" parent="." unique_id=1698091972 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.05, 10)
+
+[node name="Red2" parent="." unique_id=63015975 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.05, 10)
+
+[node name="Red3" parent="." unique_id=1885617286 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.05, 10)
+
+[node name="Red4" parent="." unique_id=2130360886 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.05, 10)
+
+[node name="Red5" parent="." unique_id=1173144028 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.05, 11)
+
+[node name="Red6" parent="." unique_id=1529811783 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.05, 11)
+
+[node name="Red7" parent="." unique_id=1392219167 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.05, 13)
+
+[node name="Red8" parent="." unique_id=1563478026 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.05, 13)
+
+[node name="Yellow1" parent="." unique_id=1421730906 instance=ExtResource("6_yellow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, 10)
+
+[node name="Yellow2" parent="." unique_id=684639508 instance=ExtResource("6_yellow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, 11)
+
+[node name="Yellow3" parent="." unique_id=92855017 instance=ExtResource("6_yellow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, 12)
+
+[node name="Blue1" parent="." unique_id=164683115 instance=ExtResource("7_blue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.05, 10)
+
+[node name="Blue2" parent="." unique_id=1731063591 instance=ExtResource("7_blue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.05, 11)
+
+[node name="Blue3" parent="." unique_id=496956070 instance=ExtResource("7_blue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.05, 12)
+
+[node name="Bulborb1" parent="." unique_id=583838369 instance=ExtResource("4_bulborb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.05, -25)
+
+[node name="Bulborb2" parent="." unique_id=2071389641 instance=ExtResource("4_bulborb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.05, -15)
+
+[node name="Dwarf1" parent="." unique_id=859675043 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.2, -4)
+
+[node name="Dwarf2" parent="." unique_id=1747451859 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.05, -4)
+
+[node name="Dwarf3" parent="." unique_id=24061738 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.05, -8)
+
+[node name="Dwarf4" parent="." unique_id=701275915 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.05, -15)
+
+[node name="Food1" parent="." unique_id=713767087 instance=ExtResource("8_food")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.05, 6)
+
+[node name="Food2" parent="." unique_id=2131271943 instance=ExtResource("8_food")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.05, 6)
+
+[node name="Food3" parent="." unique_id=1797118768 instance=ExtResource("8_food")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, -3)
+
+[node name="DuckTreasure" parent="." unique_id=187973261 instance=ExtResource("9_treasure")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.05, -5)
+required_carriers = 4
+max_carriers = 7
+
+[node name="GoldTreasure" parent="." unique_id=1768715094 instance=ExtResource("13_gold")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.05, -9)
+required_carriers = 6
+max_carriers = 9
+
+[node name="Onion" parent="." unique_id=1370614367 instance=ExtResource("10_onion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 24)
+
+[node name="Ship" parent="." unique_id=1358889974 instance=ExtResource("11_ship")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 24)
+
+[node name="PauseMenu" parent="." unique_id=4419848 instance=ExtResource("11_e3hyu")]
+
+[node name="HUD" parent="." unique_id=1964055787 instance=ExtResource("12_q5onr")]
+day_number = 3
+day_length = 480.0

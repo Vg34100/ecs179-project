@@ -59,6 +59,10 @@ func rebuild() -> void:
 	if not is_node_ready():
 		return
 	if mesh_instance == null:
+		for child in get_children():
+			if child.name.begins_with("Generated"):
+				remove_child(child)
+				child.free()
 		mesh_instance = MeshInstance3D.new()
 		mesh_instance.name = "GeneratedMesh"
 		add_child(mesh_instance)

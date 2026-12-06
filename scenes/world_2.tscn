@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b7sdt4xnpcdsf"]
 
 [ext_resource type="PackedScene" uid="uid://bhjwiduaa2r4j" path="res://scenes/player.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://scenes/red_pikmin.tscn" id="2_red"]
+[ext_resource type="PackedScene" uid="uid://cuf8fccua1h2h" path="res://scenes/red_pikmin.tscn" id="2_red"]
 [ext_resource type="PackedScene" path="res://scenes/bulborb.tscn" id="4_bulborb"]
 [ext_resource type="PackedScene" path="res://scenes/dwarf_bulborb.tscn" id="5_dwarf"]
 [ext_resource type="PackedScene" path="res://scenes/yellow_pikmin.tscn" id="6_yellow"]
@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://715hjvg28384" path="res://scenes/pause_menu.tscn" id="11_e3hyu"]
 [ext_resource type="PackedScene" uid="uid://81k6cp3bp5lk" path="res://scenes/ship.tscn" id="11_ship"]
 [ext_resource type="PackedScene" uid="uid://bepqxlo4k5lam" path="res://scenes/hud.tscn" id="12_q5onr"]
-
 [ext_resource type="PackedScene" path="res://scenes/forest_treasure.tscn" id="13_gold"]
 
 [sub_resource type="Environment" id="Environment_world"]
@@ -26,7 +25,7 @@ reflected_light_source = 1
 tonemap_mode = 2
 
 [sub_resource type="StandardMaterial3D" id="Material_ground"]
-albedo_color = Color(0.29, 0.40, 0.24, 1)
+albedo_color = Color(0.29, 0.4, 0.24, 1)
 roughness = 0.9
 
 [sub_resource type="PlaneMesh" id="Plane_ground"]
@@ -37,7 +36,7 @@ size = Vector2(40, 36)
 size = Vector3(40, 0.1, 36)
 
 [sub_resource type="StandardMaterial3D" id="Mat_North"]
-albedo_color = Color(0.24, 0.30, 0.17, 1)
+albedo_color = Color(0.24, 0.3, 0.17, 1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="Mesh_North"]
@@ -48,7 +47,7 @@ size = Vector3(40, 1.3, 0.5)
 size = Vector3(40, 1.3, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="Mat_South"]
-albedo_color = Color(0.24, 0.30, 0.17, 1)
+albedo_color = Color(0.24, 0.3, 0.17, 1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="Mesh_South"]
@@ -59,7 +58,7 @@ size = Vector3(40, 1.3, 0.5)
 size = Vector3(40, 1.3, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="Mat_West"]
-albedo_color = Color(0.24, 0.30, 0.17, 1)
+albedo_color = Color(0.24, 0.3, 0.17, 1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="Mesh_West"]
@@ -70,7 +69,7 @@ size = Vector3(0.5, 1.3, 36)
 size = Vector3(0.5, 1.3, 36)
 
 [sub_resource type="StandardMaterial3D" id="Mat_East"]
-albedo_color = Color(0.24, 0.30, 0.17, 1)
+albedo_color = Color(0.24, 0.3, 0.17, 1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="Mesh_East"]
@@ -80,12 +79,12 @@ size = Vector3(0.5, 1.3, 36)
 [sub_resource type="BoxShape3D" id="Shape_East"]
 size = Vector3(0.5, 1.3, 36)
 
-[sub_resource type="StandardMaterial3D" id="Mat_JumpLog"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a2svu"]
 albedo_color = Color(0.42, 0.25, 0.12, 1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="Mesh_JumpLog"]
-material = SubResource("Mat_JumpLog")
+material = SubResource("StandardMaterial3D_a2svu")
 size = Vector3(5, 0.65, 1.2)
 
 [sub_resource type="BoxShape3D" id="Shape_JumpLog"]
@@ -103,7 +102,7 @@ size = Vector3(3, 0.4, 3)
 size = Vector3(3, 0.4, 3)
 
 [sub_resource type="StandardMaterial3D" id="Mat_StepTwo"]
-albedo_color = Color(0.50, 0.51, 0.40, 1)
+albedo_color = Color(0.5, 0.51, 0.4, 1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="Mesh_StepTwo"]
@@ -114,7 +113,7 @@ size = Vector3(3, 0.8, 3)
 size = Vector3(3, 0.8, 3)
 
 [sub_resource type="StandardMaterial3D" id="Mat_EastRock"]
-albedo_color = Color(0.36, 0.40, 0.39, 1)
+albedo_color = Color(0.36, 0.4, 0.39, 1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="Mesh_EastRock"]
@@ -125,7 +124,7 @@ size = Vector3(3, 1.3, 4)
 size = Vector3(3, 1.3, 4)
 
 [sub_resource type="StandardMaterial3D" id="Mat_NorthRock"]
-albedo_color = Color(0.36, 0.40, 0.39, 1)
+albedo_color = Color(0.36, 0.4, 0.39, 1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="Mesh_NorthRock"]
@@ -135,12 +134,12 @@ size = Vector3(4, 1.3, 2)
 [sub_resource type="BoxShape3D" id="Shape_NorthRock"]
 size = Vector3(4, 1.3, 2)
 
-[node name="ForestExpedition" type="Node3D"]
+[node name="ForestExpedition" type="Node3D" unique_id=1713522617]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1070851642]
 environment = SubResource("Environment_world")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1755258345]
 transform = Transform3D(0.81915206, 0.4055798, -0.4055798, 0, 0.70710677, 0.70710677, 0.57357645, -0.579228, 0.579228, 0, 0, 0)
 light_color = Color(1, 0.92, 0.8, 1)
 light_angular_distance = 1.0
@@ -148,186 +147,187 @@ shadow_enabled = true
 shadow_opacity = 0.65
 directional_shadow_max_distance = 40.0
 
-[node name="Floor" type="MeshInstance3D" parent="."]
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=2410334]
 mesh = SubResource("Plane_ground")
 
-[node name="GroundCollision" type="StaticBody3D" parent="Floor"]
+[node name="GroundCollision" type="StaticBody3D" parent="Floor" unique_id=1601068714]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/GroundCollision"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/GroundCollision" unique_id=42216668]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 shape = SubResource("Shape_ground")
 
-[node name="North" type="StaticBody3D" parent="."]
-position = Vector3(0, 0.65, -17.75)
+[node name="North" type="StaticBody3D" parent="." unique_id=1703633439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -17.75)
 
-[node name="Mesh" type="MeshInstance3D" parent="North"]
+[node name="Mesh" type="MeshInstance3D" parent="North" unique_id=1442309799]
 mesh = SubResource("Mesh_North")
 
-[node name="Collision" type="CollisionShape3D" parent="North"]
+[node name="Collision" type="CollisionShape3D" parent="North" unique_id=107086702]
 shape = SubResource("Shape_North")
 
-[node name="South" type="StaticBody3D" parent="."]
-position = Vector3(0, 0.65, 17.75)
+[node name="South" type="StaticBody3D" parent="." unique_id=1748040954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 17.75)
 
-[node name="Mesh" type="MeshInstance3D" parent="South"]
+[node name="Mesh" type="MeshInstance3D" parent="South" unique_id=2014070708]
 mesh = SubResource("Mesh_South")
 
-[node name="Collision" type="CollisionShape3D" parent="South"]
+[node name="Collision" type="CollisionShape3D" parent="South" unique_id=630414561]
 shape = SubResource("Shape_South")
 
-[node name="West" type="StaticBody3D" parent="."]
-position = Vector3(-19.75, 0.65, 0)
+[node name="West" type="StaticBody3D" parent="." unique_id=900702564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.75, 0.65, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="West"]
+[node name="Mesh" type="MeshInstance3D" parent="West" unique_id=1866034172]
 mesh = SubResource("Mesh_West")
 
-[node name="Collision" type="CollisionShape3D" parent="West"]
+[node name="Collision" type="CollisionShape3D" parent="West" unique_id=448717587]
 shape = SubResource("Shape_West")
 
-[node name="East" type="StaticBody3D" parent="."]
-position = Vector3(19.75, 0.65, 0)
+[node name="East" type="StaticBody3D" parent="." unique_id=1009549704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.75, 0.65, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="East"]
+[node name="Mesh" type="MeshInstance3D" parent="East" unique_id=456955373]
 mesh = SubResource("Mesh_East")
 
-[node name="Collision" type="CollisionShape3D" parent="East"]
+[node name="Collision" type="CollisionShape3D" parent="East" unique_id=886214623]
 shape = SubResource("Shape_East")
 
-[node name="JumpLog" type="StaticBody3D" parent="."]
-position = Vector3(-13, 0.325, 3)
+[node name="JumpLog" type="StaticBody3D" parent="." unique_id=1975740908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.325, 3)
 
-[node name="Mesh" type="MeshInstance3D" parent="JumpLog"]
+[node name="Mesh" type="MeshInstance3D" parent="JumpLog" unique_id=87690230]
 mesh = SubResource("Mesh_JumpLog")
 
-[node name="Collision" type="CollisionShape3D" parent="JumpLog"]
+[node name="Collision" type="CollisionShape3D" parent="JumpLog" unique_id=1786786638]
 shape = SubResource("Shape_JumpLog")
 
-[node name="StepOne" type="StaticBody3D" parent="."]
-position = Vector3(-15, 0.2, -5)
+[node name="StepOne" type="StaticBody3D" parent="." unique_id=882420338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.2, -5)
 
-[node name="Mesh" type="MeshInstance3D" parent="StepOne"]
+[node name="Mesh" type="MeshInstance3D" parent="StepOne" unique_id=195412201]
 mesh = SubResource("Mesh_StepOne")
 
-[node name="Collision" type="CollisionShape3D" parent="StepOne"]
+[node name="Collision" type="CollisionShape3D" parent="StepOne" unique_id=1065588480]
 shape = SubResource("Shape_StepOne")
 
-[node name="StepTwo" type="StaticBody3D" parent="."]
-position = Vector3(-15, 0.4, -8)
+[node name="StepTwo" type="StaticBody3D" parent="." unique_id=133873137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.4, -8)
 
-[node name="Mesh" type="MeshInstance3D" parent="StepTwo"]
+[node name="Mesh" type="MeshInstance3D" parent="StepTwo" unique_id=120762540]
 mesh = SubResource("Mesh_StepTwo")
 
-[node name="Collision" type="CollisionShape3D" parent="StepTwo"]
+[node name="Collision" type="CollisionShape3D" parent="StepTwo" unique_id=1906829171]
 shape = SubResource("Shape_StepTwo")
 
-[node name="EastRock" type="StaticBody3D" parent="."]
-position = Vector3(15, 0.65, -3)
+[node name="EastRock" type="StaticBody3D" parent="." unique_id=899137542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.65, -3)
 
-[node name="Mesh" type="MeshInstance3D" parent="EastRock"]
+[node name="Mesh" type="MeshInstance3D" parent="EastRock" unique_id=1222109111]
 mesh = SubResource("Mesh_EastRock")
 
-[node name="Collision" type="CollisionShape3D" parent="EastRock"]
+[node name="Collision" type="CollisionShape3D" parent="EastRock" unique_id=1574867785]
 shape = SubResource("Shape_EastRock")
 
-[node name="NorthRock" type="StaticBody3D" parent="."]
-position = Vector3(-10, 0.65, -14)
+[node name="NorthRock" type="StaticBody3D" parent="." unique_id=281614882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.65, -14)
 
-[node name="Mesh" type="MeshInstance3D" parent="NorthRock"]
+[node name="Mesh" type="MeshInstance3D" parent="NorthRock" unique_id=975280702]
 mesh = SubResource("Mesh_NorthRock")
 
-[node name="Collision" type="CollisionShape3D" parent="NorthRock"]
+[node name="Collision" type="CollisionShape3D" parent="NorthRock" unique_id=1948294734]
 shape = SubResource("Shape_NorthRock")
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
-position = Vector3(0, 0.05, 12)
+[node name="Player" parent="." unique_id=355310308 instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 12)
 
-[node name="Red1" parent="." instance=ExtResource("2_red")]
-position = Vector3(-2, 0.05, 10)
+[node name="Red1" parent="." unique_id=164822375 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.05, 10)
 
-[node name="Red2" parent="." instance=ExtResource("2_red")]
-position = Vector3(-1, 0.05, 10)
+[node name="Red2" parent="." unique_id=1638728273 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.05, 10)
 
-[node name="Red3" parent="." instance=ExtResource("2_red")]
-position = Vector3(1, 0.05, 10)
+[node name="Red3" parent="." unique_id=1185664640 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.05, 10)
 
-[node name="Red4" parent="." instance=ExtResource("2_red")]
-position = Vector3(2, 0.05, 10)
+[node name="Red4" parent="." unique_id=168970452 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.05, 10)
 
-[node name="Red5" parent="." instance=ExtResource("2_red")]
-position = Vector3(-2, 0.05, 11)
+[node name="Red5" parent="." unique_id=764245818 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.05, 11)
 
-[node name="Red6" parent="." instance=ExtResource("2_red")]
-position = Vector3(2, 0.05, 11)
+[node name="Red6" parent="." unique_id=1526123158 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.05, 11)
 
-[node name="Red7" parent="." instance=ExtResource("2_red")]
-position = Vector3(-1, 0.05, 13)
+[node name="Red7" parent="." unique_id=999287020 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.05, 13)
 
-[node name="Red8" parent="." instance=ExtResource("2_red")]
-position = Vector3(1, 0.05, 13)
+[node name="Red8" parent="." unique_id=1121823582 instance=ExtResource("2_red")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.05, 13)
 
-[node name="Yellow1" parent="." instance=ExtResource("6_yellow")]
-position = Vector3(-4, 0.05, 10)
+[node name="Yellow1" parent="." unique_id=1796753063 instance=ExtResource("6_yellow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, 10)
 
-[node name="Yellow2" parent="." instance=ExtResource("6_yellow")]
-position = Vector3(-4, 0.05, 11)
+[node name="Yellow2" parent="." unique_id=1224525107 instance=ExtResource("6_yellow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, 11)
 
-[node name="Yellow3" parent="." instance=ExtResource("6_yellow")]
-position = Vector3(-4, 0.05, 12)
+[node name="Yellow3" parent="." unique_id=904916713 instance=ExtResource("6_yellow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, 12)
 
-[node name="Blue1" parent="." instance=ExtResource("7_blue")]
-position = Vector3(4, 0.05, 10)
+[node name="Blue1" parent="." unique_id=1937556913 instance=ExtResource("7_blue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.05, 10)
 
-[node name="Blue2" parent="." instance=ExtResource("7_blue")]
-position = Vector3(4, 0.05, 11)
+[node name="Blue2" parent="." unique_id=530269872 instance=ExtResource("7_blue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.05, 11)
 
-[node name="Blue3" parent="." instance=ExtResource("7_blue")]
-position = Vector3(4, 0.05, 12)
+[node name="Blue3" parent="." unique_id=1398766605 instance=ExtResource("7_blue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.05, 12)
 
-[node name="Bulborb1" parent="." instance=ExtResource("4_bulborb")]
-position = Vector3(-6, 0.05, -8)
+[node name="Bulborb1" parent="." unique_id=576039511 instance=ExtResource("4_bulborb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.05, -8)
 
-[node name="Bulborb2" parent="." instance=ExtResource("4_bulborb")]
-position = Vector3(9, 0.05, -10)
+[node name="Bulborb2" parent="." unique_id=29062804 instance=ExtResource("4_bulborb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.05, -10)
 
-[node name="Dwarf1" parent="." instance=ExtResource("5_dwarf")]
-position = Vector3(-5, 0.05, 1)
+[node name="Dwarf1" parent="." unique_id=1376299614 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.05, 1)
 
-[node name="Dwarf2" parent="." instance=ExtResource("5_dwarf")]
-position = Vector3(4, 0.05, -4)
+[node name="Dwarf2" parent="." unique_id=1262892984 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.05, -4)
 
-[node name="Dwarf3" parent="." instance=ExtResource("5_dwarf")]
-position = Vector3(12, 0.05, -8)
+[node name="Dwarf3" parent="." unique_id=927584387 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.05, -8)
 
-[node name="Dwarf4" parent="." instance=ExtResource("5_dwarf")]
-position = Vector3(-9, 0.05, -10)
+[node name="Dwarf4" parent="." unique_id=317917231 instance=ExtResource("5_dwarf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.05, -10)
 
-[node name="Food1" parent="." instance=ExtResource("8_food")]
-position = Vector3(-7, 0.05, 6)
+[node name="Food1" parent="." unique_id=1127814941 instance=ExtResource("8_food")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.05, 6)
 
-[node name="Food2" parent="." instance=ExtResource("8_food")]
-position = Vector3(6, 0.05, 6)
+[node name="Food2" parent="." unique_id=507890337 instance=ExtResource("8_food")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.05, 6)
 
-[node name="Food3" parent="." instance=ExtResource("8_food")]
-position = Vector3(-4, 0.05, -3)
+[node name="Food3" parent="." unique_id=474642489 instance=ExtResource("8_food")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.05, -3)
 
-[node name="DuckTreasure" parent="." instance=ExtResource("9_treasure")]
-position = Vector3(-5, 0.05, -5)
+[node name="DuckTreasure" parent="." unique_id=102859802 instance=ExtResource("9_treasure")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.05, -5)
 required_carriers = 4
 max_carriers = 7
 
-[node name="GoldTreasure" parent="." instance=ExtResource("13_gold")]
-position = Vector3(7, 0.05, -9)
+[node name="GoldTreasure" parent="." unique_id=593718610 instance=ExtResource("13_gold")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.05, -9)
 required_carriers = 6
 max_carriers = 9
 
-[node name="Onion" parent="." instance=ExtResource("10_onion")]
-position = Vector3(-7, 0, 12)
+[node name="Onion" parent="." unique_id=1306684383 instance=ExtResource("10_onion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 12)
 
-[node name="Ship" parent="." instance=ExtResource("11_ship")]
-position = Vector3(7, 0, 12)
+[node name="Ship" parent="." unique_id=1836577647 instance=ExtResource("11_ship")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 12)
 
-[node name="PauseMenu" parent="." instance=ExtResource("11_e3hyu")]
+[node name="PauseMenu" parent="." unique_id=1069278858 instance=ExtResource("11_e3hyu")]
 
-[node name="HUD" parent="." instance=ExtResource("12_q5onr")]
+[node name="HUD" parent="." unique_id=965837781 instance=ExtResource("12_q5onr")]
 day_number = 2
 day_length = 360.0
+next_level = "uid://25tew1qi4e20"

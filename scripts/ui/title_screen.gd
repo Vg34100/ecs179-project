@@ -10,6 +10,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	start_button.pressed.connect(start_game)
 	%DayTwoButton.pressed.connect(start_day_two)
+	%DayThreeButton.pressed.connect(start_day_three)
 	%TestButton.pressed.connect(start_test_level)
 	%ProgressionButton.pressed.connect(start_progression)
 	quit_button.pressed.connect(get_tree().quit)
@@ -22,6 +23,10 @@ func start_game() -> void:
 
 func start_day_two() -> void:
 	get_tree().change_scene_to_file("res://scenes/world_2.tscn")
+
+
+func start_day_three() -> void:
+	get_tree().change_scene_to_file("res://scenes/world_3.tscn")
 
 
 func start_progression() -> void:
