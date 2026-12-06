@@ -2,6 +2,17 @@
 
 [ext_resource type="Script" uid="uid://cp8k517yiwi4a" path="res://scripts/ui/onion_menu.gd" id="1_script"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04r50"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.10980392, 0.12156863, 0.14901961, 0.8392157)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u6o3l"]
 content_margin_left = 24.0
 content_margin_top = 24.0
@@ -121,11 +132,13 @@ layer = 20
 script = ExtResource("1_script")
 
 [node name="Hint" type="Label" parent="." unique_id=212190256]
-offset_left = 420.0
-offset_top = 620.0
-offset_right = 800.0
-offset_bottom = 650.0
-text = "Onion: F / Y"
+offset_left = 486.0
+offset_top = 660.0
+offset_right = 666.0
+offset_bottom = 700.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_04r50")
+text = "F / Y Open Onion"
+horizontal_alignment = 1
 
 [node name="Panel" type="Control" parent="." unique_id=2054882138]
 layout_mode = 3
