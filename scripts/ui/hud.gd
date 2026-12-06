@@ -6,6 +6,7 @@ extends CanvasLayer
 @export var allow_day_advance: bool = true
 @export var day_length: float = 300.0 # seconds in one day.
 @export var warning_time: float = 30.0 # seconds left when timer starts flashing. 
+@export_file("*.tscn") var next_level: String = "" # level to load after winning this one. leave empty on the last day.
 
 const WARNING_COLOR = Color("ff4d4dff")
 
@@ -99,13 +100,13 @@ func end_day(won: bool = false) -> void:
 	if day_over:
 		return
 	day_over = true
-	advance_to_next_day = won and day_number == 1 and allow_day_advance
+	advance_to_next_day = won and next_level != "" and allow_day_advance
 	play_again_button.text = "Next Day" if advance_to_next_day else "Play Again"
 	var total := get_tree().get_nodes_in_group("pikmin").size()
 	if won:
 		# How long it took to find everything.
 		var time_used := day_length - time_left
-		day_end_title.text = "Day 1 Complete!" if advance_to_next_day else "Expedition Complete!"
+		day_end_title.text = ("Day %d Complete!" % day_number) if advance_to_next_day else "Expedition Complete!"
 		day_end_summary.text = "Time: %d:%02d\nPikmin: %d" % [int(time_used) / 60, int(time_used) % 60, total]
 	else:
 		day_end_title.text = "Day Over!"
@@ -119,7 +120,7 @@ func end_day(won: bool = false) -> void:
 func play_again() -> void:
 	get_tree().paused = false
 	if advance_to_next_day:
-		get_tree().change_scene_to_file("res://scenes/world_2.tscn")
+		get_tree().change_scene_to_file(next_level)
 	else:
 		get_tree().reload_current_scene()
 

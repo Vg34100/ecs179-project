@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://715hjvg28384" path="res://scenes/pause_menu.tscn" id="11_e3hyu"]
 [ext_resource type="PackedScene" uid="uid://81k6cp3bp5lk" path="res://scenes/ship.tscn" id="11_ship"]
 [ext_resource type="PackedScene" uid="uid://bepqxlo4k5lam" path="res://scenes/hud.tscn" id="12_q5onr"]
-[ext_resource type="PackedScene" uid="uid://vo6riaxs7m4q" path="res://scenes/hill.tscn" id="13_jhx03"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -118,14 +117,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 6)
 [node name="PauseMenu" parent="." unique_id=160101611 instance=ExtResource("11_e3hyu")]
 
 [node name="HUD" parent="." unique_id=1995656366 instance=ExtResource("12_q5onr")]
-
-[node name="Hill" parent="." unique_id=354064610 instance=ExtResource("13_jhx03")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, -6.5)
-top_size = Vector2(3, 3)
-height = 2.0
-slope_north = 3.0
-slope_south = 3.0
-slope_east = 3.0
-slope_west = 3.0
-top_color = Color(0.1882353, 0.2509804, 0.21176471, 1)
-side_color = Color(0.1882353, 0.2509804, 0.21176471, 1)
+next_level = "uid://b7sdt4xnpcdsf"
