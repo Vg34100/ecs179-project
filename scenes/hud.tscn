@@ -4,9 +4,17 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k85ny"]
 bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6fabv"]
-bg_color = Color(0.8666667, 0, 0, 1)
+bg_color = Color(0.9372549, 0.16862746, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="HUD" type="CanvasLayer" unique_id=1995656366]
 layer = 5
@@ -75,29 +83,32 @@ text = "in squad
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -272.0
+offset_left = -240.0
 offset_top = 15.0
-offset_right = -12.0
-offset_bottom = 55.0
+offset_right = -20.0
+offset_bottom = 58.0
 grow_horizontal = 0
 offset_transform_enabled = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HealthPanel" unique_id=772213696]
+[node name="VBoxContainer" type="VBoxContainer" parent="HealthPanel" unique_id=1186394549]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HealthPanel/HBoxContainer" unique_id=2145634389]
+[node name="HBoxContainer" type="HBoxContainer" parent="HealthPanel/VBoxContainer" unique_id=772213696]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HealthPanel/VBoxContainer/HBoxContainer" unique_id=2145634389]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Health:"
+text = "HEALTH"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HealthPanel/HBoxContainer" unique_id=269785721]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="HealthBar" type="ProgressBar" parent="HealthPanel/HBoxContainer/VBoxContainer" unique_id=2147137644]
+[node name="HealthText" type="Label" parent="HealthPanel/VBoxContainer/HBoxContainer" unique_id=2058258946]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+text = "5 / 5"
+
+[node name="HealthBar" type="ProgressBar" parent="HealthPanel/VBoxContainer" unique_id=2147137644]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/background = SubResource("StyleBoxFlat_k85ny")
@@ -184,6 +195,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -52.0
+offset_right = 1.0
+offset_bottom = -52.0
 grow_horizontal = 2
 grow_vertical = 2
 

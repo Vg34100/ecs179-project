@@ -7,6 +7,7 @@ extends CanvasLayer
 @export var day_length: float = 300.0 # seconds in one day.
 @export var warning_time: float = 30.0 # seconds left when timer starts flashing. 
 @export_file("*.tscn") var next_level: String = "" # level to load after winning this one. leave empty on the last day.
+@export var low_health: int = 2 # health left when the bar starts flashing. 
 
 const WARNING_COLOR = Color("ff4d4dff")
 
@@ -23,6 +24,8 @@ var advance_to_next_day: bool = false
 var treasure_count: int = 0
 var treasure_total: int = 0
 var captain: Node
+var last_health: int = -1
+var health_panel_home: Vector2
 
 @onready var day_bar: ProgressBar = %DayBar
 @onready var time_label: Label = %TimeLabel
@@ -37,6 +40,8 @@ var captain: Node
 @onready var main_menu_button: Button = %MainMenuButton
 @onready var day_end_title: Label = %DayEndTitle
 @onready var health_bar: ProgressBar = %HealthBar
+@onready var health_text: Label = %HealthText
+@onready var health_panel: Control = $HealthPanel
 
 
 func _ready() -> void:
@@ -49,6 +54,7 @@ func _ready() -> void:
 		squad = player.get_node("Squad")
 		health_bar.max_value = captain.max_health
 		captain.died.connect(on_captain_died)
+	health_panel_home = health_panel.position
 	day_end_screen.hide()
 	play_again_button.pressed.connect(play_again)
 	treasure_total = count_treasure()
@@ -101,15 +107,38 @@ func update_squad_info() -> void:
 	# Juice addition: fade the icon when you have none of this type.
 	type_icon.modulate.a = 1.0 if count > 0 else 0.35
 
+
 func update_health() -> void:
-	if captain != null:
-		health_bar.value = captain.health
+	if captain == null:
+		return
+	health_bar.value = captain.health
+	health_text.text = "%d / %d" % [captain.health, captain.max_health]
+	# Juice: shake the health box when captain gets hit.
+	if last_health != -1 and captain.health < last_health:
+		shake_health_panel()
+	last_health = captain.health
+	# Juice: flash the bar when health is low.
+	if captain.health <= low_health:
+		var pulse := (sin(Time.get_ticks_msec() / 120.0) + 1.0) / 2.0
+		health_bar.modulate = Color.WHITE.lerp(Color(1, 1, 1, 0.3), pulse)
+	else:
+		health_bar.modulate = Color.WHITE
+
+
+func shake_health_panel() -> void:
+	var tween := create_tween()
+	for i in 4:
+		var offset := Vector2(randf_range(-6.0, 6.0), randf_range(-4.0, 4.0))
+		tween.tween_property(health_panel, "position", health_panel_home + offset, 0.04)
+	tween.tween_property(health_panel, "position", health_panel_home, 0.04)
+
 
 func on_captain_died() -> void:
 	if day_over:
 		return
 	end_day()
 	day_end_title.text = "Captain Down!"
+
 
 func end_day(won: bool = false) -> void:
 	if day_over:
