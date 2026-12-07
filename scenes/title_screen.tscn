@@ -2,6 +2,101 @@
 
 [ext_resource type="Script" uid="uid://ypnw8kiky2c" path="res://scripts/ui/title_screen.gd" id="1_fgkus"]
 [ext_resource type="FontFile" uid="uid://okmtb3tp5aak" path="res://assets/fonts/DynaPuff-Bold.ttf" id="2_sa3yf"]
+[ext_resource type="PackedScene" uid="uid://bns2t8pfo7b3s" path="res://assets/pikmin/world/models/onions/red_onion_active.glb" id="3_mgrm8"]
+[ext_resource type="PackedScene" uid="uid://dnc3db3rdqbpb" path="res://assets/pikmin/world/models/ship/ss_dolphin.glb" id="4_dc4i4"]
+
+[sub_resource type="Gradient" id="Gradient_sa3yf"]
+offsets = PackedFloat32Array(0, 0.996124)
+colors = PackedColorArray(0.45752907, 0.7225159, 0.94150704, 1, 0.81960785, 0.92941177, 0.98039216, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_u6o3l"]
+gradient = SubResource("Gradient_sa3yf")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u6o3l"]
+bg_color = Color(0.99203044, 0.9053088, 0.4614594, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+shadow_color = Color(0.99215686, 0.9490196, 0.6431373, 0.4745098)
+shadow_size = 23
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8nnc0"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lssoi"]
+bg_color = Color(0.35310072, 0.69522685, 0.45633233, 1)
+corner_radius_top_left = 400
+corner_radius_top_right = 400
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sa3yf"]
+bg_color = Color(0.29697055, 0.6077935, 0.41134393, 1)
+corner_radius_top_left = 300
+corner_radius_top_right = 300
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n4k5e"]
+bg_color = Color(0.25998703, 0.50245464, 0.19957006, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mgrm8"]
+content_margin_left = 20.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 6.0
+bg_color = Color(0.23921569, 0.2509804, 0.28627452, 0.8745098)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dc4i4"]
+content_margin_left = 20.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 6.0
+bg_color = Color(0.18039216, 0.19215687, 0.23921569, 0.9411765)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e54dn"]
+content_margin_left = 20.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 6.0
+bg_color = Color(0.3019608, 0.31764707, 0.36078432, 0.92156863)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3yumr"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Environment" id="Environment_u6o3l"]
+background_mode = 3
+background_canvas_max_layer = -1
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.7
 
 [node name="TitleScreen" type="Control" unique_id=1331702228]
 layout_mode = 3
@@ -12,51 +107,386 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fgkus")
 
-[node name="Background" type="ColorRect" parent="." unique_id=498240756]
-layout_mode = 1
+[node name="Background" type="CanvasLayer" parent="." unique_id=1576461101]
+layer = -1
+
+[node name="Sky" type="TextureRect" parent="Background" unique_id=221445266]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.5568628, 0.7921569, 0.9019608, 1)
+texture = SubResource("GradientTexture2D_u6o3l")
+
+[node name="Sun" type="Panel" parent="Background" unique_id=1478625555]
+offset_left = 940.0
+offset_top = 75.0
+offset_right = 1050.0
+offset_bottom = 185.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_u6o3l")
+
+[node name="Clouds" type="Control" parent="Background" unique_id=1941407255]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Cloud1" type="Control" parent="Background/Clouds" unique_id=1645417061]
+anchors_preset = 0
+offset_left = 100.0
+offset_top = 100.0
+offset_right = 140.0
+offset_bottom = 140.0
+
+[node name="Fluff1" type="Panel" parent="Background/Clouds/Cloud1" unique_id=1281541695]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 200.0
+offset_bottom = 90.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nnc0")
+
+[node name="Fluff2" type="Panel" parent="Background/Clouds/Cloud1" unique_id=1530023133]
+layout_mode = 0
+offset_left = 35.0
+offset_right = 115.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nnc0")
+
+[node name="Fluff3" type="Panel" parent="Background/Clouds/Cloud1" unique_id=2032694747]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 10.0
+offset_right = 165.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nnc0")
+
+[node name="Cloud2" type="Control" parent="Background/Clouds" unique_id=32315254]
+anchors_preset = 0
+offset_left = 560.0
+offset_top = 50.000015
+offset_right = 658.0
+offset_bottom = 139.00002
+scale = Vector2(0.8, 0.8)
+
+[node name="Fluff1" type="Panel" parent="Background/Clouds/Cloud2" unique_id=2028637058]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 200.0
+offset_bottom = 90.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nnc0")
+
+[node name="Fluff2" type="Panel" parent="Background/Clouds/Cloud2" unique_id=1233813964]
+layout_mode = 0
+offset_left = 35.0
+offset_right = 115.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nnc0")
+
+[node name="Fluff3" type="Panel" parent="Background/Clouds/Cloud2" unique_id=1566778933]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 10.0
+offset_right = 165.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nnc0")
+
+[node name="Cloud3" type="Control" parent="Background/Clouds" unique_id=1971474313]
+anchors_preset = 0
+offset_left = 950.0
+offset_top = 250.0
+offset_right = 1048.0
+offset_bottom = 339.0
+scale = Vector2(0.7, 0.7)
+
+[node name="Fluff1" type="Panel" parent="Background/Clouds/Cloud3" unique_id=1865248098]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 200.0
+offset_bottom = 90.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nnc0")
+
+[node name="Fluff2" type="Panel" parent="Background/Clouds/Cloud3" unique_id=1596261848]
+layout_mode = 0
+offset_left = 35.0
+offset_right = 115.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nnc0")
+
+[node name="Fluff3" type="Panel" parent="Background/Clouds/Cloud3" unique_id=1595356204]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 10.0
+offset_right = 165.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nnc0")
+
+[node name="Cloud4" type="Control" parent="Background/Clouds" unique_id=1001069700]
+anchors_preset = 0
+offset_left = 300.0
+offset_top = 280.0
+offset_right = 398.0
+offset_bottom = 369.0
+scale = Vector2(0.6, 0.6)
+
+[node name="Fluff1" type="Panel" parent="Background/Clouds/Cloud4" unique_id=852963193]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 200.0
+offset_bottom = 90.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nnc0")
+
+[node name="Fluff2" type="Panel" parent="Background/Clouds/Cloud4" unique_id=1882844970]
+layout_mode = 0
+offset_left = 35.0
+offset_right = 115.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nnc0")
+
+[node name="Fluff3" type="Panel" parent="Background/Clouds/Cloud4" unique_id=153265864]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 10.0
+offset_right = 165.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8nnc0")
+
+[node name="Hill" type="Panel" parent="Background" unique_id=722130082]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -330.0
+offset_right = -500.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lssoi")
+
+[node name="Hill2" type="Panel" parent="Background" unique_id=875636019]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 550.0
+offset_top = -280.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lssoi")
+
+[node name="Hill3" type="Panel" parent="Background" unique_id=1348603043]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_top = -230.0
+offset_right = -250.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sa3yf")
+
+[node name="Tree1" type="Control" parent="Background" unique_id=2130020268]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 80.0
+offset_top = 330.0
+offset_right = 120.0
+offset_bottom = 370.0
+
+[node name="Trunk" type="ColorRect" parent="Background/Tree1" unique_id=386071597]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 110.0
+offset_right = 72.0
+offset_bottom = 240.0
+color = Color(0.46228117, 0.29694718, 0.17394859, 1)
+
+[node name="Leaves1" type="Panel" parent="Background/Tree1" unique_id=402771945]
+layout_mode = 0
+offset_top = 40.0
+offset_right = 120.0
+offset_bottom = 150.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n4k5e")
+
+[node name="Leaves2" type="Panel" parent="Background/Tree1" unique_id=635881796]
+layout_mode = 0
+offset_left = 15.0
+offset_right = 105.0
+offset_bottom = 90.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n4k5e")
+
+[node name="Tree2" type="Control" parent="Background" unique_id=1328196281]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 170.0
+offset_top = 360.045
+offset_right = 210.0
+offset_bottom = 400.045
+scale = Vector2(0.75, 0.75)
+
+[node name="Trunk" type="ColorRect" parent="Background/Tree2" unique_id=2057491078]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 110.0
+offset_right = 72.0
+offset_bottom = 240.0
+color = Color(0.46228117, 0.29694718, 0.17394859, 1)
+
+[node name="Leaves1" type="Panel" parent="Background/Tree2" unique_id=1180240673]
+layout_mode = 0
+offset_top = 40.0
+offset_right = 120.0
+offset_bottom = 150.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n4k5e")
+
+[node name="Leaves2" type="Panel" parent="Background/Tree2" unique_id=18385460]
+layout_mode = 0
+offset_left = 15.0
+offset_right = 105.0
+offset_bottom = 90.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n4k5e")
+
+[node name="Tree3" type="Control" parent="Background" unique_id=1045787599]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 700.0
+offset_top = 360.0
+offset_right = 740.0
+offset_bottom = 400.0
+scale = Vector2(0.9, 0.9)
+
+[node name="Trunk" type="ColorRect" parent="Background/Tree3" unique_id=1906859518]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 110.0
+offset_right = 72.0
+offset_bottom = 240.0
+color = Color(0.46228117, 0.29694718, 0.17394859, 1)
+
+[node name="Leaves1" type="Panel" parent="Background/Tree3" unique_id=280369318]
+layout_mode = 0
+offset_top = 40.0
+offset_right = 120.0
+offset_bottom = 150.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n4k5e")
+
+[node name="Leaves2" type="Panel" parent="Background/Tree3" unique_id=1522368737]
+layout_mode = 0
+offset_left = 15.0
+offset_right = 105.0
+offset_bottom = 90.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n4k5e")
+
+[node name="Grass" type="ColorRect" parent="Background" unique_id=1180887823]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.46161366, 0.7711988, 0.47003132, 1)
+
+[node name="Dirt" type="ColorRect" parent="Background" unique_id=1252005686]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.54901963, 0.36078432, 0.23921569, 1)
+
+[node name="Details" type="Control" parent="Background" unique_id=2128493118]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=183859647]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.9
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=69347158]
-custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1136077990]
 layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 14
 theme_override_fonts/font = ExtResource("2_sa3yf")
-theme_override_font_sizes/font_size = 56
-text = "Pikmin But Not Pikmin"
+theme_override_font_sizes/font_size = 70
+text = "Not Pikmin"
 horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=797416396]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgrm8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc4i4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
 text = "Start"
 
 [node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=95042272]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgrm8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc4i4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
 text = "Quit"
 
 [node name="TestButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=815939295]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgrm8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc4i4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
 text = "Obstacle test"
 
 [node name="ProgressionButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1978072302]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgrm8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc4i4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
 text = "Progression test"
+
+[node name="Backdrop" type="Node3D" parent="." unique_id=1377380989]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Backdrop" unique_id=1524127920]
+environment = SubResource("Environment_u6o3l")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Backdrop" unique_id=365224988]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 10, 5)
+
+[node name="Camera3D" type="Camera3D" parent="Backdrop" unique_id=617129380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 10)
+projection = 1
+current = true
+size = 7.0
+
+[node name="RedOnion" parent="Backdrop" unique_id=463854889 instance=ExtResource("3_mgrm8")]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.12, 4.7, 0, -2)
+
+[node name="Ship" parent="Backdrop" unique_id=746640866 instance=ExtResource("4_dc4i4")]
+transform = Transform3D(0.11, 0, 0, 0, 0.11, 0, 0, 0, 0.11, -5.5, 0, -2)
+
+[node name="GatherPoint" type="Marker3D" parent="Backdrop" unique_id=1399255906]
+unique_name_in_owner = true
+
+[node name="PikminRoot" type="Node3D" parent="Backdrop" unique_id=644190910]
+unique_name_in_owner = true
