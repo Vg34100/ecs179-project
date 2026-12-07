@@ -245,21 +245,21 @@ Evidence: [integration fix](https://github.com/Vg34100/ecs179-project/commit/a34
 
 In future projects, I would use smaller feature-specific commits and coordinate changes to shared scene files earlier to reduce integration conflicts.
 
-### Competency claim: Design Context (Mastered)
+### Competency claim: Interaction Loops (Mastered)
 
-My movement and audio design decisions were influenced by the Pikmin-style exploration and squad-management genre. In this type of game, the player controls both an individual character and a group of autonomous followers. Therefore, movement should support not only responsiveness but also readable and cohesive group behavior.
+My contribution focused on strengthening the repeated cycles of player movement, squad response, audio feedback, exploration, and objective completion.
 
-I introduced acceleration, deceleration, and smooth rotation as alternatives to instantaneous movement. While immediate movement provides precise control, gradual movement transitions can make the character feel more natural. Dynamic formation, separation, and adaptive catch-up were introduced to balance squad organization with individual Pikmin movement.
+The immediate interaction loop begins when the player moves or issues a command. The Pikmin respond through dynamic formation, separation, and adaptive catch-up, while audio feedback communicates actions such as recruitment, throwing, landing, and carrying. These responses help the player understand the consequences of their actions and decide what to do next.
 
-I also designed wave jumping instead of making every Pikmin jump simultaneously. Sequential jumping creates a playful visual response that reinforces the relationship between the player and the squad.
+I also introduced wave-based jumping as an alternative to simultaneous squad jumping. Instead of having every Pikmin jump at the same time, I designed a sequential response based on formation rows. This creates a repeated interaction in which the player's action produces a coordinated squad response while preserving the existing following behavior.
 
-For audio, I considered the consequences of having many autonomous characters perform actions simultaneously. Allowing every Pikmin to play unrestricted sounds could make the audio environment overwhelming. I therefore introduced playback limits, sound priorities, and pitch variation to preserve useful feedback without excessive repetition.
+At the level scale, I designed World 2 to extend the exploration and treasure-collection loop. Compared with World 1, World 2 introduces a larger environment, additional enemies, physical obstacles, and multiple treasures. Players must repeatedly gather their squad, explore the environment, engage with enemies, assign Pikmin to carry treasures, and return to the ship before completing the level.
 
-These decisions also influenced World 2, where a larger environment and additional obstacles provide opportunities to experience the movement mechanics within the established exploration and treasure-collection gameplay.
+I considered simply increasing the number of enemies, but combining exploration, obstacles, and multiple objectives creates more opportunities for players to make decisions about movement and squad allocation. The level reuses the gameplay systems implemented by my teammates rather than introducing unrelated mechanics.
 
-Evidence: [player movement](https://github.com/Vg34100/ecs179-project/blob/main/scripts/player/player.gd), [Pikmin behavior](https://github.com/Vg34100/ecs179-project/blob/main/scripts/pikmin/pikmin.gd), [audio manager](https://github.com/Vg34100/ecs179-project/blob/main/scripts/audio/game_audio.gd), and [World 2](https://github.com/Vg34100/ecs179-project/blob/main/scenes/world_2.tscn).
+Evidence: [player movement](https://github.com/Vg34100/ecs179-project/blob/main/scripts/player/player.gd), [squad management](https://github.com/Vg34100/ecs179-project/blob/main/scripts/player/player_squad.gd), [Pikmin behavior](https://github.com/Vg34100/ecs179-project/blob/main/scripts/pikmin/pikmin.gd), [audio feedback](https://github.com/Vg34100/ecs179-project/blob/main/scripts/audio/game_audio.gd), [World 2](https://github.com/Vg34100/ecs179-project/blob/main/scenes/world_2.tscn), and [level progression](https://github.com/Vg34100/ecs179-project/blob/main/scripts/ui/hud.gd).
 
-One limitation is that smoother movement may reduce immediate responsiveness, while audio playback limits may suppress some individual sounds. These trade-offs should be evaluated further through comparative playtesting.
+One limitation is that the jumping obstacles are optional, so jumping is not yet essential to completing the exploration loop. Further playtesting could evaluate whether audio feedback improves command recognition and whether the additional objectives in World 2 encourage more meaningful exploration and squad-management decisions.
 
 ### Competency claim: Code Standards and Review (Mastered)
 
