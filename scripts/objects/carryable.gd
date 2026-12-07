@@ -10,6 +10,7 @@ enum Kind { FOOD, TREASURE, UPGRADE }
 @export_range(0, 50) var seed_yield: int = 3
 @export var carry_radius: float = 0.65
 @export var carry_speed: float = 1.5
+@export var extra_carrier_speed: float = 0.2
 
 # each entry is a reserved spot. null means another pikmin can take it.
 var workers: Array[PikminCarrying] = []
@@ -76,8 +77,12 @@ func update_delivery(crew: Array[Pikmin]) -> bool:
 	if nav_agent.is_target_reachable() and path_direction.length() > 0.05:
 		direction = path_direction
 	direction = direction.normalized()
-	velocity.x = direction.x * carry_speed
-	velocity.z = direction.z * carry_speed
+	
+	# Carry speed increases with more pikmin over the required amount
+	var speed := carry_speed * (1.0 + extra_carrier_speed * (crew.size() - required_carriers))
+	velocity.x = direction.x * speed
+	velocity.z = direction.z * speed
+
 	return false
 
 
