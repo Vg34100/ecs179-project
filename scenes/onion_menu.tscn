@@ -43,6 +43,13 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q3f2m"]
+bg_color = Color(0.23921569, 0.25490198, 0.3137255, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n87rw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lssoi"]
@@ -63,6 +70,13 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3fpnq"]
+bg_color = Color(0.23921569, 0.25490198, 0.3137255, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_myx47"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n4k5e"]
@@ -78,6 +92,13 @@ border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mscxw"]
+bg_color = Color(0.23921569, 0.25490198, 0.3137255, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -113,6 +134,31 @@ corner_radius_top_right = 9
 corner_radius_bottom_right = 9
 corner_radius_bottom_left = 9
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a6lok"]
+bg_color = Color(0.18039216, 0.19215687, 0.23921569, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v2uvy"]
+bg_color = Color(0.3019608, 0.31764707, 0.36078432, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eeniu"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_heu3q"]
 bg_color = Color(0.18039216, 0.19215687, 0.23921569, 1)
 corner_radius_top_left = 9
@@ -120,8 +166,36 @@ corner_radius_top_right = 9
 corner_radius_bottom_right = 9
 corner_radius_bottom_left = 9
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p6vbi"]
+bg_color = Color(0.18039216, 0.19215687, 0.23921569, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gwedf"]
+bg_color = Color(0.3019608, 0.31764707, 0.36078432, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0miod"]
 bg_color = Color(0.18039216, 0.19215687, 0.23921569, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvirg"]
+bg_color = Color(0.18039216, 0.19215687, 0.23921569, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bo05q"]
+bg_color = Color(0.3019608, 0.31764707, 0.36078432, 1)
 corner_radius_top_left = 9
 corner_radius_top_right = 9
 corner_radius_bottom_right = 9
@@ -193,6 +267,7 @@ custom_minimum_size = Vector2(130, 110)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_tnjdq")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_yir7a")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q3f2m")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_tnjdq")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_n87rw")
 toggle_mode = true
@@ -231,6 +306,7 @@ custom_minimum_size = Vector2(130, 110)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_lssoi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ufhrc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3fpnq")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_tnjdq")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_myx47")
 toggle_mode = true
@@ -268,6 +344,7 @@ custom_minimum_size = Vector2(130, 110)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_n4k5e")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_q58nu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mscxw")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_dpuig")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_kukqi")
 toggle_mode = true
@@ -345,6 +422,9 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 35)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_ncr67")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_a6lok")
+theme_override_styles/hover = SubResource("StyleBoxFlat_v2uvy")
+theme_override_styles/focus = SubResource("StyleBoxFlat_eeniu")
 text = "Deposit"
 
 [node name="Withdraw" type="Button" parent="Panel/Center/Box/Rows/ButtonRow" unique_id=730300524]
@@ -352,6 +432,9 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 35)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_heu3q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_p6vbi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gwedf")
+theme_override_styles/focus = SubResource("StyleBoxFlat_eeniu")
 text = "Withdraw"
 
 [node name="Status" type="Label" parent="Panel/Center/Box/Rows" unique_id=262692232]
@@ -364,6 +447,9 @@ custom_minimum_size = Vector2(140, 30)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/normal = SubResource("StyleBoxFlat_0miod")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uvirg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bo05q")
+theme_override_styles/focus = SubResource("StyleBoxFlat_eeniu")
 text = "Close"
 
 [node name="CloseHint" type="Label" parent="Panel/Center/Box/Rows" unique_id=1889504716]
