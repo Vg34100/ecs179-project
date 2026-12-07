@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://715hjvg28384"]
 
 [ext_resource type="Script" uid="uid://cumuwi4a3uopn" path="res://scripts/ui/pause_menu.gd" id="1_n87rw"]
+[ext_resource type="FontFile" uid="uid://okmtb3tp5aak" path="res://assets/fonts/DynaPuff-Bold.ttf" id="2_myx47"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dpuig"]
 content_margin_left = 24.0
@@ -87,6 +88,7 @@ theme_override_constants/separation = 12
 
 [node name="Label" type="Label" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=553690191]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_myx47")
 theme_override_font_sizes/font_size = 40
 text = "PAUSED"
 horizontal_alignment = 1
@@ -148,6 +150,7 @@ theme_override_constants/separation = 12
 
 [node name="Label" type="Label" parent="CenterContainer/ControlsPanel/VBoxContainer" unique_id=647925260]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_myx47")
 theme_override_font_sizes/font_size = 28
 text = "CONTROLS"
 horizontal_alignment = 1

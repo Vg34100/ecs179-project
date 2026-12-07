@@ -37,6 +37,10 @@ custom_bind_ip=""
 port_override_enabled=true
 port_override=16550
 
+[gui]
+
+theme/custom_font="uid://cfjiiq6ccfwdk"
+
 [input]
 
 move_left={

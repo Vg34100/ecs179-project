@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dmfbl335ho6ng"]
 
 [ext_resource type="Script" uid="uid://cp8k517yiwi4a" path="res://scripts/ui/onion_menu.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://okmtb3tp5aak" path="res://assets/fonts/DynaPuff-Bold.ttf" id="2_04r50"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04r50"]
 content_margin_left = 8.0
@@ -176,6 +177,7 @@ theme_override_constants/separation = 10
 
 [node name="Title" type="Label" parent="Panel/Center/Box/Rows" unique_id=676388337]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_04r50")
 theme_override_font_sizes/font_size = 30
 text = "ONION"
 horizontal_alignment = 1

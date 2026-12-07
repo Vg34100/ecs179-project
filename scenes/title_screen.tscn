@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://qn1vert12155"]
 
 [ext_resource type="Script" uid="uid://ypnw8kiky2c" path="res://scripts/ui/title_screen.gd" id="1_fgkus"]
+[ext_resource type="FontFile" uid="uid://okmtb3tp5aak" path="res://assets/fonts/DynaPuff-Bold.ttf" id="2_sa3yf"]
 
 [node name="TitleScreen" type="Control" unique_id=1331702228]
 layout_mode = 3
@@ -35,6 +36,7 @@ theme_override_constants/separation = 16
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1136077990]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_sa3yf")
 theme_override_font_sizes/font_size = 56
 text = "Pikmin But Not Pikmin"
 horizontal_alignment = 1
