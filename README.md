@@ -258,9 +258,163 @@ Level progression to Day 3 (scripts/ui/hud.gd, scenes/world.tscn, scenes/world_2
 - **Carrying system**: Day 3's layout depends on the team's carryable.gd, especially its straight-line movement to the nearest delivery point. The three new carryables are inherited scenes of the shared carryable.tscn. Worked with the team to ensure the pathfinding was correct and implemented the same as all the other levels. 
 - **HUD and day flow**: the hud.gd progression change sits inside the HUD's existing day-end logic and needed to fit with its newer Allow Day Advance setting.
 
-### Competency claims
+### Competency claim: Engine Use [Mastered]
 
-[]
+#### Claim
+
+I can use Godot 4's editor tooling, mesh generation, physics shapes, trigger volumes, signals, tweens and scene inheritance together to build reusable level-design tools. The Hill and Tunnel are editor tools that rebuild their own geometry, and Day 3 is assembled from them.
+
+#### Technical Approach
+The problem was building many pieces of terrain in Day 3 that need matching visuals 
+
+- **Editor tools:** hill.gd and tunnel.gd are @tool scripts. Every exported property has a setter that calls rebuild(), so changing Height in the Inspector reshapes the hill immediately.
+- **Collision:** a ConvexPolygonShape3D built from the same eight corner points as the mesh, so what you see is exactly what you collide with.
+
+#### Developments and Iterations
+- The first version spawned its generated children once in _ready(). That broke when hills were duplicated with Ctrl+D (see Debugging and Testing), so rebuild() now deletes any copied Generated* children before building.
+- Generated nodes are created without an owner, so they are never saved into world_3.tscn. The level file stores only the numbers, and geometry is rebuilt on load.
+
+#### Testing and Evaluation
+- In the editor, every Inspector change updates the hill immediately, and duplicated hills now show only their own shape.
+- In play, Olimar, Pikmin, enemies and carried treasure all collide correctly with hills and tunnel walls, and the tunnel roof fades in and out as Olimar enters and leaves.
+
+#### My Contribution
+I built and integrated the Hill and Tunnel tools and the new carryable scenes in our project, placed every piece of Day 3 with them. I also found the Ctrl+D duplication problem while building the level. I used generative AI (Claude) to help write the mesh-generation and tunnel scripts and a step-by-step build guide. I used its help and then implemented, debugged and tuned them myself in the editor.
+
+#### Supporting Evidence
+- [Hill Script](scripts/world/hill.gd)
+- [Tunnel Script](scripts/world/tunnel.gd)
+
+
+### Competency Claim: Debugging and Testing [Mastered]
+
+#### Claim
+
+I can find bugs by playtesting edge cases on purpose. Trace where the problem is coming from and fix those issues to make the user's gameplay better. 
+
+#### Technical Approach
+My approach was to attack the levels' edges: jump at every wall, carry every treasure home, try to climb what shouldn't be climbable. Made sure nothing was blocked considering our pathfinding method. 
+1. Day 1: Players could walk off the map with no boundaries walls
+   - Fix: Added Boundary Walls
+2. Treasures were being stuck behind walls and could not reach the ship
+  - Relocated the treasures in different places so that our pathfinding method worked. 
+3. When duplicating the walls, it created a T shape and did not implement correctly
+- Fixed the code and added rebuild() code so that it was deleting the copied Generated* children first
+
+#### Developed and Iteration
+- **Bug 3** showed up while building Day 3's walls: duplicated walls turned into a T and then a plus shape. Checking which wall was selected showed the extra bar was 64 m long, WallNorth's size, which pointed to the copy carrying the original's shape.
+- **Bug 2** changed how every hill is built, not just the one ramp.
+
+#### Testing and Evaulation
+- Replayed each failing case after the fix
+
+#### My Contribution
+I found bugs in play and in the editor. I made sure to fix issues that made the game unplayable. 
+
+### Competency Claim: Versioning and Team Development [Mastered]
+
+#### Claim
+
+I can work on a shared Godot project without interfering with my teammates' work, and leave my systems documented so others can build on them.
+
+#### Technical Approach
+- New work lives in new files (world_3.tscn, hill.gd, tunnel.gd, new carryable scenes), so it can't conflict with teammates' files. Godot .tscn files merge badly, so avoiding shared scenes matters.
+- Shared files I touched: hud.gd, title_screen.gd/.tscn, world.tscn, world_2.tscn, each with small, isolated changes.
+
+#### Development and Iteration
+- I am making sure each commit and merge has a description so that my teammates can understand what I am doing.
+- Communicating with my team when I am working on it so no overlap happens
+- Making sure all the commits and merges do not mess with my teams work beforehand. 
+
+Testing and Evaluation
+- After merging, all three levels load and chain together, and the title screen's Practice Day 3 button works.
+- Always updating and recloning the GIT to make sure the version I am updating is current
+- Always testing what my team is doing to make sure that it is correct.
+
+#### My Contribution
+- Working with my team to create a new level and debugging it to make sure it is playable.
+- Communicating with my team what needs to be done
+- Communicating what issues need to be fixed and what can be improved.
+- Creating new files without messing up my teams work.
+
+### Competency Claim: System Interrelations [Developed]
+#### Claim
+
+I designed Day 3 around how the team's systems interact, so the level works with their code without changing it.
+
+#### Technical Approach
+- Carrying: items walk in a straight line to the nearest Ship (treasure) or Onion (food) with no pathfinding. Each item sits on the line from its drop-off point through the middle of one crossing. 
+- Movement: Olimar's jump peaks at 1.28 m, so the 1.7 m ledge can't be jumped onto, and walls are 3–4 m so they can't be jumped over even from a hilltop.
+- Camera and aiming: the tunnel roof fades because the camera sits behind Olimar; the roof's collider spans 2.6–4.5 m because the aim ray starts 4 m above him.
+- Physics: a ramp starting exactly at floor level stopped carried treasure, so every hill sinks 0.3 m into the floor.
+
+#### Development and Iteration
+- First layout had treasure placed by feel; it was redone so every item lines up with a crossing after realising carried items never route around obstacles.
+
+#### Testing and Evaluation
+- All items reach home along their planned routes.
+
+#### My Contribution
+The layout decisions and integration testing are mine. Carrying, player, camera and aim code belong to my teammmate. 
+
+### Competency Claim: Design Context [Mastered]
+#### Claim
+
+Day 3 is designed in the context of the Pikmin series and of our first two levels, using conventions players already know and stepping up difficulty from Days 1 and 2.
+
+#### Technical Approach
+- **Series Continuation:** base camp with Ship and Onion, treasure spread across areas with their own hazards, ledges only thrown Pikmin can reach, and bigger treasure needing more carriers.
+- **Difficulty Inscreased:** larger map (64 x 60 m vs 40 x 36 m), more enemies, heavier treasure, and a timer stretched to 8 minutes to give the player more time.
+
+#### Development and Iteration
+Changed the color to look like a late afternoon (warmer light, darker grass) so Day 3 feels like a later day in the expedition than Days 1 and 2.
+
+#### Testing and Evaluation
+- Implementing like features from the first two days to make sure the player knows what they are doing
+- Adding harder obstacles to overcome
+- Players can solve the puzzles without instructions
+
+#### My Contribution
+The design context and choices of Day 3 are all mine. Making sure the level is more difficult and making the game longer and a challenging twist to it. 
+
+### Competency Claim: Interaction Loops [Developed]
+#### Claim
+
+Day 3's layout strengthens the game's core loop and adds smaller loops around each crossing.
+
+#### Technical Approach
+- Core loop: explore → gather the squad → clear enemies → carry home → food becomes more Pikmin.
+- Growth first: food lies on routes to the Onion. No yellow or blue food to start with. Players need to find the onion on the map in order to gain a yellow or blue food to unlock other treasures
+- Crossing loop: choose a crossing, clear its guard, escort the carriers through, return.
+
+#### Testing and Evaluation
+- Natural play loop is to collect food and then grow your squad and then be able to destroy the obstacles in order to retrieve the treasures back to the ship.
+- Each play and test took a while because of failures and resets
+
+#### My Contribution
+- The loop design created in Day 3 was created by me
+
+### Competency Claim: Evaluation and Iteration [Mastered]
+#### Claim
+
+I improved the levels through rounds of testing and change, rather than building them once.
+
+#### Technical Approach
+Each round: play or render the level, note what's wrong, change the design or the tool, and check again.
+
+#### Development and Iteration
+- Ramps: carry testing showed the Ridge Pass ramp blocking treasure, which changed how every hill is built.
+- Duplication: building the walls exposed the Ctrl+D bug, which changed the Hill script.
+- Color: the first renders looked washed out with bright orange slopes, so the colours were toned down.
+- Older levels: testing Day 3's walls led to checking Days 1 and 2, which found extra bugs
+
+#### Testing and Evaluation
+- Each change was checked by replaying the same case.
+- Next iteration: pathfinding for carried enemy corpses, and playtests with other people to tune the timer.
+
+#### My Contribution
+
+The iteration decisions are mine from play testing and debugging. 
 
 ---
 ## Johnny Betmansour — []
