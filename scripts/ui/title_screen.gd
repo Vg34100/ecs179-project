@@ -1,8 +1,28 @@
 extends Control
 # Title Screen. Start opens the level, Quit closes the game.
+# Pikmin run in from both sides, group, and wander around the screen.
+
+const PIKMIN_MODELS = [
+	preload("res://assets/pikmin/models/red/red_pikmin_leaf.glb"),
+	preload("res://assets/pikmin/models/red/red_pikmin_flower.glb"),
+	preload("res://assets/pikmin/models/blue/blue_pikmin_bud.glb"),
+	preload("res://assets/pikmin/models/blue/blue_pikmin_flower.glb"),
+	preload("res://assets/pikmin/models/yellow/yellow_pikmin_leaf.glb"),
+	preload("res://assets/pikmin/models/yellow/yellow_pikmin_flower.glb"),
+]
+
+const CLOUD_SPEED = 11.0
+
+@export var pikmin_count: int = 20
+@export var run_speed: float = 3.0
+
+var runners: Array[Dictionary] = []
 
 @onready var start_button: Button = %StartButton
 @onready var quit_button: Button = %QuitButton
+@onready var pikmin_root: Node3D = %PikminRoot
+@onready var gather_point: Marker3D = %GatherPoint
+@onready var clouds: Control = $Background/Clouds
 
 
 func _ready() -> void:
@@ -13,6 +33,71 @@ func _ready() -> void:
 	%ProgressionButton.pressed.connect(start_progression)
 	quit_button.pressed.connect(get_tree().quit)
 	start_button.grab_focus()
+	spawn_pikmin()
+	%Bulborb.get_node("AnimationPlayer").play("Idle")
+
+
+func _process(delta: float) -> void:
+	for runner in runners:
+		move_runner(runner, delta)
+	drift_clouds(delta)
+
+
+func drift_clouds(delta: float) -> void:
+	var screen_width := get_viewport_rect().size.x
+	for cloud in clouds.get_children():
+		cloud.position.x += CLOUD_SPEED * cloud.scale.x * delta
+		if cloud.position.x > screen_width:
+			cloud.position.x = -220.0
+
+
+func spawn_pikmin() -> void:
+	for i in pikmin_count:
+		var model: Node3D = PIKMIN_MODELS[i % PIKMIN_MODELS.size()].instantiate()
+		model.scale = Vector3.ONE * 0.07
+		# Start off screen, half on left and half on right. 
+		var side := -1.0 if i % 2 == 0 else 1.0
+		model.position = Vector3(side * randf_range(10.0, 14.0), 0.0, randf_range(-0.5, 0.5))
+		pikmin_root.add_child(model)
+		var anim: AnimationPlayer = model.get_node("AnimationPlayer")
+		anim.play("Run")
+		runners.append({
+			"model": model,
+			"anim": anim,
+			"target": random_spot(),
+			"wait": randf_range(0.0, 4.0),
+			"arrived": false,
+			"first_time": true,
+		})
+
+
+func random_spot() -> Vector3:
+	return gather_point.position + Vector3(randf_range(-4.0, 4.0), 0.0, randf_range(-0.5, 0.5))
+
+
+func move_runner(runner: Dictionary, delta: float) -> void:
+	if runner.wait > 0.0:
+		runner.wait -= delta
+		return
+	if runner.arrived:
+		runner.arrived = false
+		runner.target = random_spot()
+		runner.anim.play("Run")
+	var model: Node3D = runner.model
+	var to_target: Vector3 = runner.target - model.position
+	if to_target.length() > 0.1:
+		model.position += to_target.normalized() * minf(run_speed * delta, to_target.length())
+		model.rotation.y = PI + atan2(to_target.x, to_target.z) * 0.4
+	else:
+		runner.arrived = true
+		runner.wait = randf_range(3.0, 8.0)
+		model.rotation.y = 0.0
+		if runner.first_time:
+			runner.first_time = false
+			runner.anim.play("Celebrate")
+			runner.anim.queue("Idle")
+		else:
+			runner.anim.play("Idle")
 
 
 func start_game() -> void:
