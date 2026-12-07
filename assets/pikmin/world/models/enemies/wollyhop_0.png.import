@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhgfdrk1s3of"
 path.s3tc="res://.godot/imported/wollyhop_0.png-6711fb274af68ca59a39e35ab189a282.s3tc.ctex"
+path.etc2="res://.godot/imported/wollyhop_0.png-6711fb274af68ca59a39e35ab189a282.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/pikmin/world/models/enemies/wollyhop_0.png"
-dest_files=["res://.godot/imported/wollyhop_0.png-6711fb274af68ca59a39e35ab189a282.s3tc.ctex"]
+dest_files=["res://.godot/imported/wollyhop_0.png-6711fb274af68ca59a39e35ab189a282.s3tc.ctex", "res://.godot/imported/wollyhop_0.png-6711fb274af68ca59a39e35ab189a282.etc2.ctex"]
 
 [params]
 

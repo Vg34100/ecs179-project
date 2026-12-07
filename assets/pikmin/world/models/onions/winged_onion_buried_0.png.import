@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cj8uxis0iwr6x"
 path.s3tc="res://.godot/imported/winged_onion_buried_0.png-043f9f0ff51496e7637e48750970c9f1.s3tc.ctex"
+path.etc2="res://.godot/imported/winged_onion_buried_0.png-043f9f0ff51496e7637e48750970c9f1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/pikmin/world/models/onions/winged_onion_buried_0.png"
-dest_files=["res://.godot/imported/winged_onion_buried_0.png-043f9f0ff51496e7637e48750970c9f1.s3tc.ctex"]
+dest_files=["res://.godot/imported/winged_onion_buried_0.png-043f9f0ff51496e7637e48750970c9f1.s3tc.ctex", "res://.godot/imported/winged_onion_buried_0.png-043f9f0ff51496e7637e48750970c9f1.etc2.ctex"]
 
 [params]
 

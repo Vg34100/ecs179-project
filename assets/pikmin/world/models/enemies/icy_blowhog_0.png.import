@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgpnevoak7eik"
 path.s3tc="res://.godot/imported/icy_blowhog_0.png-8c2283894b66b79a574dcc833af70f75.s3tc.ctex"
+path.etc2="res://.godot/imported/icy_blowhog_0.png-8c2283894b66b79a574dcc833af70f75.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/pikmin/world/models/enemies/icy_blowhog_0.png"
-dest_files=["res://.godot/imported/icy_blowhog_0.png-8c2283894b66b79a574dcc833af70f75.s3tc.ctex"]
+dest_files=["res://.godot/imported/icy_blowhog_0.png-8c2283894b66b79a574dcc833af70f75.s3tc.ctex", "res://.godot/imported/icy_blowhog_0.png-8c2283894b66b79a574dcc833af70f75.etc2.ctex"]
 
 [params]
 

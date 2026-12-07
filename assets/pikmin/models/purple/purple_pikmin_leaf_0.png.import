@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqtybo7e7vvjx"
 path.s3tc="res://.godot/imported/purple_pikmin_leaf_0.png-1de9b920859ce3fe9109e581ea7f50dd.s3tc.ctex"
+path.etc2="res://.godot/imported/purple_pikmin_leaf_0.png-1de9b920859ce3fe9109e581ea7f50dd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/pikmin/models/purple/purple_pikmin_leaf_0.png"
-dest_files=["res://.godot/imported/purple_pikmin_leaf_0.png-1de9b920859ce3fe9109e581ea7f50dd.s3tc.ctex"]
+dest_files=["res://.godot/imported/purple_pikmin_leaf_0.png-1de9b920859ce3fe9109e581ea7f50dd.s3tc.ctex", "res://.godot/imported/purple_pikmin_leaf_0.png-1de9b920859ce3fe9109e581ea7f50dd.etc2.ctex"]
 
 [params]
 

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dk6kavffjustv"
 path.s3tc="res://.godot/imported/glow_onion_active_0.png-630b819898f272c1a60d00fd207b4fa8.s3tc.ctex"
+path.etc2="res://.godot/imported/glow_onion_active_0.png-630b819898f272c1a60d00fd207b4fa8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/pikmin/world/models/onions/glow_onion_active_0.png"
-dest_files=["res://.godot/imported/glow_onion_active_0.png-630b819898f272c1a60d00fd207b4fa8.s3tc.ctex"]
+dest_files=["res://.godot/imported/glow_onion_active_0.png-630b819898f272c1a60d00fd207b4fa8.s3tc.ctex", "res://.godot/imported/glow_onion_active_0.png-630b819898f272c1a60d00fd207b4fa8.etc2.ctex"]
 
 [params]
 

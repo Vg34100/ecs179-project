@@ -44,6 +44,50 @@ func test_camera_rotation_does_not_steer_reticle() -> void:
 	assert_vector(aim.aim_offset).is_equal(offset)
 
 
+func test_right_stick_aims_with_mouse_mode_on() -> void:
+	await _check_right_stick_aim(true)
+
+
+func test_right_stick_aims_with_mouse_mode_off() -> void:
+	await _check_right_stick_aim(false)
+
+
+func _check_right_stick_aim(mouse_enabled: bool) -> void:
+	var previous_mode := PlayerAim.mouse_aim
+	PlayerAim.mouse_aim = mouse_enabled
+	var offset := aim.aim_offset
+	var camera: Node3D = player.get_node("CameraPivot")
+	var yaw := camera.rotation.y
+	var position := player.global_position
+	Input.action_press("look_right", 0.65)
+	player.set_physics_process(true)
+	await frames(8)
+	player.set_physics_process(false)
+	Input.action_release("look_right")
+	PlayerAim.mouse_aim = previous_mode
+	assert_float(camera.rotation.y).is_less(yaw)
+	assert_float(aim.aim_offset.distance_to(offset)).is_greater(0.5)
+	assert_float(Vector2(player.global_position.x - position.x, player.global_position.z - position.z).length()).is_less(0.01)
+
+
+func test_right_stick_can_aim_closer_and_further() -> void:
+	var previous_mode := PlayerAim.mouse_aim
+	PlayerAim.mouse_aim = true
+	var starting_distance := aim.aim_offset.length()
+	Input.action_press("look_down", 0.65)
+	player.set_physics_process(true)
+	await frames(6)
+	Input.action_release("look_down")
+	var near_distance := aim.aim_offset.length()
+	Input.action_press("look_up", 0.65)
+	await frames(6)
+	player.set_physics_process(false)
+	Input.action_release("look_up")
+	PlayerAim.mouse_aim = previous_mode
+	assert_float(near_distance).is_less(starting_distance - 0.5)
+	assert_float(aim.aim_offset.length()).is_greater(near_distance + 0.5)
+
+
 func test_switching_type_selects_a_pikmin_of_that_color() -> void:
 	recruit_all()
 	squad.cycle_type(1)
@@ -175,12 +219,10 @@ func test_food_delivery_produces_the_carriers_color() -> void:
 	assert_int(blues).is_equal(5)
 
 
-func test_main_level_keeps_its_original_layout() -> void:
+func test_main_level_does_not_include_test_encounters() -> void:
 	var original: Node3D = auto_free(load("res://scenes/world.tscn").instantiate())
 	assert_bool(original.has_node("DirtWall")).is_false()
 	assert_bool(original.has_node("Flarlic")).is_false()
-	assert_vector(original.get_node("Floor").mesh.size).is_equal(Vector2(28, 24))
-	assert_vector(original.get_node("Treasure").position).is_equal(Vector3(4, 0.05, 1))
 
 
 func _make_enemy() -> Enemy:

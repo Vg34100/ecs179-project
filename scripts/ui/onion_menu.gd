@@ -38,7 +38,7 @@ func _process(_delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	# close before the pause menu sees Esc, regardless of scene order.
-	if panel.visible and (event.is_action_pressed("pause") or event.is_action_pressed("onion")):
+	if panel.visible and (event.is_action_pressed("pause") or event.is_action_pressed("onion") or event.is_action_pressed("ui_cancel")):
 		close_menu()
 		get_viewport().set_input_as_handled()
 

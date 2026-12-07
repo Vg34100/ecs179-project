@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cr7ild4sxqufg"
 path.s3tc="res://.godot/imported/purple_onion_buried_0.png-4128a2881b134e9641b6e3b10e48fe2b.s3tc.ctex"
+path.etc2="res://.godot/imported/purple_onion_buried_0.png-4128a2881b134e9641b6e3b10e48fe2b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/pikmin/world/models/onions/purple_onion_buried_0.png"
-dest_files=["res://.godot/imported/purple_onion_buried_0.png-4128a2881b134e9641b6e3b10e48fe2b.s3tc.ctex"]
+dest_files=["res://.godot/imported/purple_onion_buried_0.png-4128a2881b134e9641b6e3b10e48fe2b.s3tc.ctex", "res://.godot/imported/purple_onion_buried_0.png-4128a2881b134e9641b6e3b10e48fe2b.etc2.ctex"]
 
 [params]
 

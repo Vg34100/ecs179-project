@@ -7,3 +7,6 @@
 
 /addons/gdUnit4/GdUnitRunner.cfg
 /reports/report_*/
+
+# Local exports. Keep the preset, not generated builds.
+/builds/

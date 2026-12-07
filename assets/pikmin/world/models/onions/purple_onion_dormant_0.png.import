@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://1hnqc5qbeh1"
 path.s3tc="res://.godot/imported/purple_onion_dormant_0.png-a9c3a33a9564faa9592ff420ef93b7b9.s3tc.ctex"
+path.etc2="res://.godot/imported/purple_onion_dormant_0.png-a9c3a33a9564faa9592ff420ef93b7b9.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/pikmin/world/models/onions/purple_onion_dormant_0.png"
-dest_files=["res://.godot/imported/purple_onion_dormant_0.png-a9c3a33a9564faa9592ff420ef93b7b9.s3tc.ctex"]
+dest_files=["res://.godot/imported/purple_onion_dormant_0.png-a9c3a33a9564faa9592ff420ef93b7b9.s3tc.ctex", "res://.godot/imported/purple_onion_dormant_0.png-a9c3a33a9564faa9592ff420ef93b7b9.etc2.ctex"]
 
 [params]
 

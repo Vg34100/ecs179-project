@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cb72h0aqw3tup"
 path.s3tc="res://.godot/imported/shadow_onion_buried_0.png-79d8f5d8e897d2b73b3f0e5405f88c43.s3tc.ctex"
+path.etc2="res://.godot/imported/shadow_onion_buried_0.png-79d8f5d8e897d2b73b3f0e5405f88c43.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/pikmin/world/models/onions/shadow_onion_buried_0.png"
-dest_files=["res://.godot/imported/shadow_onion_buried_0.png-79d8f5d8e897d2b73b3f0e5405f88c43.s3tc.ctex"]
+dest_files=["res://.godot/imported/shadow_onion_buried_0.png-79d8f5d8e897d2b73b3f0e5405f88c43.s3tc.ctex", "res://.godot/imported/shadow_onion_buried_0.png-79d8f5d8e897d2b73b3f0e5405f88c43.etc2.ctex"]
 
 [params]
 

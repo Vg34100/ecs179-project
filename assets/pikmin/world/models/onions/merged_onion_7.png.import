@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbyul70b7md5"
 path.s3tc="res://.godot/imported/merged_onion_7.png-f0dd9edf3d0307d44a3ee8f4b6f96143.s3tc.ctex"
+path.etc2="res://.godot/imported/merged_onion_7.png-f0dd9edf3d0307d44a3ee8f4b6f96143.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/pikmin/world/models/onions/merged_onion_7.png"
-dest_files=["res://.godot/imported/merged_onion_7.png-f0dd9edf3d0307d44a3ee8f4b6f96143.s3tc.ctex"]
+dest_files=["res://.godot/imported/merged_onion_7.png-f0dd9edf3d0307d44a3ee8f4b6f96143.s3tc.ctex", "res://.godot/imported/merged_onion_7.png-f0dd9edf3d0307d44a3ee8f4b6f96143.etc2.ctex"]
 
 [params]
 

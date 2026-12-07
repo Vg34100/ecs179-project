@@ -23,7 +23,7 @@ This is our ECS 179 final project. You control Olimar and decide where to send y
 
 ## How to play
 
-Choose **Start** to play Day 1. Whistle the nearby Pikmin into your squad, select a color, and throw them at an enemy or toward an object. The landing circle and arc show where a throw is aimed. By default, movement steers the reticle; rotating the camera by itself does not move the held world-space aim offset. Nearby targets have aim assistance, and throws locked onto a living enemy adjust toward it while airborne.
+Choose **Start** to play Day 1. Whistle the nearby Pikmin into your squad, select a color, and throw them at an enemy or toward an object. The landing circle and arc show where a throw is aimed. The right stick turns the camera and steers the reticle, including aiming closer or further away. It works with either mouse aiming setting. Nearby targets have aim assistance, and throws locked onto a living enemy adjust toward it while airborne.
 
 Large Bulborbs can carry attacking Pikmin on their backs and shake them off. Dwarf Bulborbs take a strong landing hit. Whistle Pikmin back when you want to interrupt their job or keep them out of danger.
 
@@ -31,7 +31,7 @@ Idle Pikmin near a carryable object try to carry it. The count above the object 
 
 Near the Onion, open its menu to store or withdraw followers. The field cap includes Pikmin outside your squad, including workers and airborne Pikmin. Food produced beyond that cap goes into storage. Onion storage and upgrades reset when the level restarts or changes.
 
-Johnny also added a charge command for the selected color and bonus enemy damage for red Pikmin. Optional mouse aiming can be enabled on the Player's Aim node in the Inspector. In that mode, the mouse steers the reticle; hold the middle mouse button to rotate the camera.
+Johnny also added a charge command for the selected color and bonus enemy damage for red Pikmin. Mouse aiming is enabled by default and can be changed in the pause menu's controls panel. In that mode, the mouse steers the reticle; hold the middle mouse button or left Alt to rotate the camera. Turning mouse aiming off lets movement steer the reticle too.
 
 ### Controls
 
@@ -39,8 +39,9 @@ Controller buttons use Xbox names.
 
 | Action | Keyboard / mouse | Controller |
 | --- | --- | --- |
-| Move and steer the reticle | WASD | Left stick |
-| Rotate camera | Mouse | Right stick |
+| Move | WASD | Left stick |
+| Aim | Mouse, or WASD with mouse aiming off | Right stick |
+| Rotate camera | Hold middle mouse / left Alt and move mouse, or just mouse with mouse aiming off | Right stick |
 | Throw selected color | Left click | A |
 | Hold whistle | Q or right click | B |
 | Dismiss squad | E | X |
@@ -48,8 +49,8 @@ Controller buttons use Xbox names.
 | Previous / next color | Z / C | LB / RB |
 | Jump and start the squad's delayed jump | Space | Click left stick |
 | Open / close Onion menu nearby | F | Y |
-| Pause / controls; close Onion menu | Escape | [] no dedicated pause action is mapped |
-| Menu navigation | Mouse or keyboard UI controls | [] verify all menus on controller |
+| Pause / controls; close Onion menu | Escape | Start; B goes back in menus |
+| Menu navigation | Mouse or keyboard UI controls | D-pad / left stick; A confirms; B goes back |
 
 ### Extra scenes
 
@@ -70,8 +71,12 @@ Open [project.godot](project.godot) in **Godot 4.7.2** and run the project. The 
 | Obstacle branch before merge | 47 tests passed; no failures, errors, skips, or flaky tests reported | [Obstacle report](reports/obstacles.xml) |
 | Obstacles + Onion progression before merge | 66 tests passed; no failures, errors, skips, or flaky tests reported | [Combined report](reports/onion-progression.xml) |
 | Merged source before the later charge and mouse aiming additions | 66 tests passed on revision `47a7288` | [Final merged report](reports/final-merged.xml) |
-| Final browser build | [] not recorded yet | [] browser, controls/audio check, and results |
+| Local browser smoke check | Title screen, Start, and keyboard movement checked in Edge | Web release; Compatibility renderer; single threaded |
 | Teammate playtest | [] | [] observations and resulting changes |
+
+### Web export
+
+The **Web** export preset writes to `builds/web/index.html`. The current upload ZIP is `builds/not-pikmin-html.zip`. On itch.io, choose **HTML**, upload the ZIP, mark it as playable in the browser, and enable fullscreen. Use Click to Play so the browser can enable audio. Builds are ignored by Git.
 
 The XML files are snapshots of actual runs, not proof that every future revision or the browser export passes. The tests check gameplay rules and integration; they do not establish whether movement, difficulty, or feedback feels good.
 

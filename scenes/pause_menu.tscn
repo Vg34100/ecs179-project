@@ -158,7 +158,8 @@ horizontal_alignment = 1
 [node name="Label2" type="Label" parent="CenterContainer/ControlsPanel/VBoxContainer" unique_id=941605385]
 layout_mode = 2
 text = "Move: WASD / left stick
-Camera: mouse / right stick
+Camera + aim: right stick
+Mouse: aim, or hold middle mouse / Alt for camera
 Throw: left click / A
 Jump: Space / L3
 Whistle: hold right click / Q / B

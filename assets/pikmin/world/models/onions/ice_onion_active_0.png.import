@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnqm3h3jd0o0n"
 path.s3tc="res://.godot/imported/ice_onion_active_0.png-ef8f06f93cf7182933e58c96d37c4e3e.s3tc.ctex"
+path.etc2="res://.godot/imported/ice_onion_active_0.png-ef8f06f93cf7182933e58c96d37c4e3e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/pikmin/world/models/onions/ice_onion_active_0.png"
-dest_files=["res://.godot/imported/ice_onion_active_0.png-ef8f06f93cf7182933e58c96d37c4e3e.s3tc.ctex"]
+dest_files=["res://.godot/imported/ice_onion_active_0.png-ef8f06f93cf7182933e58c96d37c4e3e.s3tc.ctex", "res://.godot/imported/ice_onion_active_0.png-ef8f06f93cf7182933e58c96d37c4e3e.etc2.ctex"]
 
 [params]
 

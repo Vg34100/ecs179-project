@@ -34,7 +34,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("pause"):
+	if not event.is_action_pressed("pause") and not (visible and event.is_action_pressed("ui_cancel")):
 		return
 	if controls_panel.visible:
 		# Esc goes back instead of closing the pause menu.

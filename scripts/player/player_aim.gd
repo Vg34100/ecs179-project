@@ -26,9 +26,14 @@ func _ready() -> void:
 
 
 func update_aim(direction: Vector3, delta: float) -> void:
-	# The left stick steers a cursor offset around Olimar. Releasing holds it.
-	# Camera rotation alone does not change this world-space offset.
-	if not mouse_aim:
+	# right stick aims as well as turning the camera, even in mouse mode.
+	var look := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	if look.length_squared() > 0.0:
+		var cursor_direction := Vector3(look.x, 0.0, look.y)
+		cursor_direction = cursor_direction.rotated(Vector3.UP, player.get_node("CameraPivot").rotation.y)
+		aim_offset += cursor_direction * aim_speed * delta
+	elif not mouse_aim:
+		# keep movement aiming when mouse aiming is switched off.
 		aim_offset += direction * aim_speed * delta
 	aim_offset = aim_offset.limit_length(aim_max_distance)
 	aim_target = player.global_position + aim_offset

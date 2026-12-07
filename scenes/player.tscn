@@ -65,7 +65,7 @@ offset_left = 16.0
 offset_top = 46.0
 offset_right = 700.0
 offset_bottom = 147.0
-text = "Move + aim: left stick / WASD | Camera: right stick / mouse
+text = "Move: left stick / WASD | Camera + aim: right stick | Mouse: aim / camera
 Throw: A / left click | Jump: Space / L3 | Type: LB/RB / Z/C
 Whistle: hold B / Q / right click | Dismiss: X / E | Onion: F / Y | Pause: Esc"
 

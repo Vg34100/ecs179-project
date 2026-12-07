@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://6ay11mtws5qt"
 path.s3tc="res://.godot/imported/olimar_1.png-d78da92d957f062dc3b36e1d094142cc.s3tc.ctex"
+path.etc2="res://.godot/imported/olimar_1.png-d78da92d957f062dc3b36e1d094142cc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/pikmin/models/olimar/olimar_1.png"
-dest_files=["res://.godot/imported/olimar_1.png-d78da92d957f062dc3b36e1d094142cc.s3tc.ctex"]
+dest_files=["res://.godot/imported/olimar_1.png-d78da92d957f062dc3b36e1d094142cc.s3tc.ctex", "res://.godot/imported/olimar_1.png-d78da92d957f062dc3b36e1d094142cc.etc2.ctex"]
 
 [params]
 

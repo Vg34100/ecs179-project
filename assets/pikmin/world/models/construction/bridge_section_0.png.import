@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctqfb235siwh6"
 path.s3tc="res://.godot/imported/bridge_section_0.png-34ca2f5b7ac0d00854a5f7f767b4ba2a.s3tc.ctex"
+path.etc2="res://.godot/imported/bridge_section_0.png-34ca2f5b7ac0d00854a5f7f767b4ba2a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/pikmin/world/models/construction/bridge_section_0.png"
-dest_files=["res://.godot/imported/bridge_section_0.png-34ca2f5b7ac0d00854a5f7f767b4ba2a.s3tc.ctex"]
+dest_files=["res://.godot/imported/bridge_section_0.png-34ca2f5b7ac0d00854a5f7f767b4ba2a.s3tc.ctex", "res://.godot/imported/bridge_section_0.png-34ca2f5b7ac0d00854a5f7f767b4ba2a.etc2.ctex"]
 
 [params]
 

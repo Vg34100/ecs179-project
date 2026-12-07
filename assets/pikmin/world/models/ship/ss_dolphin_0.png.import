@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1jpuxyfndior"
 path.s3tc="res://.godot/imported/ss_dolphin_0.png-8f7509940387003df0392042a763eaff.s3tc.ctex"
+path.etc2="res://.godot/imported/ss_dolphin_0.png-8f7509940387003df0392042a763eaff.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/pikmin/world/models/ship/ss_dolphin_0.png"
-dest_files=["res://.godot/imported/ss_dolphin_0.png-8f7509940387003df0392042a763eaff.s3tc.ctex"]
+dest_files=["res://.godot/imported/ss_dolphin_0.png-8f7509940387003df0392042a763eaff.s3tc.ctex", "res://.godot/imported/ss_dolphin_0.png-8f7509940387003df0392042a763eaff.etc2.ctex"]
 
 [params]
 
