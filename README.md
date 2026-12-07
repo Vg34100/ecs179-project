@@ -27,11 +27,11 @@ Choose **Start** to play Day 1. Whistle the nearby Pikmin into your squad, selec
 
 Large Bulborbs can carry attacking Pikmin on their backs and shake them off. Dwarf Bulborbs take a strong landing hit. Whistle Pikmin back when you want to interrupt their job or keep them out of danger.
 
-Idle Pikmin near a carryable object try to carry it. The count above the object shows how many have actually attached compared with the required number. Food and defeated enemies go to the Onion; treasure goes to the collection circle beside the ship. Deliver all treasure before the timer ends. Completing Day 1 offers **Next Day**; Day 2 can also be opened from the title screen.
+Idle Pikmin near a carryable object try to carry it. The count above the object shows how many have actually attached compared with the required number. Food and defeated enemies go to the Onion; treasure goes to the collection circle beside the ship. Deliver all treasure before the timer ends. Completing a day offers **Next Day** when another level remains. The campaign has three days.
 
 Near the Onion, open its menu to store or withdraw followers. The field cap includes Pikmin outside your squad, including workers and airborne Pikmin. Food produced beyond that cap goes into storage. Onion storage and upgrades reset when the level restarts or changes.
 
-Also includes a charge command for the selected color and bonus enemy damage for red Pikmin. Mouse aiming is enabled by default and can be changed in the pause menu's controls panel. In that mode, the mouse steers the reticle; hold the middle mouse button or left Alt to rotate the camera. Turning mouse aiming off lets movement steer the reticle too.
+Also includes a squad charge command and bonus enemy damage for red Pikmin. Mouse aiming is enabled by default and can be changed in the pause menu's controls panel. In that mode, the mouse steers the reticle; hold the middle mouse button or left Alt to rotate the camera. Turning mouse aiming off lets movement steer the reticle too.
 
 ### Controls
 
@@ -45,16 +45,18 @@ Controller buttons use Xbox names.
 | Throw selected color | Left click | A |
 | Hold whistle | Q or right click | B |
 | Dismiss squad | E | X |
-| Charge selected color | F (also used for Onion interaction) | No binding yet |
+| Charge | F (also used for Onion interaction) | RT |
 | Previous / next color | Z / C | LB / RB |
 | Jump and start the squad's delayed jump | Space | Click left stick |
 | Open / close Onion menu nearby | F | Y |
 | Pause / controls; close Onion menu | Escape | Start; B goes back in menus |
 | Menu navigation | Mouse or keyboard UI controls | D-pad / left stick; A confirms; B goes back |
 
+In the Onion menu, LB/RB also switches between unlocked colors. Press down from the color cards to reach Amount, then use left/right to adjust it. Press down again for Withdraw, or left from Withdraw for Deposit. A confirms the focused button; B or Y closes the menu.
+
 ### Extra scenes
 
-- **Practice Day 2** opens [the second level](scenes/world_2.tscn).
+- The campaign continues through [Day 2](scenes/world_2.tscn) and [Day 3](scenes/world_3.tscn).
 - **Obstacle test** opens [the obstacle arena](scenes/test_level.tscn). Dirt accepts every color. Electric gates can shock vulnerable Pikmin and push Olimar back; yellow Pikmin can damage them safely. Fire and water geysers are passable and periodically activate. Red resists fire and blue resists water. Whistling can rescue a vulnerable Pikmin before its danger timer runs out.
 - **Progression test** opens [the progression arena](scenes/progression_demo.tscn), starting with red Pikmin and a smaller field cap. Yellow/blue Onion pickups unlock those colors, and Flarlic increases capacity. These encounters are separate from the campaign layouts.
 
@@ -82,7 +84,7 @@ The XML files are snapshots of actual runs, not proof that every future revision
 
 ### Current limitations
 
-- Carryables move straight toward a delivery point. They do not navigate around obstacles.
+- Carryables use navigation paths where available, with a straight route as a fallback. Difficult delivery routes still need checking through a full playthrough.
 - Onion storage, unlocked colors, and capacity do not persist between levels.
 - Obstacle and progression encounters are currently demonstrated in separate test worlds.
 - The Onion menu is a basic functional version.
@@ -159,7 +161,7 @@ The loop is to gather Pikmin, choose a color and job, watch its progress, receiv
 
 My own playtesting also changed the hazard loop. Constantly active barriers mostly asked for the correct color. Passable geysers with timed bursts add a timing and rescue decision. Letting vulnerable Pikmin attempt the job makes the whistle useful when something goes wrong.
 
-[Food and Onion logic](scripts/objects/onion.gd) turn deliveries into more Pikmin, while unlocks and Flarlic change the available colors and capacity. The [gameplay](test/gameplay/gameplay_test.gd), [hazard](test/obstacles/obstacle_test.gd), and [Onion tests](test/onion/onion_test.gd) cover interrupted work, delivery rewards, rescue, and progression. One weakness is that extra carriers do not increase speed, so there is little reason to commit more than the minimum. Carryables also cannot navigate around obstacles yet.
+[Food and Onion logic](scripts/objects/onion.gd) turn deliveries into more Pikmin, while unlocks and Flarlic change the available colors and capacity. The [gameplay](test/gameplay/gameplay_test.gd), [hazard](test/obstacles/obstacle_test.gd), and [Onion tests](test/onion/onion_test.gd) cover interrupted work, delivery rewards, rescue, and progression. My initial version used a fixed carry speed and straight routes. Johnny later added [carrying navigation](https://github.com/Vg34100/ecs179-project/commit/83cdd94) and [a speed bonus for extra carriers](https://github.com/Vg34100/ecs179-project/commit/7a879b6), so those parts of the loop have since changed. The campaign routes still need a full playthrough with the latest version.
 
 The [gameplay recording](.github/videos/gameplay-demo.mp4) shows a delivery being interrupted and resumed, food producing more Pikmin, and a whistle rescue. It was captured in Godot using timed controls in the existing test world. [] Add any actual observations from another person trying the loop.
 

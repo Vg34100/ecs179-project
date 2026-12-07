@@ -24,6 +24,15 @@ func _ready() -> void:
 	for color in cards.size():
 		cards[color].button_group = group
 		cards[color].pressed.connect(select_color.bind(color))
+		# use the existing selected style when the controller focuses a color.
+		cards[color].focus_entered.connect(select_color.bind(color))
+		cards[color].focus_neighbor_bottom = cards[color].get_path_to(amount.get_line_edit())
+	for button in [%Deposit, withdraw_button]:
+		button.focus_neighbor_top = button.get_path_to(amount.get_line_edit())
+		button.focus_neighbor_bottom = button.get_path_to(%Close)
+	%Deposit.focus_neighbor_right = %Deposit.get_path_to(withdraw_button)
+	withdraw_button.focus_neighbor_left = withdraw_button.get_path_to(%Deposit)
+	%Close.focus_neighbor_top = %Close.get_path_to(withdraw_button)
 	%Deposit.pressed.connect(transfer.bind(true))
 	withdraw_button.pressed.connect(transfer.bind(false))
 	%Close.pressed.connect(close_menu)
@@ -40,6 +49,26 @@ func _input(event: InputEvent) -> void:
 	# close before the pause menu sees Esc, regardless of scene order.
 	if panel.visible and (event.is_action_pressed("pause") or event.is_action_pressed("onion") or event.is_action_pressed("ui_cancel")):
 		close_menu()
+		get_viewport().set_input_as_handled()
+	elif panel.visible:
+		if event.is_action_pressed("previous_type"):
+			cycle_color(-1)
+		elif event.is_action_pressed("next_type"):
+			cycle_color(1)
+		elif amount.get_line_edit().has_focus():
+			# left/right changes the amount; up/down leaves the number field.
+			if event.is_action_pressed("ui_left"):
+				amount.value -= amount.step
+			elif event.is_action_pressed("ui_right"):
+				amount.value += amount.step
+			elif event.is_action_pressed("ui_up"):
+				cards[selected_color].grab_focus()
+			elif event.is_action_pressed("ui_down"):
+				withdraw_button.grab_focus()
+			else:
+				return
+		else:
+			return
 		get_viewport().set_input_as_handled()
 
 
@@ -73,13 +102,22 @@ func open_menu() -> void:
 	panel.show()
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	withdraw_button.grab_focus()
 	update_counts()
+	cards[selected_color].grab_focus()
 
 
 func select_color(color: int) -> void:
 	selected_color = color
 	cards[color].button_pressed = true
+
+
+func cycle_color(direction: int) -> void:
+	for step in range(1, cards.size() + 1):
+		var color := posmod(selected_color + direction * step, cards.size())
+		if storage.is_unlocked(color):
+			select_color(color)
+			cards[color].grab_focus()
+			return
 
 
 func update_counts() -> void:
