@@ -292,6 +292,22 @@ offset_bottom = 78.0
 theme_override_font_sizes/font_size = 20
 text = "Treasure: 0/0"
 
+[node name="PikminPopup" type="Label" parent="." unique_id=143424088]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -130.0
+offset_right = 101.0
+offset_bottom = -107.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.4429578, 0.8437619, 0.37934616, 1)
+theme_override_colors/font_outline_color = Color(0.10980392, 0.12156863, 0.14901961, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "+1 Pikmin!"
+
 [node name="DayEndScreen" type="Control" parent="." unique_id=349643182]
 unique_name_in_owner = true
 process_mode = 3

@@ -26,6 +26,11 @@ var treasure_total: int = 0
 var captain: Node
 var last_health: int = -1
 var health_panel_home: Vector2
+var last_squad_size: int = -1
+var squad_tween: Tween
+var last_pikmin_total: int = -1
+var popup_home: Vector2
+var popup_tween: Tween
 
 @onready var day_bar: ProgressBar = %DayBar
 @onready var time_label: Label = %TimeLabel
@@ -42,6 +47,7 @@ var health_panel_home: Vector2
 @onready var health_bar: ProgressBar = %HealthBar
 @onready var health_text: Label = %HealthText
 @onready var health_panel: Control = $HealthPanel
+@onready var pikmin_popup: Label = %PikminPopup
 
 
 func _ready() -> void:
@@ -56,6 +62,8 @@ func _ready() -> void:
 		captain.died.connect(on_captain_died)
 	health_panel_home = health_panel.position
 	day_end_screen.hide()
+	pikmin_popup.modulate.a = 0.0
+	popup_home = pikmin_popup.position
 	play_again_button.pressed.connect(play_again)
 	treasure_total = count_treasure()
 	# Connect to the ship's signal so it updates when treasure arrives.
@@ -79,7 +87,7 @@ func update_timer(delta: float) -> void:
 	day_bar.value = time_left
 	time_label.text = "%d:%02d" % [int(time_left) / 60, int(time_left) % 60]
 	if time_left <= warning_time:
-		# Juice addition: flash red when the day is almost over.
+		# Juice: flash red when the day is almost over.
 		var pulse := (sin(Time.get_ticks_msec() / 150.0) + 1.0) / 2.0
 		var flash := Color.WHITE.lerp(WARNING_COLOR, pulse)
 		day_bar.modulate = flash
@@ -92,7 +100,17 @@ func update_squad_info() -> void:
 	if squad == null:
 		return
 	var on_field := get_tree().get_nodes_in_group("pikmin").size()
-	squad_label.text = str(squad.squad.size())
+	var squad_size := squad.squad.size()
+	squad_label.text = str(squad_size)
+	# Juice: bounce the number when Pikmin joins or leaves. 
+	if last_squad_size != -1 and squad_size != last_squad_size:
+		pop_squad_label()
+	last_squad_size = squad_size
+	# Juice: show "+_ Pikmin!" when Onion makes new Pikmin.
+	var total := count_all_pikmin()
+	if last_pikmin_total != -1 and total > last_pikmin_total:
+		show_pikmin_popup(total - last_pikmin_total)
+	last_pikmin_total = total
 	var onion := get_tree().get_first_node_in_group("onions")
 	if onion != null:
 		var storage: OnionStorage = onion.get_node("Storage")
@@ -104,7 +122,7 @@ func update_squad_info() -> void:
 	var count := squad.count_type(selected)
 	type_label.text = "%s x%d" % [squad.TYPE_NAMES[selected], count]
 	type_icon.color = TYPE_COLORS[selected]
-	# Juice addition: fade the icon when you have none of this type.
+	# Juice: fade the icon when you have none of this type.
 	type_icon.modulate.a = 1.0 if count > 0 else 0.35
 
 
@@ -191,3 +209,33 @@ func update_treasure_label() -> void:
 func go_to_title_screen() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
+
+
+func pop_squad_label() -> void:
+	squad_label.pivot_offset = squad_label.size / 2.0
+	if squad_tween:
+		squad_tween.kill()
+	squad_tween = create_tween()
+	squad_tween.tween_property(squad_label, "scale", Vector2(1.3, 1.3), 0.06)
+	squad_tween.tween_property(squad_label, "scale", Vector2.ONE, 0.12)
+
+
+func count_all_pikmin() -> int:
+	var total := get_tree().get_nodes_in_group("pikmin").size()
+	var onion := get_tree().get_first_node_in_group("onions")
+	if onion != null:
+		var storage: OnionStorage = onion.get_node("Storage")
+		for color in 3:
+			total += storage.count_stored(color)
+	return total
+
+
+func show_pikmin_popup(amount: int) -> void:
+	pikmin_popup.text = "+%d Pikmin!" % amount
+	pikmin_popup.position = popup_home
+	pikmin_popup.modulate.a = 1.0
+	if popup_tween:
+		popup_tween.kill()
+	popup_tween = create_tween().set_parallel(true)
+	popup_tween.tween_property(pikmin_popup, "position:y", popup_home.y - 30.0, 1.2)
+	popup_tween.tween_property(pikmin_popup, "modulate:a", 0.0, 0.8).set_delay(0.4)
