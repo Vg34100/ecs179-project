@@ -189,25 +189,113 @@ The [gameplay recording](.github/videos/gameplay-demo.mp4) shows a delivery bein
 ---
 ## Pei Yu Lin / Jasmine - LinpyJasmine
 
-### Main role: []
+### Main role: Movement and Physics
 
-[]
+My main contribution was improving player movement and Pikmin squad behavior. I extended the existing movement system with acceleration, deceleration, smooth rotation, dynamic squad formation, local separation, and adaptive catch-up speed. These changes were designed to make movement smoother while preventing Pikmin from excessively overlapping or falling behind the player.
 
-### Subrole: []
+I also implemented player jumping and a wave-based squad jumping mechanic. When the player jumps, following Pikmin jump sequentially according to their formation rows, creating a wave effect while maintaining their existing following behavior.
 
-[]
+The main implementation is in [player movement](https://github.com/Vg34100/ecs179-project/blob/main/scripts/player/player.gd), [squad management](https://github.com/Vg34100/ecs179-project/blob/main/scripts/player/player_squad.gd), and [Pikmin movement](https://github.com/Vg34100/ecs179-project/blob/main/scripts/pikmin/pikmin.gd).
 
-### Contributions outside these roles
+### Subrole: Audio
 
-[]
+I implemented audio feedback for both the player and Pikmin. Player sounds include footsteps, whistling, throwing, dismissing the squad, and switching Pikmin types. Pikmin sounds include recruitment, throwing, landing, attacking, carrying, and death.
+
+Rather than playing footsteps at a fixed interval, I connected footstep timing to the player's actual movement. I also introduced a centralized audio manager with spatial audio, randomized pitch, voice pooling, playback limits, and sound priorities to manage situations where multiple Pikmin perform actions simultaneously.
+
+Additionally, I incorporated looping background music to support the game's lighthearted exploration atmosphere.
+
+Evidence: [game audio manager](https://github.com/Vg34100/ecs179-project/blob/main/scripts/audio/game_audio.gd), [player audio](https://github.com/Vg34100/ecs179-project/blob/main/scripts/audio/player_audio.gd), [audio assets](https://github.com/Vg34100/ecs179-project/tree/main/assets/audio), and [player scene](https://github.com/Vg34100/ecs179-project/blob/main/scenes/player.tscn).
+
+### Contributions outside these roles: World 2
+
+I designed and implemented the second level to extend the gameplay beyond the original prototype. World 2 introduces a larger environment, additional enemies, multiple treasures, physical obstacles, and areas where players can use the new jumping mechanic.
+
+Instead of introducing an entirely different gameplay system, I reused the existing combat, carrying, squad management, and treasure delivery systems while increasing the complexity of the environment and objectives.
+
+I also added level progression and a direct level-selection option to make the second level easier to access during development and testing.
+
+Evidence: [World 2](https://github.com/Vg34100/ecs179-project/blob/main/scenes/world_2.tscn), [title screen](https://github.com/Vg34100/ecs179-project/blob/main/scripts/ui/title_screen.gd), and [HUD and level progression](https://github.com/Vg34100/ecs179-project/blob/main/scripts/ui/hud.gd).
 
 ### Joint contributions
 
-[]
+My movement and audio systems were integrated with the team's existing squad commands, combat, carrying, obstacle interactions, and user interface systems.
 
-### Competency claims
+I worked with the game logic implementation developed by Vg34100 and the interface systems developed by Jocelyn. During integration, I addressed compatibility issues involving the audio manager, player scene, HUD visibility, and input configuration.
 
-[]
+Vg34100 later contributed integration fixes for audio setup and controller jumping. I also reviewed the obstacle pull request and supported the decision to introduce new obstacles in a separate test world so that existing level layouts could remain unaffected.
+
+The original combat, carrying, obstacle, Onion progression, and UI systems remain my teammates' individual contributions.
+
+Evidence: [Obstacle PR #1](https://github.com/Vg34100/ecs179-project/pull/1), [my pull request review](https://github.com/Vg34100/ecs179-project/pull/1#pullrequestreview-6199023781), and [shared audio and controls integration](https://github.com/Vg34100/ecs179-project/commit/a346fbe).
+
+### Competency claim: Versioning and Team Development (Mastered)
+
+Throughout the project, I used Git and GitHub to integrate my movement, physics, audio, and level-design contributions with systems developed by other team members.
+
+One integration challenge occurred because the player scene contained both movement-related components and interface elements. Replacing the entire scene with an earlier version could restore outdated HUD elements and create overlapping text. I addressed this by preserving the updated interface configuration and adding only the audio resources and nodes required by my implementation.
+
+I also integrated jumping without removing the existing squad commands. Space was assigned to jumping while mouse-based throwing remained available. Controller jumping was subsequently integrated by my teammate.
+
+I participated in the team's review process through [Obstacle PR #1](https://github.com/Vg34100/ecs179-project/pull/1#pullrequestreview-6199023781). I supported the use of a separate obstacle test world because it reduced interference with campaign development and provided an isolated environment for evaluating new mechanics.
+
+The team's merged version was reported to pass 66 automated tests, including integration checks. These results represent collective team verification rather than tests that I individually authored.
+
+Evidence: [integration fix](https://github.com/Vg34100/ecs179-project/commit/a346fbe), [team integration tests](https://github.com/Vg34100/ecs179-project/blob/main/test/integration/team_integration_test.gd), and [merged test report](https://github.com/Vg34100/ecs179-project/blob/main/reports/final-merged.xml).
+
+In future projects, I would use smaller feature-specific commits and coordinate changes to shared scene files earlier to reduce integration conflicts.
+
+### Competency claim: Design Context (Mastered)
+
+My movement and audio design decisions were influenced by the Pikmin-style exploration and squad-management genre. In this type of game, the player controls both an individual character and a group of autonomous followers. Therefore, movement should support not only responsiveness but also readable and cohesive group behavior.
+
+I introduced acceleration, deceleration, and smooth rotation as alternatives to instantaneous movement. While immediate movement provides precise control, gradual movement transitions can make the character feel more natural. Dynamic formation, separation, and adaptive catch-up were introduced to balance squad organization with individual Pikmin movement.
+
+I also designed wave jumping instead of making every Pikmin jump simultaneously. Sequential jumping creates a playful visual response that reinforces the relationship between the player and the squad.
+
+For audio, I considered the consequences of having many autonomous characters perform actions simultaneously. Allowing every Pikmin to play unrestricted sounds could make the audio environment overwhelming. I therefore introduced playback limits, sound priorities, and pitch variation to preserve useful feedback without excessive repetition.
+
+These decisions also influenced World 2, where a larger environment and additional obstacles provide opportunities to experience the movement mechanics within the established exploration and treasure-collection gameplay.
+
+Evidence: [player movement](https://github.com/Vg34100/ecs179-project/blob/main/scripts/player/player.gd), [Pikmin behavior](https://github.com/Vg34100/ecs179-project/blob/main/scripts/pikmin/pikmin.gd), [audio manager](https://github.com/Vg34100/ecs179-project/blob/main/scripts/audio/game_audio.gd), and [World 2](https://github.com/Vg34100/ecs179-project/blob/main/scenes/world_2.tscn).
+
+One limitation is that smoother movement may reduce immediate responsiveness, while audio playback limits may suppress some individual sounds. These trade-offs should be evaluated further through comparative playtesting.
+
+### Competency claim: Code Standards and Review (Mastered)
+
+I organized the audio implementation into reusable components rather than embedding all sound playback logic directly into the player and Pikmin scripts.
+
+The centralized GameAudio manager handles audio playback, spatial positioning, voice limits, and priorities, while the PlayerAudio component manages player-specific feedback. Gameplay scripts request sounds when relevant actions occur instead of managing individual audio players themselves.
+
+I considered attaching separate audio players to every Pikmin. Although this would have been straightforward for individual characters, it would duplicate playback logic and make simultaneous sound management more difficult. A shared manager provides a more consistent interface and centralizes audio-related configuration.
+
+For movement, I used descriptive variables and exported parameters for acceleration, deceleration, rotation speed, jumping velocity, separation, and wave-jump timing. This allows movement behavior to be adjusted through Godot's Inspector without repeatedly modifying the underlying implementation.
+
+I also participated in reviewing the team's obstacle implementation. My feedback supported keeping experimental obstacles separate from the existing campaign scenes, reducing the risk of unrelated changes affecting level behavior.
+
+Evidence: [GameAudio](https://github.com/Vg34100/ecs179-project/blob/main/scripts/audio/game_audio.gd), [PlayerAudio](https://github.com/Vg34100/ecs179-project/blob/main/scripts/audio/player_audio.gd), [player movement](https://github.com/Vg34100/ecs179-project/blob/main/scripts/player/player.gd), and [my GitHub review](https://github.com/Vg34100/ecs179-project/pull/1#pullrequestreview-6199023781).
+
+My existing review primarily addressed scene organization rather than detailed code-level issues. A more technically specific review of state transitions, resource management, or cancellation behavior would provide stronger evidence for this claim.
+
+### Competency claim: System Interrelations (Mastered)
+
+I implemented movement and audio features that depend on interactions between multiple gameplay systems rather than operating as isolated mechanics.
+
+The wave-jumping system connects player input, squad management, formation ordering, Pikmin states, and character physics. When the player successfully jumps, the squad system calculates a delay for each formation row. Following Pikmin then execute their jumps sequentially while maintaining their existing movement behavior.
+
+A key design decision was to keep jumping Pikmin in their FOLLOWING state rather than switching them to the THROWN state. Reusing the throwing state would have been simpler, but it could interfere with squad membership, attack behavior, and landing logic. Scheduled jumps are also canceled when Pikmin leave the following state, preventing them from performing an outdated movement command while carrying, attacking, or being dismissed.
+
+The audio system demonstrates another interaction between gameplay systems. Footstep playback depends on actual player movement and grounded state instead of keyboard input alone. This prevents footsteps from continuing when the player is stationary, blocked by an obstacle, or airborne.
+
+The shared audio manager also connects Pikmin actions to spatial audio, playback priorities, and voice limits. Death sounds are managed independently of individual Pikmin lifetimes so that removing a character does not immediately interrupt its audio feedback.
+
+Evidence: [player movement](https://github.com/Vg34100/ecs179-project/blob/main/scripts/player/player.gd), [squad management](https://github.com/Vg34100/ecs179-project/blob/main/scripts/player/player_squad.gd), [Pikmin state and movement](https://github.com/Vg34100/ecs179-project/blob/main/scripts/pikmin/pikmin.gd), [player audio](https://github.com/Vg34100/ecs179-project/blob/main/scripts/audio/player_audio.gd), and [game audio manager](https://github.com/Vg34100/ecs179-project/blob/main/scripts/audio/game_audio.gd).
+
+The main limitation is that wave jumping provides coordinated movement but does not implement obstacle-aware pathfinding. Further testing should compare simultaneous and sequential jumping, verify cancellation during state transitions, and evaluate movement and audio behavior under different squad sizes.
+
+### Individual contribution and assistance
+
+My individual contribution focused on movement and physics improvements, squad jumping, audio integration, and the design and implementation of World 2. I used AI assistance for code generation, implementation guidance, audio asset generation, debugging, and documentation. My teammates contributed the underlying gameplay logic, interface, obstacle mechanics, integration fixes, and automated tests.
 
 ---
 ## Henry Nguyen — henrynguyen05
