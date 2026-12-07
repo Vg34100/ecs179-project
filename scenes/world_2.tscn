@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b7sdt4xnpcdsf"]
 
+[ext_resource type="Script" uid="uid://l8u1jtm78lre" path="res://scripts/world/navigation.gd" id="1_emu1g"]
 [ext_resource type="PackedScene" uid="uid://bhjwiduaa2r4j" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://cuf8fccua1h2h" path="res://scenes/red_pikmin.tscn" id="2_red"]
 [ext_resource type="PackedScene" path="res://scenes/bulborb.tscn" id="4_bulborb"]
@@ -14,15 +15,10 @@
 [ext_resource type="PackedScene" uid="uid://bepqxlo4k5lam" path="res://scenes/hud.tscn" id="12_q5onr"]
 [ext_resource type="PackedScene" path="res://scenes/forest_treasure.tscn" id="13_gold"]
 
-[sub_resource type="Environment" id="Environment_world"]
-background_mode = 1
-background_color = Color(0.32, 0.48, 0.52, 1)
-ambient_light_source = 2
-ambient_light_color = Color(0.9, 0.93, 1, 1)
-ambient_light_sky_contribution = 0.0
-ambient_light_energy = 0.6
-reflected_light_source = 1
-tonemap_mode = 2
+[sub_resource type="NavigationMesh" id="NavigationMesh_o5aqj"]
+vertices = PackedVector3Array(-12.75, 0.4, -9.75, -12, 0.4, -12.25, -12.5, 0.4, -12.5, -12.5, 0.4, -15.25, -9.25, 0.4, -15.5, -9, 0.4, -16.75, -18.75, 0.4, -16.75, -17, 0.4, -9.75, -18.75, 0.4, -4.75, -17, 0.4, -5, -17, 0.4, -3.25, -7.25, 0.4, -15.25, 17, 0.4, -5.5, 17.25, 0.4, -3.5, 19, 0.4, -3.75, 19, 0.4, -16.75, -18.75, 0.4, 3, -16, 0.4, 3, -15.75, 0.4, 1.75, -14, 0.9, -6, -14, 1.15, -9, -16, 1.15, -9, -16, 0.65, -3.25, -15.333334, 0.9, -4.166667, -16, 0.9, -4.6875, -7.25, 0.4, -12.75, 13.25, 0.4, -5.5, -12.75, 0.4, -6.25, -10.25, 0.4, 1.75, -14.025, 0.9, -4.5249996, -13.989987, 0.4, -3.0140123, -7.75, 0.4, -12.25, 13, 0.4, -0.75, -11.5, 1.65, -14.5, -11.5, 1.65, -13.5, -8.5, 1.65, -13.5, -8.5, 1.65, -14.5, 14, 1.65, -4.5, 14, 1.65, -1.5, 16, 1.65, -1.5, 16, 1.65, -4.5, 17.25, 0.4, -0.75, 19, 0.4, 17, -9.75, 0.4, 4, -11.5, 0.4, 4.25, -11.25, 0.4, 17, 13.5, 0.4, -0.25, -9.75, 0.4, 2.25, 16.75, 0.4, -0.25, -15, 1.15, 2.75, -15, 1.15, 3.25, -11, 1.15, 3.25, -11, 1.15, 2.75, -15.75, 0.4, 4.25, -18.75, 0.4, 17)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(4, 3, 5), PackedInt32Array(5, 3, 6), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 7), PackedInt32Array(3, 7, 6), PackedInt32Array(9, 8, 7), PackedInt32Array(7, 8, 6), PackedInt32Array(8, 9, 10), PackedInt32Array(5, 11, 4), PackedInt32Array(13, 12, 14), PackedInt32Array(14, 12, 15), PackedInt32Array(17, 16, 18), PackedInt32Array(18, 16, 10), PackedInt32Array(10, 16, 8), PackedInt32Array(22, 24, 23), PackedInt32Array(23, 24, 19), PackedInt32Array(19, 24, 20), PackedInt32Array(20, 24, 21), PackedInt32Array(26, 25, 11), PackedInt32Array(18, 30, 28), PackedInt32Array(28, 30, 27), PackedInt32Array(27, 29, 19), PackedInt32Array(19, 29, 23), PackedInt32Array(23, 30, 22), PackedInt32Array(22, 30, 18), PackedInt32Array(30, 29, 27), PackedInt32Array(29, 30, 23), PackedInt32Array(0, 1, 27), PackedInt32Array(27, 1, 31), PackedInt32Array(31, 25, 27), PackedInt32Array(27, 25, 28), PackedInt32Array(28, 25, 26), PackedInt32Array(28, 26, 32), PackedInt32Array(12, 26, 15), PackedInt32Array(15, 26, 11), PackedInt32Array(15, 11, 5), PackedInt32Array(18, 10, 22), PackedInt32Array(36, 35, 33), PackedInt32Array(33, 35, 34), PackedInt32Array(40, 39, 37), PackedInt32Array(37, 39, 38), PackedInt32Array(13, 14, 41), PackedInt32Array(41, 14, 42), PackedInt32Array(45, 44, 43), PackedInt32Array(43, 47, 46), PackedInt32Array(48, 41, 42), PackedInt32Array(48, 42, 46), PackedInt32Array(46, 42, 43), PackedInt32Array(43, 42, 45), PackedInt32Array(28, 32, 47), PackedInt32Array(47, 32, 46), PackedInt32Array(52, 51, 49), PackedInt32Array(49, 51, 50), PackedInt32Array(17, 53, 16), PackedInt32Array(16, 53, 54), PackedInt32Array(44, 45, 53), PackedInt32Array(53, 45, 54)]
+geometry_parsed_geometry_type = 1
 
 [sub_resource type="StandardMaterial3D" id="Material_ground"]
 albedo_color = Color(0.29, 0.4, 0.24, 1)
@@ -134,7 +130,111 @@ size = Vector3(4, 1.3, 2)
 [sub_resource type="BoxShape3D" id="Shape_NorthRock"]
 size = Vector3(4, 1.3, 2)
 
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 1
+background_color = Color(0.32, 0.48, 0.52, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.9, 0.93, 1, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.6
+reflected_light_source = 1
+tonemap_mode = 2
+
 [node name="ForestExpedition" type="Node3D" unique_id=1713522617]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=121968360]
+navigation_mesh = SubResource("NavigationMesh_o5aqj")
+script = ExtResource("1_emu1g")
+
+[node name="Floor" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=2410334]
+mesh = SubResource("Plane_ground")
+
+[node name="GroundCollision" type="StaticBody3D" parent="NavigationRegion3D/Floor" unique_id=1601068714]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Floor/GroundCollision" unique_id=42216668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+shape = SubResource("Shape_ground")
+
+[node name="North" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1703633439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -17.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="NavigationRegion3D/North" unique_id=1442309799]
+mesh = SubResource("Mesh_North")
+
+[node name="Collision" type="CollisionShape3D" parent="NavigationRegion3D/North" unique_id=107086702]
+shape = SubResource("Shape_North")
+
+[node name="South" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1748040954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 17.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="NavigationRegion3D/South" unique_id=2014070708]
+mesh = SubResource("Mesh_South")
+
+[node name="Collision" type="CollisionShape3D" parent="NavigationRegion3D/South" unique_id=630414561]
+shape = SubResource("Shape_South")
+
+[node name="West" type="StaticBody3D" parent="NavigationRegion3D" unique_id=900702564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.75, 0.65, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="NavigationRegion3D/West" unique_id=1866034172]
+mesh = SubResource("Mesh_West")
+
+[node name="Collision" type="CollisionShape3D" parent="NavigationRegion3D/West" unique_id=448717587]
+shape = SubResource("Shape_West")
+
+[node name="East" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1009549704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.75, 0.65, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="NavigationRegion3D/East" unique_id=456955373]
+mesh = SubResource("Mesh_East")
+
+[node name="Collision" type="CollisionShape3D" parent="NavigationRegion3D/East" unique_id=886214623]
+shape = SubResource("Shape_East")
+
+[node name="JumpLog" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1975740908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.325, 3)
+
+[node name="Mesh" type="MeshInstance3D" parent="NavigationRegion3D/JumpLog" unique_id=87690230]
+mesh = SubResource("Mesh_JumpLog")
+
+[node name="Collision" type="CollisionShape3D" parent="NavigationRegion3D/JumpLog" unique_id=1786786638]
+shape = SubResource("Shape_JumpLog")
+
+[node name="StepOne" type="StaticBody3D" parent="NavigationRegion3D" unique_id=882420338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.2, -5)
+
+[node name="Mesh" type="MeshInstance3D" parent="NavigationRegion3D/StepOne" unique_id=195412201]
+mesh = SubResource("Mesh_StepOne")
+
+[node name="Collision" type="CollisionShape3D" parent="NavigationRegion3D/StepOne" unique_id=1065588480]
+shape = SubResource("Shape_StepOne")
+
+[node name="StepTwo" type="StaticBody3D" parent="NavigationRegion3D" unique_id=133873137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.4, -8)
+
+[node name="Mesh" type="MeshInstance3D" parent="NavigationRegion3D/StepTwo" unique_id=120762540]
+mesh = SubResource("Mesh_StepTwo")
+
+[node name="Collision" type="CollisionShape3D" parent="NavigationRegion3D/StepTwo" unique_id=1906829171]
+shape = SubResource("Shape_StepTwo")
+
+[node name="EastRock" type="StaticBody3D" parent="NavigationRegion3D" unique_id=899137542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.65, -3)
+
+[node name="Mesh" type="MeshInstance3D" parent="NavigationRegion3D/EastRock" unique_id=1222109111]
+mesh = SubResource("Mesh_EastRock")
+
+[node name="Collision" type="CollisionShape3D" parent="NavigationRegion3D/EastRock" unique_id=1574867785]
+shape = SubResource("Shape_EastRock")
+
+[node name="NorthRock" type="StaticBody3D" parent="NavigationRegion3D" unique_id=281614882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.65, -14)
+
+[node name="Mesh" type="MeshInstance3D" parent="NavigationRegion3D/NorthRock" unique_id=975280702]
+mesh = SubResource("Mesh_NorthRock")
+
+[node name="Collision" type="CollisionShape3D" parent="NavigationRegion3D/NorthRock" unique_id=1948294734]
+shape = SubResource("Shape_NorthRock")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1070851642]
 environment = SubResource("Environment_world")
@@ -146,96 +246,6 @@ light_angular_distance = 1.0
 shadow_enabled = true
 shadow_opacity = 0.65
 directional_shadow_max_distance = 40.0
-
-[node name="Floor" type="MeshInstance3D" parent="." unique_id=2410334]
-mesh = SubResource("Plane_ground")
-
-[node name="GroundCollision" type="StaticBody3D" parent="Floor" unique_id=1601068714]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/GroundCollision" unique_id=42216668]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
-shape = SubResource("Shape_ground")
-
-[node name="North" type="StaticBody3D" parent="." unique_id=1703633439]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -17.75)
-
-[node name="Mesh" type="MeshInstance3D" parent="North" unique_id=1442309799]
-mesh = SubResource("Mesh_North")
-
-[node name="Collision" type="CollisionShape3D" parent="North" unique_id=107086702]
-shape = SubResource("Shape_North")
-
-[node name="South" type="StaticBody3D" parent="." unique_id=1748040954]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 17.75)
-
-[node name="Mesh" type="MeshInstance3D" parent="South" unique_id=2014070708]
-mesh = SubResource("Mesh_South")
-
-[node name="Collision" type="CollisionShape3D" parent="South" unique_id=630414561]
-shape = SubResource("Shape_South")
-
-[node name="West" type="StaticBody3D" parent="." unique_id=900702564]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.75, 0.65, 0)
-
-[node name="Mesh" type="MeshInstance3D" parent="West" unique_id=1866034172]
-mesh = SubResource("Mesh_West")
-
-[node name="Collision" type="CollisionShape3D" parent="West" unique_id=448717587]
-shape = SubResource("Shape_West")
-
-[node name="East" type="StaticBody3D" parent="." unique_id=1009549704]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.75, 0.65, 0)
-
-[node name="Mesh" type="MeshInstance3D" parent="East" unique_id=456955373]
-mesh = SubResource("Mesh_East")
-
-[node name="Collision" type="CollisionShape3D" parent="East" unique_id=886214623]
-shape = SubResource("Shape_East")
-
-[node name="JumpLog" type="StaticBody3D" parent="." unique_id=1975740908]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.325, 3)
-
-[node name="Mesh" type="MeshInstance3D" parent="JumpLog" unique_id=87690230]
-mesh = SubResource("Mesh_JumpLog")
-
-[node name="Collision" type="CollisionShape3D" parent="JumpLog" unique_id=1786786638]
-shape = SubResource("Shape_JumpLog")
-
-[node name="StepOne" type="StaticBody3D" parent="." unique_id=882420338]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.2, -5)
-
-[node name="Mesh" type="MeshInstance3D" parent="StepOne" unique_id=195412201]
-mesh = SubResource("Mesh_StepOne")
-
-[node name="Collision" type="CollisionShape3D" parent="StepOne" unique_id=1065588480]
-shape = SubResource("Shape_StepOne")
-
-[node name="StepTwo" type="StaticBody3D" parent="." unique_id=133873137]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.4, -8)
-
-[node name="Mesh" type="MeshInstance3D" parent="StepTwo" unique_id=120762540]
-mesh = SubResource("Mesh_StepTwo")
-
-[node name="Collision" type="CollisionShape3D" parent="StepTwo" unique_id=1906829171]
-shape = SubResource("Shape_StepTwo")
-
-[node name="EastRock" type="StaticBody3D" parent="." unique_id=899137542]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.65, -3)
-
-[node name="Mesh" type="MeshInstance3D" parent="EastRock" unique_id=1222109111]
-mesh = SubResource("Mesh_EastRock")
-
-[node name="Collision" type="CollisionShape3D" parent="EastRock" unique_id=1574867785]
-shape = SubResource("Shape_EastRock")
-
-[node name="NorthRock" type="StaticBody3D" parent="." unique_id=281614882]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.65, -14)
-
-[node name="Mesh" type="MeshInstance3D" parent="NorthRock" unique_id=975280702]
-mesh = SubResource("Mesh_NorthRock")
-
-[node name="Collision" type="CollisionShape3D" parent="NorthRock" unique_id=1948294734]
-shape = SubResource("Shape_NorthRock")
 
 [node name="Player" parent="." unique_id=355310308 instance=ExtResource("1_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 12)

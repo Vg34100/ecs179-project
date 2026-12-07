@@ -15,11 +15,18 @@ enum Kind { FOOD, TREASURE, UPGRADE }
 var workers: Array[PikminCarrying] = []
 var delivering: bool = false
 
+# navigation variables
+var nav_agent: NavigationAgent3D
+var repath_time: float = 0.0
+
 
 func _ready() -> void:
 	max_carriers = maxi(required_carriers, max_carriers)
 	workers.resize(max_carriers)
 	$CarryCount.text = "0 / %d" % required_carriers
+	
+	nav_agent = NavigationAgent3D.new()
+	add_child(nav_agent)
 
 
 func _physics_process(delta: float) -> void:
@@ -51,8 +58,23 @@ func update_delivery(crew: Array[Pikmin]) -> bool:
 	if direction.length() <= radius and height_difference < 0.75:
 		deliver(destination, crew)
 		return true
-	# just going straight there for now. movement can add pathfinding here.
 	# keeping rotation fixed also keeps everyone's carrying spot steady.
+	
+	# Navigation around the world using the navigation mesh.
+	# Will repeatedly check for target in case the navigation mesh
+	# changes. 
+	repath_time -= get_physics_process_delta_time()
+	if repath_time <= 0.0:
+		repath_time = 0.5
+		nav_agent.target_position = marker.global_position
+	var path_direction := nav_agent.get_next_path_position() - global_position
+	path_direction.y = 0.0
+	# If there's no navmesh or the destination can't be reached,
+	# it'll just go straight. This is mainly because of isolated ledges,
+	# the one in world 3 was causing the pikmin to stall instead of
+	# coming down.
+	if nav_agent.is_target_reachable() and path_direction.length() > 0.05:
+		direction = path_direction
 	direction = direction.normalized()
 	velocity.x = direction.x * carry_speed
 	velocity.z = direction.z * carry_speed
