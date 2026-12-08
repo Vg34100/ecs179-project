@@ -192,13 +192,14 @@ func update_rush(delta: float) -> void:
 
 
 func charge() -> void:
-	# Squad charges at the cursor.
-	if squad.is_empty():
+	# Send this color toward the cursor; everyone else keeps following.
+	if count_type(selected_type) == 0:
 		return
+	var charging_type := selected_type
 	GameAudio.play_at(&"whistle", player.global_position)
 	player.get_node("Actions").play_command("Charge", 0.45)
-	for pikmin in squad:
-		if is_instance_valid(pikmin):
+	for pikmin in squad.duplicate():
+		if is_instance_valid(pikmin) and not pikmin.is_queued_for_deletion() and pikmin.pikmin_type == charging_type:
+			squad.erase(pikmin)
 			pikmin.charge_to(aim.aim_target)
-	squad.clear()
 	update_squad_positions()

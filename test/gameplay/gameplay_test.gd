@@ -131,6 +131,30 @@ func test_switching_type_selects_a_pikmin_of_that_color() -> void:
 	assert_int(squad.get_selected_pikmin().pikmin_type).is_equal(Pikmin.Type.YELLOW)
 
 
+func test_rush_sends_every_selected_color_and_keeps_other_followers() -> void:
+	recruit_all()
+	var members := squad.squad.duplicate()
+	squad.selected_type = Pikmin.Type.YELLOW
+	aim.aim_target = player.global_position + Vector3(0, 0, -6)
+	squad.charge()
+	for pikmin in members:
+		if pikmin.pikmin_type == Pikmin.Type.YELLOW:
+			assert_int(pikmin.state).is_equal(Pikmin.State.CHARGING)
+			assert_bool(squad.squad.has(pikmin)).is_false()
+		else:
+			assert_int(pikmin.state).is_equal(Pikmin.State.FOLLOWING)
+			assert_bool(squad.squad.has(pikmin)).is_true()
+
+
+func test_rush_with_no_selected_color_does_not_send_another_color() -> void:
+	var blue := member(Pikmin.Type.BLUE)
+	squad.add_to_squad(blue)
+	squad.selected_type = Pikmin.Type.RED
+	squad.charge()
+	assert_int(blue.state).is_equal(Pikmin.State.FOLLOWING)
+	assert_int(squad.squad.size()).is_equal(1)
+
+
 func test_free_throw_lands_on_ground() -> void:
 	var chosen := member()
 	squad.add_to_squad(chosen)

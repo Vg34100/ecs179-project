@@ -49,8 +49,10 @@ func test_controller_dpad_moves_between_buttons() -> void:
 
 
 func test_tap_y_rushes_only_on_release() -> void:
-	var chosen := member()
-	squad.add_to_squad(chosen)
+	recruit_all()
+	squad.selected_type = Pikmin.Type.YELLOW
+	var chosen := member(Pikmin.Type.YELLOW)
+	var remaining := squad.squad.size() - squad.count_type(Pikmin.Type.YELLOW)
 	chosen.global_position = player.global_position + Vector3.BACK
 	aim.aim_target = player.global_position + Vector3(0, 0, -6)
 	var button := InputEventJoypadButton.new()
@@ -62,7 +64,9 @@ func test_tap_y_rushes_only_on_release() -> void:
 	release(button)
 	squad.update_rush(0.016)
 	assert_int(chosen.state).is_equal(Pikmin.State.CHARGING)
-	assert_int(squad.squad.size()).is_equal(0)
+	assert_int(squad.squad.size()).is_equal(remaining)
+	assert_int(member(Pikmin.Type.RED).state).is_equal(Pikmin.State.FOLLOWING)
+	assert_int(member(Pikmin.Type.BLUE).state).is_equal(Pikmin.State.FOLLOWING)
 
 
 func test_hold_y_disbands_without_rushing() -> void:
