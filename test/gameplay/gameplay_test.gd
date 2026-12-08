@@ -7,6 +7,21 @@ func test_left_click_throws_one_pikmin() -> void:
 	await _check_throw_input(click)
 
 
+func test_death_effect_enters_the_level_at_the_pikmin_position() -> void:
+	var chosen := member()
+	chosen.global_position = Vector3(7, 0.1, 6)
+	var expected := chosen.global_position
+	var observed := {}
+	# Check the position as it enters, before _ready can start emitting particles.
+	world.child_entered_tree.connect(func(node: Node):
+		if node.name.begins_with("PikminDeath"):
+			observed["position"] = node.global_position
+	)
+	chosen.get_bitten()
+	assert_bool(observed.has("position")).is_true()
+	assert_vector(observed.get("position", Vector3.ZERO)).is_equal(expected)
+
+
 func test_controller_a_throws_one_pikmin() -> void:
 	var button := InputEventJoypadButton.new()
 	button.button_index = JOY_BUTTON_A
@@ -315,6 +330,33 @@ func test_empty_squad_punch_hits_one_enemy_in_front_and_has_a_cooldown() -> void
 	player.get_node("Actions").update_movement(0.0, 0.5)
 	squad.throw_selected()
 	assert_int(front.health).is_equal(front.max_health - 4)
+
+
+func test_hazard_icon_disappears_when_rescued() -> void:
+	var chosen := member(Pikmin.Type.YELLOW)
+	chosen.hazards.affect(PikminHazards.Effect.FIRE, chosen.global_position + Vector3.LEFT)
+	assert_bool(chosen.get_node("DangerIcon").visible).is_true()
+	assert_str(chosen.get_node("DangerIcon").texture.resource_path).ends_with("danger_fire.svg")
+	chosen.hazards.rescue()
+	assert_bool(chosen.get_node("DangerIcon").visible).is_false()
+	chosen.hazards.update(0.5)
+	assert_bool(chosen.get_node("DangerIcon").visible).is_false()
+
+
+func test_lock_brackets_follow_the_selected_enemy_and_hide_without_a_target() -> void:
+	var enemy := _make_enemy()
+	player.global_position = Vector3(7, 0.01, 7)
+	aim.aim_offset = Vector3(0, 0, -4)
+	aim.update_aim(Vector3.ZERO, 0.016)
+	var marker: Sprite3D = player.get_node("LockOn")
+	assert_bool(marker.visible).is_true()
+	enemy.global_position.x += 0.4
+	aim.update_aim(Vector3.ZERO, 0.016)
+	assert_vector(marker.global_position).is_equal_approx(aim.aim_target + Vector3.UP * 0.6, Vector3.ONE * 0.001)
+	player.global_position = Vector3(-60, 0, -60)
+	aim.aim_offset = Vector3.ZERO
+	aim.update_aim(Vector3.ZERO, 0.016)
+	assert_bool(marker.visible).is_false()
 
 
 func test_whistle_keeps_feet_walking_and_upper_body_uses_whistle_pose() -> void:

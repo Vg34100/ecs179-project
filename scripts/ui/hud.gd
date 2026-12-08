@@ -22,6 +22,8 @@ var squad: PlayerSquad
 var day_over: bool = false
 var advance_to_next_day: bool = false
 var treasure_count: int = 0
+var pikmin_lost: int = 0
+var treasure_tween: Tween
 var treasure_total: int = 0
 var captain: Node
 var last_health: int = -1
@@ -167,12 +169,18 @@ func on_captain_died() -> void:
 	day_end_title.text = "Captain Down!"
 
 
+func record_pikmin_death() -> void:
+	# Count actual deaths, not deposits or other changes to the field population.
+	pikmin_lost += 1
+
+
 func end_day(won: bool = false) -> void:
 	if day_over:
 		return
 	day_over = true
 	$UpgradeNotice.hide()
 	pikmin_popup.hide()
+	%PikminLost.text = "Pikmin lost: %d" % pikmin_lost
 	advance_to_next_day = won and next_level != "" and allow_day_advance
 	play_again_button.text = "Next Day" if advance_to_next_day else "Play Again"
 	var total := get_tree().get_nodes_in_group("pikmin").size()
@@ -209,6 +217,14 @@ func count_treasure() -> int:
 func on_treasure_collected() -> void:
 	treasure_count += 1
 	update_treasure_label()
+	$UpgradeNotice.add_notice("Treasure collected!", "%d / %d treasures delivered to the ship." % [treasure_count, treasure_total])
+	GameAudio.play_at(&"select", captain.global_position)
+	if treasure_tween != null:
+		treasure_tween.kill()
+	treasure_label.pivot_offset = treasure_label.size * 0.5
+	treasure_label.scale = Vector2.ONE * 1.15
+	treasure_tween = create_tween()
+	treasure_tween.tween_property(treasure_label, "scale", Vector2.ONE, 0.25)
 	if treasure_count >= treasure_total:
 		end_day(true)
 

@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://5gaji0umiu3e" path="res://assets/audio/background.ogg" id="6_bgm"]
 
 [ext_resource type="Script" path="res://scripts/player/player_actions.gd" id="actions"]
+[ext_resource type="Texture2D" path="res://assets/ui/lock_on.svg" id="lock_on"]
 
 [ext_resource type="AnimationNodeBlendTree" path="res://scenes/player_animations.tres" id="animation_graph"]
 
@@ -104,6 +105,16 @@ autoplay = true
 
 [node name="Actions" type="Node" parent="."]
 script = ExtResource("actions")
+
+[node name="LockOn" type="Sprite3D" parent="."]
+visible = false
+top_level = true
+texture = ExtResource("lock_on")
+pixel_size = 0.012
+billboard = 1
+shaded = false
+no_depth_test = true
+texture_filter = 0
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
 root_node = NodePath("../Olimar")

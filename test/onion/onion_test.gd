@@ -355,6 +355,18 @@ func test_onion_explains_full_field_and_empty_storage() -> void:
 	assert_str(menu.status.text).is_equal("Field is full. Deposit Pikmin first.")
 
 
+func test_only_actual_deaths_count_as_losses() -> void:
+	var hud := world.get_node("HUD")
+	storage.deposit(squad, Pikmin.Type.RED, 1)
+	assert_int(hud.pikmin_lost).is_equal(0)
+	var chosen := member(Pikmin.Type.YELLOW)
+	chosen.get_bitten()
+	chosen.get_bitten()
+	assert_int(hud.pikmin_lost).is_equal(1)
+	hud.end_day(false)
+	assert_str(hud.get_node("%PikminLost").text).is_equal("Pikmin lost: 1")
+
+
 func test_extinction_message_explains_a_stored_replacement() -> void:
 	_remove_color(Pikmin.Type.RED)
 	storage.field_limit = storage.count_field()

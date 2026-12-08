@@ -7,6 +7,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/upgrade_notice.gd" id="upgrade_notice"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/pikmin_spirit.svg" id="spirit_icon"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apjy4"]
 content_margin_left = 12.0
@@ -150,7 +151,7 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[node name="HUD" type="CanvasLayer" unique_id=1995656366]
+[node name="HUD" type="CanvasLayer" unique_id=1995656366 groups=["game_hud"]]
 layer = 5
 script = ExtResource("1_ahhtf")
 
@@ -429,6 +430,24 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "You finished the day with 0 Pikmin."
 horizontal_alignment = 1
+
+[node name="LossRow" type="HBoxContainer" parent="DayEndScreen/CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Spirit" type="TextureRect" parent="DayEndScreen/CenterContainer/PanelContainer/VBoxContainer/LossRow"]
+custom_minimum_size = Vector2(28, 35)
+layout_mode = 2
+texture = ExtResource("spirit_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PikminLost" type="Label" parent="DayEndScreen/CenterContainer/PanelContainer/VBoxContainer/LossRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Pikmin lost: 0"
 
 [node name="PlayAgainButton" type="Button" parent="DayEndScreen/CenterContainer/PanelContainer/VBoxContainer" unique_id=54621604]
 unique_name_in_owner = true

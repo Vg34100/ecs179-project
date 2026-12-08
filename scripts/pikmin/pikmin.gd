@@ -335,6 +335,13 @@ func can_be_bitten() -> bool:
 func get_bitten() -> void:
 	if is_queued_for_deletion():
 		return
+	var effect := preload("res://scenes/effects/pikmin_death.tscn").instantiate()
+	effect.pikmin_color = [Color("ef2b30"), Color("ffe735"), Color("287df5")][pikmin_type]
+	var level := get_tree().current_scene
+	# Place it before _ready starts the puff, so particles don't begin at world zero.
+	effect.position = level.to_local(global_position)
+	level.add_child(effect)
+	get_tree().call_group("game_hud", "record_pikmin_death")
 	GameAudio.play_at(&"death", global_position)
 	working.cancel()
 	carrying.cancel()

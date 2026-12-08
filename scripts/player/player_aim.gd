@@ -54,7 +54,13 @@ func update_aim(direction: Vector3, delta: float) -> void:
 	elif not update_obstacle_aim():
 		update_carryable_aim()
 	player.get_node("AimTarget").global_position = aim_target + Vector3.UP * 0.03
-
+	# Brackets identify the snapped target; the ground circle still shows the throw.
+	var marker: Sprite3D = player.get_node("LockOn")
+	marker.visible = is_instance_valid(aim_enemy) or is_instance_valid(aim_carryable) or is_instance_valid(aim_obstacle)
+	if marker.visible:
+		marker.global_position = aim_target + Vector3.UP * 0.6
+		marker.modulate = aim_material.albedo_color
+		marker.scale = Vector3.ONE * (1.2 if is_instance_valid(aim_enemy) and aim_enemy.allows_latching else 1.0)
 
 
 func get_throw_origin() -> Vector3:
