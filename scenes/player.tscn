@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://3isi8oh6e653" path="res://scripts/audio/player_audio.gd" id="5_audio"]
 [ext_resource type="AudioStream" uid="uid://5gaji0umiu3e" path="res://assets/audio/background.ogg" id="6_bgm"]
 
+
+
 [sub_resource type="CapsuleShape3D" id="Shape_player"]
 radius = 0.3
 height = 1.3
@@ -65,9 +67,9 @@ offset_left = 16.0
 offset_top = 46.0
 offset_right = 700.0
 offset_bottom = 147.0
-text = "Move: left stick / WASD | Camera + aim: right stick | Mouse: aim / camera
-Throw: A / left click | Jump: Space / L3 | Type: LB/RB / Z/C
-Whistle: hold B / Q / right click | Dismiss: X / E | Onion: F / Y | Pause: Esc"
+text = "Move: WASD | Aim: mouse | Camera: middle mouse / Alt
+Throw: left click | Whistle: right click / Q | Jump: Space
+Rush: R | Disband: E | Switch: Z / C | Onion: F | Look ahead: Tab"
 
 [node name="WhistleRadius" type="MeshInstance3D" parent="." unique_id=993947574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)

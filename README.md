@@ -23,7 +23,7 @@ This is our ECS 179 final project. You control Olimar and decide where to send y
 
 ## How to play
 
-Choose **Start** to play Day 1. Whistle the nearby Pikmin into your squad, select a color, and throw them at an enemy or toward an object. The landing circle and arc show where a throw is aimed. The right stick turns the camera and steers the reticle, including aiming closer or further away. It works with either mouse aiming setting. Nearby targets have aim assistance, and throws locked onto a living enemy adjust toward it while airborne.
+Choose **Start** to play Day 1. Whistle the nearby Pikmin into your squad, select a color, and throw them at an enemy or toward an object. The landing circle and arc show where a throw is aimed. The left stick moves Olimar and steers the reticle, including aiming closer or further away. The right stick turns the camera. Controller aiming works with either mouse aiming setting. Nearby targets have aim assistance, and throws locked onto a living enemy adjust toward it while airborne.
 
 Large Bulborbs can carry attacking Pikmin on their backs and shake them off. Dwarf Bulborbs take a strong landing hit. Whistle Pikmin back when you want to interrupt their job or keep them out of danger.
 
@@ -35,24 +35,25 @@ Also includes a squad charge command and bonus enemy damage for red Pikmin. Mous
 
 ### Controls
 
-Controller buttons use Xbox names.
+Face buttons use Godot's standard A/B/X/Y mapping. Shoulder and trigger controls are L/R and ZL (LB/RB and LT on Xbox controllers). Hints switch between controller and keyboard when either is used.
 
 | Action | Keyboard / mouse | Controller |
 | --- | --- | --- |
 | Move | WASD | Left stick |
-| Aim | Mouse, or WASD with mouse aiming off | Right stick |
+| Aim | Mouse, or WASD with mouse aiming off | Left stick |
 | Rotate camera | Hold middle mouse / left Alt and move mouse, or just mouse with mouse aiming off | Right stick |
 | Throw selected color | Left click | A |
 | Hold whistle | Q or right click | B |
-| Dismiss squad | E | X |
-| Charge | F (also used for Onion interaction) | RT |
-| Previous / next color | Z / C | LB / RB |
-| Jump and start the squad's delayed jump | Space | Click left stick |
-| Open / close Onion menu nearby | F | Y |
-| Pause / controls; close Onion menu | Escape | Start; B goes back in menus |
+| Dismiss squad | E | Hold Y |
+| Rush | R | Tap Y |
+| Previous / next color | Z / C | L / R |
+| Jump and start the squad's delayed jump | Space | X |
+| Open Onion menu nearby | F | D-pad Up |
+| Pause / controls; close Onion menu | Escape | +; B goes back in menus |
+| Look ahead / face camera forward | Tab | ZL |
 | Menu navigation | Mouse or keyboard UI controls | D-pad / left stick; A confirms; B goes back |
 
-In the Onion menu, LB/RB also switches between unlocked colors. Press down from the color cards to reach Amount, then use left/right to adjust it. Press down again for Withdraw, or left from Withdraw for Deposit. A confirms the focused button; B or Y closes the menu.
+In the Onion menu, L/R also switches between unlocked colors. Press down from the color cards to reach Amount, then use left/right to adjust it. Press down again for Withdraw, or left from Withdraw for Deposit. A confirms the focused button; B or + closes the menu.
 
 ### Extra scenes
 

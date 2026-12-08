@@ -212,7 +212,7 @@ offset_top = 660.0
 offset_right = 666.0
 offset_bottom = 700.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_04r50")
-text = "F / Y Open Onion"
+text = "F: Open Onion"
 horizontal_alignment = 1
 
 [node name="Panel" type="Control" parent="." unique_id=2054882138]
@@ -455,5 +455,5 @@ text = "Close"
 [node name="CloseHint" type="Label" parent="Panel/Center/Box/Rows" unique_id=1889504716]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "F / Y / Esc to close"
+text = "F / Esc to close"
 horizontal_alignment = 1

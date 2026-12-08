@@ -1,6 +1,32 @@
 extends "res://test/support/gameplay_fixture.gd"
 
 
+func test_left_click_throws_one_pikmin() -> void:
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	await _check_throw_input(click)
+
+
+func test_controller_a_throws_one_pikmin() -> void:
+	var button := InputEventJoypadButton.new()
+	button.button_index = JOY_BUTTON_A
+	await _check_throw_input(button)
+
+
+func _check_throw_input(event: InputEvent) -> void:
+	var chosen := member()
+	squad.add_to_squad(chosen)
+	assert_bool(InputMap.event_is_action(event, "throw")).is_true()
+	press(event)
+	player.set_physics_process(true)
+	await frames(2)
+	player.set_physics_process(false)
+	release(event)
+	assert_int(chosen.state).is_equal(Pikmin.State.THROWN)
+	assert_int(squad.squad.size()).is_equal(0)
+	assert_bool(Input.is_action_pressed("whistle")).is_false()
+
+
 func test_q_whistle_recruits_and_releasing_hides_ring() -> void:
 	var key := InputEventKey.new()
 	key.physical_keycode = KEY_Q
@@ -44,45 +70,40 @@ func test_camera_rotation_does_not_steer_reticle() -> void:
 	assert_vector(aim.aim_offset).is_equal(offset)
 
 
-func test_right_stick_aims_with_mouse_mode_on() -> void:
-	await _check_right_stick_aim(true)
-
-
-func test_right_stick_aims_with_mouse_mode_off() -> void:
-	await _check_right_stick_aim(false)
-
-
-func _check_right_stick_aim(mouse_enabled: bool) -> void:
-	var previous_mode := PlayerAim.mouse_aim
-	PlayerAim.mouse_aim = mouse_enabled
+func test_right_stick_rotates_camera_without_steering_reticle() -> void:
 	var offset := aim.aim_offset
-	var camera: Node3D = player.get_node("CameraPivot")
-	var yaw := camera.rotation.y
-	var position := player.global_position
+	var yaw: float = player.camera_pivot.rotation.y
+	InputHints.set_controller_mode(true)
 	Input.action_press("look_right", 0.65)
 	player.set_physics_process(true)
 	await frames(8)
 	player.set_physics_process(false)
 	Input.action_release("look_right")
-	PlayerAim.mouse_aim = previous_mode
-	assert_float(camera.rotation.y).is_less(yaw)
-	assert_float(aim.aim_offset.distance_to(offset)).is_greater(0.5)
-	assert_float(Vector2(player.global_position.x - position.x, player.global_position.z - position.z).length()).is_less(0.01)
+	assert_float(player.camera_pivot.rotation.y).is_less(yaw)
+	assert_vector(aim.aim_offset).is_equal(offset)
 
 
-func test_right_stick_can_aim_closer_and_further() -> void:
+func test_left_stick_aims_even_with_mouse_mode_on() -> void:
 	var previous_mode := PlayerAim.mouse_aim
 	PlayerAim.mouse_aim = true
+	player.camera_pivot.rotation.y = 0.0
 	var starting_distance := aim.aim_offset.length()
-	Input.action_press("look_down", 0.65)
+	var motion := InputEventJoypadMotion.new()
+	motion.axis = JOY_AXIS_LEFT_Y
+	motion.axis_value = 0.65
+	Input.parse_input_event(motion)
+	Input.flush_buffered_events()
 	player.set_physics_process(true)
 	await frames(6)
-	Input.action_release("look_down")
 	var near_distance := aim.aim_offset.length()
-	Input.action_press("look_up", 0.65)
+	motion.axis_value = -0.65
+	Input.parse_input_event(motion)
+	Input.flush_buffered_events()
 	await frames(6)
 	player.set_physics_process(false)
-	Input.action_release("look_up")
+	motion.axis_value = 0.0
+	Input.parse_input_event(motion)
+	Input.flush_buffered_events()
 	PlayerAim.mouse_aim = previous_mode
 	assert_float(near_distance).is_less(starting_distance - 0.5)
 	assert_float(aim.aim_offset.length()).is_greater(near_distance + 0.5)

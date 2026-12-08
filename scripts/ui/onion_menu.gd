@@ -18,6 +18,8 @@ var cards: Array[Button] = []
 
 
 func _ready() -> void:
+	InputHints.changed.connect(update_control_hints)
+	update_control_hints()
 	panel.hide()
 	cards = [%RedCard, %YellowCard, %BlueCard]
 	var group := ButtonGroup.new()
@@ -38,6 +40,11 @@ func _ready() -> void:
 	%Close.pressed.connect(close_menu)
 
 
+func update_control_hints() -> void:
+	hint.text = "D-pad Up: Open Onion" if InputHints.using_controller else "F: Open Onion"
+	$Panel/Center/Box/Rows/CloseHint.text = "B / + to close" if InputHints.using_controller else "F / Esc to close"
+
+
 func _process(_delta: float) -> void:
 	if panel.visible:
 		update_counts()
@@ -47,7 +54,9 @@ func _process(_delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	# close before the pause menu sees Esc, regardless of scene order.
-	if panel.visible and (event.is_action_pressed("pause") or event.is_action_pressed("onion") or event.is_action_pressed("ui_cancel")):
+	# D-pad Up opens the Onion, but becomes navigation once we're inside.
+	var keyboard_toggle := event is InputEventKey and event.is_action_pressed("onion")
+	if panel.visible and (event.is_action_pressed("pause") or keyboard_toggle or event.is_action_pressed("ui_cancel")):
 		close_menu()
 		get_viewport().set_input_as_handled()
 	elif panel.visible:
@@ -57,13 +66,13 @@ func _input(event: InputEvent) -> void:
 			cycle_color(1)
 		elif amount.get_line_edit().has_focus():
 			# left/right changes the amount; up/down leaves the number field.
-			if event.is_action_pressed("ui_left"):
+			if pressed_once(event, "ui_left"):
 				amount.value -= amount.step
-			elif event.is_action_pressed("ui_right"):
+			elif pressed_once(event, "ui_right"):
 				amount.value += amount.step
-			elif event.is_action_pressed("ui_up"):
+			elif pressed_once(event, "ui_up"):
 				cards[selected_color].grab_focus()
-			elif event.is_action_pressed("ui_down"):
+			elif pressed_once(event, "ui_down"):
 				withdraw_button.grab_focus()
 			else:
 				return
@@ -149,3 +158,8 @@ func close_menu() -> void:
 	panel.hide()
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func pressed_once(event: InputEvent, action: String) -> bool:
+	# a stick sends many small changes during one push. count only the first.
+	return event.is_action_pressed(action) and (not event is InputEventJoypadMotion or Input.is_action_just_pressed_by_event(action, event))

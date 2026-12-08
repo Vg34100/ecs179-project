@@ -11,6 +11,7 @@ var formation_heading: float = 0.0
 var squad: Array[Pikmin] = []
 var whistle_radius: float = 0.0
 var selected_type: Pikmin.Type = Pikmin.Type.RED
+var rush_hold_time: float = -1.0
 
 const TYPE_ORDER = [Pikmin.Type.RED, Pikmin.Type.YELLOW, Pikmin.Type.BLUE]
 const TYPE_NAMES = ["Red", "Yellow", "Blue"]
@@ -170,8 +171,23 @@ func wave_jump() -> void:
 		var row := floori(index / 3.0)
 		pikmin.schedule_jump(wave_initial_delay + row * wave_jump_interval)
 	
-# Squad charges at the cursor	
+func update_rush(delta: float) -> void:
+	if Input.is_action_just_pressed("rush_disband"):
+		rush_hold_time = 0.0
+	if Input.is_action_pressed("rush_disband") and rush_hold_time >= 0.0:
+		rush_hold_time += delta
+		if rush_hold_time >= 0.45:
+			dismiss_squad()
+			rush_hold_time = -1.0
+	elif not Input.is_action_pressed("rush_disband"):
+		# Wait for a short release, so holding Y never rushes first.
+		if rush_hold_time >= 0.0 and Input.is_action_just_released("rush_disband"):
+			charge()
+		rush_hold_time = -1.0
+
+
 func charge() -> void:
+	# Squad charges at the cursor.
 	if squad.is_empty():
 		return
 	GameAudio.play_at(&"whistle", player.global_position)

@@ -13,6 +13,7 @@ var knockback := Vector3.ZERO
 var knockback_time: float = 0.0
 
 var health: int = 0
+var camera_turn: Tween
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var olimar: Node3D = $Olimar
@@ -46,6 +47,8 @@ func _physics_process(delta: float) -> void:
 
 	var look_input := Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	rotate_camera(look_input * stick_look_speed * delta)
+	if Input.is_action_just_pressed("look_ahead"):
+		look_ahead()
 
 	# Move along the ground relative to the camera's horizontal direction.
 	var move_input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -92,15 +95,28 @@ func _physics_process(delta: float) -> void:
 		squad.throw_selected()
 	if Input.is_action_just_pressed("charge"):
 		squad.charge()
+	squad.update_rush(delta)
 	squad.update_whistle(delta)
 	$PlayerAudio.update_movement(delta, horizontal_velocity.length(), is_on_floor())
 
 
 func rotate_camera(amount: Vector2) -> void:
+	if amount.length_squared() > 0.0 and camera_turn != null:
+		# Manual camera input takes over from the look-ahead turn.
+		camera_turn.kill()
 	camera_pivot.rotation.y -= amount.x
 	camera_pivot.rotation.x = clampf(
 		camera_pivot.rotation.x - amount.y, deg_to_rad(-70.0), deg_to_rad(-7.0)
 	)
+
+
+func look_ahead() -> void:
+	if camera_turn != null:
+		camera_turn.kill()
+	# Use the shortest turn, even when the angles cross -180 / 180 degrees.
+	var target := camera_pivot.rotation.y + angle_difference(camera_pivot.rotation.y, olimar.rotation.y)
+	camera_turn = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	camera_turn.tween_property(camera_pivot, "rotation:y", target, 0.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func get_hit(source: Vector3) -> void:

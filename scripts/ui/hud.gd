@@ -51,6 +51,8 @@ var popup_tween: Tween
 
 
 func _ready() -> void:
+	InputHints.changed.connect(update_control_hints)
+	update_control_hints()
 	time_left = day_length
 	$DayPanel/VBoxContainer/HBoxContainer/Label.text = "DAY %d" % day_number
 	day_bar.max_value = day_length
@@ -72,6 +74,11 @@ func _ready() -> void:
 			point.connect("treasure_collected", on_treasure_collected)
 	update_treasure_label()
 	main_menu_button.pressed.connect(go_to_title_screen)
+
+
+func update_control_hints() -> void:
+	$TypePanel/HBoxContainer/VBoxContainer/HintLabel.text = "L / R to switch" if InputHints.using_controller else "Z / C to switch"
+	$PauseHint.text = "+: Pause / Controls" if InputHints.using_controller else "Esc: Pause / Controls"
 
 
 func _process(delta: float) -> void:

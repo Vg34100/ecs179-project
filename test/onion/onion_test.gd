@@ -154,9 +154,9 @@ func test_f_opens_menu_and_escape_closes_only_that_menu() -> void:
 	await _check_menu_input(key)
 
 
-func test_controller_y_opens_onion_menu() -> void:
+func test_controller_dpad_up_opens_onion_menu() -> void:
 	var button := InputEventJoypadButton.new()
-	button.button_index = JOY_BUTTON_Y
+	button.button_index = JOY_BUTTON_DPAD_UP
 	await _check_menu_input(button)
 
 
