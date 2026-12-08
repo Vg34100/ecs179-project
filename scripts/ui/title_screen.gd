@@ -35,6 +35,11 @@ func _ready() -> void:
 	start_button.grab_focus()
 	spawn_pikmin()
 	%Bulborb.get_node("AnimationPlayer").play("Idle")
+	%LevelsButton.pressed.connect(show_levels)
+	%Day1Button.pressed.connect(start_level.bind("res://scenes/world.tscn"))
+	%Day2Button.pressed.connect(start_level.bind("res://scenes/world_2.tscn"))
+	%Day3Button.pressed.connect(start_level.bind("res://scenes/world_3.tscn"))
+	%BackButton.pressed.connect(hide_levels)
 
 
 func _process(delta: float) -> void:
@@ -110,3 +115,32 @@ func start_progression() -> void:
 
 func start_test_level() -> void:
 	get_tree().change_scene_to_file("res://scenes/test_level.tscn")
+
+
+func main_buttons() -> Array:
+	return [%StartButton, %LevelsButton, %QuitButton, %TestButton, %ProgressionButton]
+
+
+func show_levels() -> void:
+	# Swap main buttons for day buttons.
+	for button in main_buttons():
+		button.visible = false
+	%LevelButtons.visible = true
+	%Day1Button.grab_focus()
+
+
+func hide_levels() -> void:
+	for button in main_buttons():
+		button.visible = true
+	%LevelButtons.visible = false
+	%LevelsButton.grab_focus()
+
+
+func start_level(path: String) -> void:
+	get_tree().change_scene_to_file(path)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	# Esc / B to go back to main screen.
+	if %LevelButtons.visible and event.is_action_pressed("ui_cancel"):
+		hide_levels()

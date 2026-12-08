@@ -311,6 +311,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fgkus")
+pikmin_count = null
+run_speed = null
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=1576461101]
 layer = -1
@@ -1585,6 +1587,16 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
 theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
 text = "Start"
 
+[node name="LevelsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=304147977]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgrm8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc4i4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
+text = "Levels"
+
 [node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=95042272]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 34)
@@ -1614,6 +1626,52 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_dc4i4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
 theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
 text = "Progression test"
+
+[node name="LevelButtons" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1353448835]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Day1Button" type="Button" parent="CenterContainer/VBoxContainer/LevelButtons" unique_id=616108806]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgrm8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc4i4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
+text = "Day 1"
+
+[node name="Day2Button" type="Button" parent="CenterContainer/VBoxContainer/LevelButtons" unique_id=1286465047]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgrm8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc4i4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
+text = "Day 2"
+
+[node name="Day3Button" type="Button" parent="CenterContainer/VBoxContainer/LevelButtons" unique_id=904872603]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgrm8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc4i4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
+text = "Day 3"
+
+[node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer/LevelButtons" unique_id=1984248184]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgrm8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc4i4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
+text = "Back"
 
 [node name="Backdrop" type="Node3D" parent="." unique_id=1377380989]
 
