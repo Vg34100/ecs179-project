@@ -1,6 +1,22 @@
 extends "res://test/support/gameplay_fixture.gd"
 
 
+func test_tunnel_fades_without_changing_its_material_rendering_mode() -> void:
+	var tunnel: Tunnel = auto_free(load("res://scenes/tunnel.tscn").instantiate())
+	world.add_child(tunnel)
+	tunnel.global_position = Vector3(20, 0, 20)
+	var mode := tunnel.roof_material.transparency
+	tunnel.fade_time = 0.01
+	tunnel.fade_roof(0.12)
+	await frames(4)
+	assert_bool(tunnel.is_roof_faded()).is_true()
+	tunnel.fade_roof(1.0)
+	await frames(4)
+	assert_float(tunnel.roof_material.albedo_color.a).is_equal_approx(1.0, 0.001)
+	assert_int(tunnel.roof_material.transparency).is_equal(mode)
+# checks the boundaries between our commands and the team's movement/audio work.
+
+
 func test_shared_audio_autoload_has_loaded_streams() -> void:
 	assert_int(GameAudio.voices.size()).is_equal(GameAudio.MAX_VOICES)
 	for stream in GameAudio.STREAMS.values():
