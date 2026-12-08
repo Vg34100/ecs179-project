@@ -11,10 +11,10 @@ extends CanvasLayer
 
 const WARNING_COLOR = Color("ff4d4dff")
 
-const TYPE_COLORS = {
-	Pikmin.Type.RED: Color("ef2b30"),
-	Pikmin.Type.YELLOW: Color("ffe735"),
-	Pikmin.Type.BLUE: Color("287df5"),
+const TYPE_PORTRAITS = {
+	Pikmin.Type.RED: preload("res://assets/ui/red_pikmin.png"),
+	Pikmin.Type.YELLOW: preload("res://assets/ui/yellow_pikmin.png"),
+	Pikmin.Type.BLUE: preload("res://assets/ui/blue_pikmin.png"),
 } 
 
 var time_left: float = 0.0
@@ -36,7 +36,7 @@ var popup_tween: Tween
 @onready var time_label: Label = %TimeLabel
 @onready var squad_label: Label = %SquadLabel
 @onready var field_label: Label = %FieldLabel
-@onready var type_icon: ColorRect = %TypeIcon
+@onready var type_icon: TextureRect = %TypeIcon
 @onready var type_label: Label = %TypeLabel
 @onready var day_end_screen: Control = %DayEndScreen
 @onready var day_end_summary: Label = %DayEndSummary
@@ -74,6 +74,8 @@ func _ready() -> void:
 			point.connect("treasure_collected", on_treasure_collected)
 	update_treasure_label()
 	main_menu_button.pressed.connect(go_to_title_screen)
+	for onion in get_tree().get_nodes_in_group("onions"):
+		onion.upgrade_received.connect($UpgradeNotice.add_notice)
 
 
 func update_control_hints() -> void:
@@ -128,7 +130,7 @@ func update_squad_info() -> void:
 	var selected := squad.selected_type
 	var count := squad.count_type(selected)
 	type_label.text = "%s x%d" % [squad.TYPE_NAMES[selected], count]
-	type_icon.color = TYPE_COLORS[selected]
+	type_icon.texture = TYPE_PORTRAITS[selected]
 	# Juice: fade the icon when you have none of this type.
 	type_icon.modulate.a = 1.0 if count > 0 else 0.35
 
@@ -169,6 +171,8 @@ func end_day(won: bool = false) -> void:
 	if day_over:
 		return
 	day_over = true
+	$UpgradeNotice.hide()
+	pikmin_popup.hide()
 	advance_to_next_day = won and next_level != "" and allow_day_advance
 	play_again_button.text = "Next Day" if advance_to_next_day else "Play Again"
 	var total := get_tree().get_nodes_in_group("pikmin").size()

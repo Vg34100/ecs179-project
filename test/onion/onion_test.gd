@@ -103,11 +103,11 @@ func test_flarlic_stops_at_maximum_capacity() -> void:
 	assert_int(storage.field_limit).is_equal(100)
 
 
-func test_yellow_onion_unlocks_stored_pikmin_and_applies_once() -> void:
+func test_yellow_onion_spawns_starters_and_applies_once() -> void:
 	_check_unlock("yellow_onion_pickup", Pikmin.Type.YELLOW)
 
 
-func test_blue_onion_unlocks_stored_pikmin_and_applies_once() -> void:
+func test_blue_onion_spawns_starters_and_applies_once() -> void:
 	_check_unlock("blue_onion_pickup", Pikmin.Type.BLUE)
 
 
@@ -115,13 +115,58 @@ func _check_unlock(scene: String, color: int) -> void:
 	onion.supported_types.assign([Pikmin.Type.RED])
 	assert_int(storage.withdraw(squad, color, 1)).is_equal(0)
 	var pickup := _make_pickup(scene)
+	var before := storage.count_field(color)
 	assert_bool(onion.receive_upgrade(pickup)).is_true()
 	assert_bool(storage.is_unlocked(color)).is_true()
-	assert_int(storage.count_stored(color)).is_equal(3)
-	assert_int(storage.withdraw(squad, color, 2)).is_equal(2)
-	assert_int(storage.count_stored(color)).is_equal(1)
+	assert_int(storage.count_field(color)).is_equal(before + 3)
+	assert_int(storage.count_stored(color)).is_equal(0)
 	assert_bool(onion.receive_upgrade(pickup)).is_false()
-	assert_int(storage.count_stored(color)).is_equal(1)
+	assert_int(storage.count_field(color)).is_equal(before + 3)
+
+
+func test_onion_starter_overflow_goes_into_storage() -> void:
+	storage.field_limit = storage.count_field() + 1
+	var before := storage.count_field(Pikmin.Type.YELLOW)
+	assert_bool(onion.receive_upgrade(_make_pickup("yellow_onion_pickup"))).is_true()
+	assert_int(storage.count_field()).is_equal(storage.field_limit)
+	assert_int(storage.count_field(Pikmin.Type.YELLOW)).is_equal(before + 1)
+	assert_int(storage.count_stored(Pikmin.Type.YELLOW)).is_equal(2)
+
+
+func test_full_field_onion_delivery_replaces_one_carrier() -> void:
+	# no yellow outside yet, so one of the red carriers becomes the starter.
+	var carrier := member()
+	for pikmin in get_tree().get_nodes_in_group("pikmin"):
+		if pikmin.pikmin_type == Pikmin.Type.YELLOW or (pikmin.pikmin_type == Pikmin.Type.RED and pikmin != carrier):
+			squad.remove_from_squad(pikmin)
+			pikmin.remove_from_group("pikmin")
+			pikmin.queue_free()
+	onion.supported_types.assign([Pikmin.Type.RED])
+	storage.field_limit = storage.count_field()
+	var pickup := _make_pickup("yellow_onion_pickup")
+	squad.remove_from_squad(carrier)
+	carrier.carrying.target = pickup
+	carrier.carrying.slot = pickup.reserve(carrier.carrying)
+	carrier.carrying.attach()
+	var crew: Array[Pikmin] = [carrier]
+	pickup.deliver(onion, crew)
+	assert_int(storage.count_field()).is_equal(storage.field_limit)
+	assert_int(storage.count_field(Pikmin.Type.YELLOW)).is_equal(1)
+	assert_int(storage.count_stored(Pikmin.Type.YELLOW)).is_equal(2)
+	assert_bool(carrier.is_queued_for_deletion()).is_true()
+	await frames(2)
+	assert_bool(is_instance_valid(pickup)).is_false()
+	assert_int(storage.count_stored(Pikmin.Type.RED)).is_equal(1)
+
+
+func test_full_field_does_not_replace_a_carrier_if_color_already_exists() -> void:
+	storage.field_limit = storage.count_field()
+	var carrier := member()
+	var crew: Array[Pikmin] = [carrier]
+	assert_bool(onion.receive(_make_pickup("yellow_onion_pickup"), crew)).is_true()
+	assert_bool(carrier.is_queued_for_deletion()).is_false()
+	assert_int(storage.count_field()).is_equal(storage.field_limit)
+	assert_int(storage.count_stored(Pikmin.Type.YELLOW)).is_equal(3)
 
 
 func test_upgrades_are_not_counted_as_treasure() -> void:
@@ -190,6 +235,81 @@ func test_restart_resets_storage_capacity_and_population() -> void:
 	assert_int(get_tree().get_nodes_in_group("pikmin").size()).is_equal(10)
 
 
+func test_extinct_color_gets_one_rescue_pikmin() -> void:
+	_remove_color(Pikmin.Type.YELLOW)
+	assert_int(onion.restore_extinct_types()).is_equal(1)
+	assert_int(storage.count_field(Pikmin.Type.YELLOW)).is_equal(1)
+	assert_int(storage.count_stored(Pikmin.Type.YELLOW)).is_equal(0)
+	assert_int(onion.restore_extinct_types()).is_equal(0)
+
+
+func test_stored_pikmin_prevent_extinction_rescue() -> void:
+	storage.stored[Pikmin.Type.YELLOW] = 2
+	_remove_color(Pikmin.Type.YELLOW)
+	assert_int(onion.restore_extinct_types()).is_equal(0)
+	assert_int(storage.count_field(Pikmin.Type.YELLOW)).is_equal(0)
+	assert_int(storage.count_stored(Pikmin.Type.YELLOW)).is_equal(2)
+
+
+func test_empty_squad_does_not_create_rescue_pikmin() -> void:
+	squad.dismiss_squad()
+	var before := storage.count_field()
+	assert_int(onion.restore_extinct_types()).is_equal(0)
+	assert_int(storage.count_field()).is_equal(before)
+
+
+func test_full_field_stores_one_rescue_without_exceeding_cap() -> void:
+	_remove_color(Pikmin.Type.YELLOW)
+	storage.field_limit = storage.count_field()
+	assert_int(onion.restore_extinct_types()).is_equal(1)
+	assert_int(storage.count_field()).is_equal(storage.field_limit)
+	assert_int(storage.count_field(Pikmin.Type.YELLOW)).is_equal(0)
+	assert_int(storage.count_stored(Pikmin.Type.YELLOW)).is_equal(1)
+	assert_int(onion.restore_extinct_types()).is_equal(0)
+
+
+func test_locked_colors_do_not_get_rescue_pikmin() -> void:
+	onion.supported_types.assign([Pikmin.Type.RED])
+	_remove_color(Pikmin.Type.YELLOW)
+	assert_int(onion.restore_extinct_types()).is_equal(0)
+	assert_int(storage.count_field(Pikmin.Type.YELLOW)).is_equal(0)
+	assert_int(storage.count_stored(Pikmin.Type.YELLOW)).is_equal(0)
+
+
+func test_no_rescue_after_game_over() -> void:
+	_remove_color(Pikmin.Type.YELLOW)
+	world.get_node("HUD").end_day(false)
+	assert_int(onion.restore_extinct_types()).is_equal(0)
+	assert_int(storage.count_field(Pikmin.Type.YELLOW)).is_equal(0)
+	assert_bool(get_tree().paused).is_true()
+
+
+func test_total_extinction_recovers_each_unlocked_color() -> void:
+	for color in [Pikmin.Type.RED, Pikmin.Type.YELLOW, Pikmin.Type.BLUE]:
+		_remove_color(color)
+	assert_int(storage.count_field()).is_equal(0)
+	assert_int(onion.restore_extinct_types()).is_equal(3)
+	assert_int(storage.count_field()).is_equal(3)
+	for color in [Pikmin.Type.RED, Pikmin.Type.YELLOW, Pikmin.Type.BLUE]:
+		assert_int(storage.count_field(color)).is_equal(1)
+	assert_bool(world.get_node("HUD").day_over).is_false()
+
+
+func test_death_triggers_rescue_without_polling() -> void:
+	_remove_color(Pikmin.Type.YELLOW)
+	await frames(3)
+	assert_int(storage.count_field(Pikmin.Type.YELLOW)).is_equal(1)
+	await frames(3)
+	assert_int(storage.count_field(Pikmin.Type.YELLOW)).is_equal(1)
+
+
+func _remove_color(color: int) -> void:
+	for pikmin in get_tree().get_nodes_in_group("pikmin"):
+		if pikmin.pikmin_type == color:
+			squad.remove_from_squad(pikmin)
+			pikmin.get_bitten()
+
+
 func _make_pickup(scene: String) -> OnionPickup:
 	var pickup: OnionPickup = load("res://scenes/%s.tscn" % scene).instantiate()
 	world.add_child(pickup)
@@ -203,3 +323,43 @@ func test_progression_demo_starts_with_red_only_and_smaller_capacity() -> void:
 	assert_int(get_tree().get_nodes_in_group("pikmin").size()).is_equal(6)
 	assert_int(world.get_node("Onion").supported_types.size()).is_equal(1)
 	assert_int(world.get_node("Onion/Storage").field_limit).is_equal(10)
+
+
+func test_upgrade_notifications_queue_and_use_actual_cap_increase() -> void:
+	var notice := world.get_node("HUD/UpgradeNotice")
+	storage.field_limit = 95
+	var flarlic := _make_pickup("flarlic")
+	onion.receive_upgrade(flarlic)
+	assert_str(notice.get_node("Row/Text/Detail").text).is_equal("+5 field slots. Limit: 95 → 100")
+	onion.supported_types.erase(Pikmin.Type.YELLOW)
+	onion.receive_upgrade(_make_pickup("yellow_onion_pickup"))
+	assert_int(notice.messages.size()).is_equal(1)
+	assert_str(notice.messages[0].title).is_equal("Yellow Pikmin unlocked!")
+	onion.receive_upgrade(flarlic)
+	assert_int(notice.messages.size()).is_equal(1)
+	notice._process(4.1)
+	assert_str(notice.get_node("Row/Text/Title").text).is_equal("Yellow Pikmin unlocked!")
+	notice._process(4.1)
+	assert_bool(notice.visible).is_false()
+
+
+func test_onion_explains_full_field_and_empty_storage() -> void:
+	var menu := onion.get_node("Menu")
+	menu.storage = storage
+	menu.selected_color = Pikmin.Type.RED
+	menu.transfer(false)
+	assert_str(menu.status.text).is_equal("No red Pikmin in storage.")
+	storage.stored[Pikmin.Type.RED] = 3
+	storage.field_limit = storage.count_field()
+	menu.transfer(false)
+	assert_str(menu.status.text).is_equal("Field is full. Deposit Pikmin first.")
+
+
+func test_extinction_message_explains_a_stored_replacement() -> void:
+	_remove_color(Pikmin.Type.RED)
+	storage.field_limit = storage.count_field()
+	onion.restore_extinct_types()
+	var notice := world.get_node("HUD/UpgradeNotice")
+	assert_str(notice.get_node("Row/Text/Title").text).is_equal("Replacement red Pikmin!")
+	assert_str(notice.get_node("Row/Text/Detail").text).is_equal("Field full. One replacement is in Onion storage.")
+	assert_int(storage.count_stored(Pikmin.Type.RED)).is_equal(1)

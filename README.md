@@ -31,6 +31,10 @@ Idle Pikmin near a carryable object try to carry it. The count above the object 
 
 Near the Onion, open its menu to store or withdraw followers. The field cap includes Pikmin outside your squad, including workers and airborne Pikmin. Food produced beyond that cap goes into storage. Onion storage and upgrades reset when the level restarts or changes.
 
+Delivering a colored Onion releases three starters of that color, with overflow going into storage. If the field is full and none of the new color are outside, one delivery carrier is replaced with that color and the other two starters go into storage.
+
+After a Pikmin dies, the Onion checks whether an unlocked color has no Pikmin in the field or storage and produces one rescue Pikmin if needed. At the field cap, that Pikmin goes into storage. Workers still count as alive. Running out of time or losing Olimar still ends the day.
+
 Also includes a squad charge command and bonus enemy damage for red Pikmin. Mouse aiming is enabled by default and can be changed in the pause menu's controls panel. In that mode, the mouse steers the reticle; hold the middle mouse button or left Alt to rotate the camera. Turning mouse aiming off lets movement steer the reticle too.
 
 ### Controls

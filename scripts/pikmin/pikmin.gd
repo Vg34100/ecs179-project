@@ -333,11 +333,15 @@ func can_be_bitten() -> bool:
 
 
 func get_bitten() -> void:
+	if is_queued_for_deletion():
+		return
 	GameAudio.play_at(&"death", global_position)
 	working.cancel()
 	carrying.cancel()
 	detach_from_enemy()
 	queue_free()
+	# check after this death finishes, including other deaths in the same frame.
+	get_tree().call_group_flags(SceneTree.GROUP_CALL_DEFERRED, "onions", "restore_extinct_types")
 
 
 func guide_to(enemy: Enemy, flight_time: float) -> void:

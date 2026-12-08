@@ -145,12 +145,27 @@ func update_counts() -> void:
 func transfer(depositing: bool) -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	var squad: PlayerSquad = player.get_node("Squad")
+	# Say why nothing happened, instead of just reporting a transfer of zero.
+	if not storage.can_interact(squad):
+		status.text = "Move closer to the Onion."
+		return
+	if not storage.is_unlocked(selected_color):
+		status.text = "This Pikmin color is still locked."
+		return
+	if not depositing and storage.count_stored(selected_color) == 0:
+		status.text = "No %s Pikmin in storage." % COLOR_NAMES[selected_color].to_lower()
+		return
+	if not depositing and storage.room_left() == 0:
+		status.text = "Field is full. Deposit Pikmin first."
+		return
 	var moved := 0
 	if depositing:
 		moved = storage.deposit(squad, selected_color, int(amount.value))
 	else:
 		moved = storage.withdraw(squad, selected_color, int(amount.value))
 	status.text = "%s %d %s Pikmin." % ["Stored" if depositing else "Withdrew", moved, COLOR_NAMES[selected_color]]
+	if depositing and moved == 0:
+		status.text = "No following %s Pikmin to deposit." % COLOR_NAMES[selected_color].to_lower()
 	update_counts()
 
 
