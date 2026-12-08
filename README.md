@@ -35,7 +35,7 @@ Delivering a colored Onion releases three starters of that color, with overflow 
 
 After a Pikmin dies, the Onion checks whether an unlocked color has no Pikmin in the field or storage and produces one rescue Pikmin if needed. At the field cap, that Pikmin goes into storage. Workers still count as alive. Running out of time or losing Olimar still ends the day.
 
-Also includes a squad charge command and bonus enemy damage for red Pikmin. Mouse aiming is enabled by default and can be changed in the pause menu's controls panel. In that mode, the mouse steers the reticle; hold the middle mouse button or left Alt to rotate the camera. Turning mouse aiming off lets movement steer the reticle too.
+Also includes a squad charge command and bonus enemy damage for red Pikmin. With an empty squad, the throw button punches one nearby enemy for 2 damage. Mouse aiming is enabled by default and can be changed in the pause menu's controls panel. In that mode, the mouse steers the reticle; hold the middle mouse button or left Alt to rotate the camera. Turning mouse aiming off lets movement steer the reticle too.
 
 ### Controls
 

@@ -1,0 +1,41 @@
+[gd_resource type="AnimationNodeBlendTree" format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cc6qw"]
+animation = &"Whistle"
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_43423"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_yax1o"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4vj3f"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_i6ugd"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_1uc1c"]
+filter_enabled = true
+filters = ["olimar/Skeleton3D:antenna", "olimar/Skeleton3D:body", "olimar/Skeleton3D:head", "olimar/Skeleton3D:left_arm", "olimar/Skeleton3D:right_arm"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1dgjl"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_6m3p5"]
+
+[resource]
+nodes/Idle/node = SubResource("AnimationNodeAnimation_4vj3f")
+nodes/Idle/position = Vector2(-600, 0)
+nodes/Walk/node = SubResource("AnimationNodeAnimation_1dgjl")
+nodes/Walk/position = Vector2(-600, 180)
+nodes/Action/node = SubResource("AnimationNodeAnimation_cc6qw")
+nodes/Action/position = Vector2(-600, 400)
+nodes/WalkSpeed/node = SubResource("AnimationNodeTimeScale_6m3p5")
+nodes/WalkSpeed/position = Vector2(-380, 180)
+nodes/Movement/node = SubResource("AnimationNodeBlend2_i6ugd")
+nodes/Movement/position = Vector2(-100, 80)
+nodes/ActionSeek/node = SubResource("AnimationNodeTimeSeek_43423")
+nodes/ActionSeek/position = Vector2(-380, 400)
+nodes/ActionSpeed/node = SubResource("AnimationNodeTimeScale_yax1o")
+nodes/ActionSpeed/position = Vector2(-100, 400)
+nodes/UpperBody/node = SubResource("AnimationNodeBlend2_1uc1c")
+nodes/UpperBody/position = Vector2(160, 140)
+node_connections = [&"output", 0, &"UpperBody", &"WalkSpeed", 0, &"Walk", &"Movement", 0, &"Idle", &"Movement", 1, &"WalkSpeed", &"ActionSeek", 0, &"Action", &"ActionSpeed", 0, &"ActionSeek", &"UpperBody", 0, &"Movement", &"UpperBody", 1, &"ActionSpeed"]

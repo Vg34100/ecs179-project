@@ -32,5 +32,5 @@ func set_controller_mode(value: bool) -> void:
 
 func controls_text() -> String:
 	if using_controller:
-		return "Move + aim: left stick\nCamera: right stick | Look ahead: ZL\nThrow / confirm: A | Whistle / back: B\nJump: X | Rush: Y | Disband: hold Y\nSwitch Pikmin: L / R\nOnion: D-pad Up | Pause: +"
-	return "Move: WASD | Aim: mouse\nCamera: middle mouse / Alt + mouse\nLook ahead: Tab | Jump: Space\nThrow: left click | Whistle: right click / Q\nRush: R | Disband: E\nSwitch Pikmin: Z / C\nOnion: F | Pause: Esc"
+		return "Move + aim: left stick\nCamera: right stick | Look ahead: ZL\nThrow / punch / confirm: A | Whistle / back: B\nJump: X | Rush: Y | Disband: hold Y\nSwitch Pikmin: L / R\nOnion: D-pad Up | Pause: +"
+	return "Move: WASD | Aim: mouse\nCamera: middle mouse / Alt + mouse\nLook ahead: Tab | Jump: Space\nThrow / punch: left click | Whistle: right click / Q\nRush: R | Disband: E\nSwitch Pikmin: Z / C\nOnion: F | Pause: Esc"

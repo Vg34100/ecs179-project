@@ -7,7 +7,9 @@
 [ext_resource type="Script" uid="uid://3isi8oh6e653" path="res://scripts/audio/player_audio.gd" id="5_audio"]
 [ext_resource type="AudioStream" uid="uid://5gaji0umiu3e" path="res://assets/audio/background.ogg" id="6_bgm"]
 
+[ext_resource type="Script" path="res://scripts/player/player_actions.gd" id="actions"]
 
+[ext_resource type="AnimationNodeBlendTree" path="res://scenes/player_animations.tres" id="animation_graph"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_player"]
 radius = 0.3
@@ -99,3 +101,16 @@ script = ExtResource("5_audio")
 stream = ExtResource("6_bgm")
 volume_db = -15.0
 autoplay = true
+
+[node name="Actions" type="Node" parent="."]
+script = ExtResource("actions")
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../Olimar")
+anim_player = NodePath("../Olimar/AnimationPlayer")
+tree_root = ExtResource("animation_graph")
+parameters/WalkSpeed/scale = 4.0
+parameters/Movement/blend_amount = 0.0
+parameters/UpperBody/blend_amount = 0.0
+parameters/ActionSeek/seek_request = -1.0
+parameters/ActionSpeed/scale = 1.0

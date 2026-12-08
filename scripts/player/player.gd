@@ -25,7 +25,6 @@ signal died
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	animation_player.play("Idle")
 	var music := get_node_or_null("BackgroundMusic") as AudioStreamPlayer
 	if music != null and music.stream is AudioStreamOggVorbis:
 		var track := music.stream as AudioStreamOggVorbis
@@ -78,9 +77,7 @@ func _physics_process(delta: float) -> void:
 		olimar.rotation.y = lerp_angle(olimar.rotation.y, atan2(-direction.x, -direction.z), minf(rotation_speed * delta, 1.0))
 
 	var horizontal_velocity := Vector2(get_real_velocity().x, get_real_velocity().z)
-	var animation := "Walk" if horizontal_velocity.length() > 0.01 else "Idle"
-	if animation_player.current_animation != animation:
-		animation_player.play(animation, 0.15, 4.0 if animation == "Walk" else 1.0)
+	$Actions.update_movement(horizontal_velocity.length(), delta)
 
 	# Aim first so both actions use the circle shown in this frame.
 	aim.update_aim(direction, delta)
@@ -130,6 +127,7 @@ func get_hit(source: Vector3) -> void:
 	knockback = direction.normalized() * 7.0
 	knockback_time = 0.25
 	health -= 1
+	$Actions.play_command("Hurt", 0.4)
 	if health <= 0:
 		died.emit()
 

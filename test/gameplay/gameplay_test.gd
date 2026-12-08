@@ -266,3 +266,85 @@ func _make_treasure() -> Carryable:
 func _assign_carrier(pikmin: Pikmin, item: Carryable, slot: int) -> void:
 	pikmin.global_position = item.get_slot_position(slot)
 	pikmin.carrying.find_work()
+
+
+func test_throw_pose_does_not_delay_launch_and_whistle_returns_to_idle() -> void:
+	var chosen := member()
+	squad.add_to_squad(chosen)
+	squad.throw_selected()
+	assert_int(chosen.state).is_equal(Pikmin.State.THROWN)
+	assert_str(player.get_node("Actions").action).is_equal("Throw")
+	player.get_node("Actions").update_movement(2.0, 0.01)
+	assert_str(player.get_node("Actions").action).is_equal("Throw")
+	player.get_node("Actions").update_movement(2.0, 0.35)
+	assert_float(player.get_node("AnimationTree").get("parameters/Movement/blend_amount")).is_equal(1.0)
+	Input.action_press("whistle")
+	player.get_node("Actions").update_movement(0.0, 0.02)
+	assert_str(player.get_node("Actions").action).is_equal("Whistle")
+	Input.action_release("whistle")
+	player.get_node("Actions").update_movement(0.0, 0.02)
+	assert_str(player.get_node("Actions").action).is_empty()
+
+
+func test_dismiss_charge_and_hurt_use_their_poses() -> void:
+	var chosen := member()
+	squad.add_to_squad(chosen)
+	squad.dismiss_squad()
+	assert_str(player.get_node("Actions").action).is_equal("Dismiss")
+	squad.add_to_squad(chosen)
+	squad.charge()
+	assert_str(player.get_node("Actions").action).is_equal("Charge")
+	player.get_hit(player.global_position + Vector3.RIGHT)
+	assert_str(player.get_node("Actions").action).is_equal("Hurt")
+	player.get_node("Actions").update_movement(3.0, 0.01)
+	assert_str(player.get_node("Actions").action).is_equal("Hurt")
+
+
+func test_empty_squad_punch_hits_one_enemy_in_front_and_has_a_cooldown() -> void:
+	var front := _make_enemy()
+	var behind := _make_enemy()
+	front.global_position = player.global_position + Vector3(0, 0, -0.8)
+	behind.global_position = player.global_position + Vector3(0, 0, 0.6)
+	player.olimar.rotation.y = 0.0
+	squad.throw_selected()
+	assert_str(player.get_node("Actions").action).is_equal("Punch")
+	assert_int(front.health).is_equal(front.max_health - 2)
+	assert_int(behind.health).is_equal(behind.max_health)
+	squad.throw_selected()
+	assert_int(front.health).is_equal(front.max_health - 2)
+	player.get_node("Actions").update_movement(0.0, 0.5)
+	squad.throw_selected()
+	assert_int(front.health).is_equal(front.max_health - 4)
+
+
+func test_whistle_keeps_feet_walking_and_upper_body_uses_whistle_pose() -> void:
+	var tree: AnimationTree = player.get_node("AnimationTree")
+	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	var actions := player.get_node("Actions")
+	var skeleton: Skeleton3D = player.get_node("Olimar/olimar/Skeleton3D")
+	var foot := skeleton.find_bone("left_foot")
+	var arm := skeleton.find_bone("right_arm")
+	actions.update_movement(3.0, 0.2)
+	tree.advance(0.04)
+	var before := skeleton.get_bone_pose_rotation(foot)
+	Input.action_press("whistle")
+	actions.update_movement(3.0, 0.2)
+	tree.advance(0.04)
+	var after := skeleton.get_bone_pose_rotation(foot)
+	assert_bool(before.is_equal_approx(after)).is_false()
+	assert_str(actions.action).is_equal("Whistle")
+	# Compare the actual pose against the source clips, not just animation names.
+	var walk: Animation = player.animation_player.get_animation("Walk")
+	var whistle: Animation = player.animation_player.get_animation("Whistle")
+	var walk_foot_track: int = walk.find_track(NodePath("olimar/Skeleton3D:left_foot"), Animation.TYPE_ROTATION_3D)
+	var whistle_arm_track: int = whistle.find_track(NodePath("olimar/Skeleton3D:right_arm"), Animation.TYPE_ROTATION_3D)
+	# A newly activated clip starts at zero; the next step advances the walk by 4x.
+	var foot_pose: Quaternion = walk.rotation_track_interpolate(walk_foot_track, 0.16)
+	var arm_pose: Quaternion = whistle.rotation_track_interpolate(whistle_arm_track, 0.0)
+	assert_bool(skeleton.get_bone_pose_rotation(foot).is_equal_approx(foot_pose)).is_true()
+	assert_bool(skeleton.get_bone_pose_rotation(arm).is_equal_approx(arm_pose)).is_true()
+	Input.action_release("whistle")
+	actions.update_movement(0.0, 0.2)
+	tree.advance(0.04)
+	assert_float(tree.get("parameters/UpperBody/blend_amount")).is_equal(0.0)
+	assert_float(tree.get("parameters/Movement/blend_amount")).is_equal(0.0)

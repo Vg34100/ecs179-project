@@ -57,6 +57,7 @@ func remove_from_squad(pikmin: Pikmin) -> void:
 func dismiss_squad() -> void:
 	if not squad.is_empty():
 		GameAudio.play_at(&"dismiss", player.global_position)
+		player.get_node("Actions").play_command("Dismiss", 0.45)
 	for pikmin in squad:
 		if is_instance_valid(pikmin):
 			pikmin.stop_following()
@@ -102,11 +103,15 @@ func update_whistle(delta: float) -> void:
 
 
 func throw_selected() -> void:
+	if squad.is_empty():
+		player.get_node("Actions").punch()
+		return
 	refresh_selection()
 	var pikmin := get_selected_pikmin()
 	if pikmin == null:
 		return
 	GameAudio.play_at(&"throw", player.global_position)
+	player.get_node("Actions").play_command("Throw", 0.3)
 	remove_from_squad(pikmin)
 	var direction := aim.aim_target - player.global_position
 	olimar.rotation.y = atan2(-direction.x, -direction.z)
@@ -191,6 +196,7 @@ func charge() -> void:
 	if squad.is_empty():
 		return
 	GameAudio.play_at(&"whistle", player.global_position)
+	player.get_node("Actions").play_command("Charge", 0.45)
 	for pikmin in squad:
 		if is_instance_valid(pikmin):
 			pikmin.charge_to(aim.aim_target)
