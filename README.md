@@ -14,7 +14,7 @@ This is our ECS 179 final project. You control Olimar and decide where to send y
 | Gameplay demonstration | [Watch the 32 second recording](.github/videos/gameplay-demo.mp4), captured in Godot with scripted controls |
 | Trailer | [Watch link](https://drive.google.com/file/d/12GxW-who6Igu_RKk9ev8HHVlLap3MrOt/view?usp=sharing)|
 | Original trailer file | [] class Drive upload link |
-| Press kit | [] |
+| Press kit | [Not Pikmin press kit](https://sites.google.com/ucdavis.edu/not-pikmin-press-kit/home) |
 | Initial plan | [] team's completed plan |
 | Progress reports | [] |
 | Festival slides | [] link to our slides |
