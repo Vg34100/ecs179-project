@@ -172,21 +172,42 @@ The [gameplay recording](.github/videos/gameplay-demo.mp4) shows a delivery bein
 ---
 ## Jocelyn Vu — jocelynvu
 
-### Main role: []
+### Main role: User Interface and Input
 
-[]
+My contribution covers the menus and on-screen information the player sees from the title screen to the end of Day 3: the HUD, pause menu, controls screen, Onion menu redesign, and title screen. My goal was to make the game feel responsive and easy to read: the player should always know what's happening and see the game react to what they do. 
 
-### Subrole: []
+- **HUD:** day timer with progress bar, squad count and field count, selected Pikmin type, treasure counter, and a pause hint. In the last 30 seconds of the day, the timer turns red and flashes. When the squad changes, the number pops, and a "+N Pikmin!" message floats up when new Pikmin are made. The health bar shakes when Olimar is hit and flashes when health is low. 
+- **Pause menu:** Resume, Restart, Controls, Main Menu, and Quit. It keeps running while the rest of the game is paused, and it opens with Escape or controller's + button.
+- **Onion menu redesign:** I replaced the first functional layout with three color cards that show stored counts, fade out locked colors, add an On Field bar, and center the open and close hint. 
+- **End of day screen:** shows whether the day was finished, time ran out, or the captain went down, with Next Day / Play Again and Main Menu buttons. Day 3 shows "Expedition Complete!"
+- **Title screen:** created a 2D background (sky, sun, moving clouds, hills, trees, dirt, grass, flowers) behind a 3D scene with the Onion, ship, a rubber duck, and a Dwarf Bulborb on the hill. Pikmin run in from both sides at different times, gather in the middle, and celebrate, then wander around. Smaller clouds move slower so they look farther away. A Levels menu lets players start any day directly, and Esc or B goes back.
+- **Visual style:** I picked the fonts (DynaPuff for titles and Balsamiq Sans for everything else) and gave every panel and button the same rounded corner style, with hover, pressed, and focus styles, so mouse, keyboard, and controller players can see what is selected. 
 
-[]
+The main implementation is in the [HUD](https://github.com/Vg34100/ecs179-project/blob/main/scripts/ui/hud.gd), [pause menu](https://github.com/Vg34100/ecs179-project/blob/main/scripts/ui/pause_menu.gd), [Onion menu](https://github.com/Vg34100/ecs179-project/blob/main/scripts/ui/onion_menu.gd), and [title screen](https://github.com/Vg34100/ecs179-project/blob/main/scripts/ui/title_screen.gd).
+
+Evidence: [HUD](https://github.com/Vg34100/ecs179-project/commit/1604d1c6826218e62c3cc541a4e7b4f2f74c6c1c), [pause menu](https://github.com/Vg34100/ecs179-project/commit/34cec26f6ff55d4a1b7bf66328d7008f1ce406b3), [controls screen](https://github.com/Vg34100/ecs179-project/commit/43169cdc491f83fa5ea0451c351a271afb4310aa), [end of day screen](https://github.com/Vg34100/ecs179-project/commit/e7b266c058621a82d7f459ad23e75cb2c8c29545), [win screen](https://github.com/Vg34100/ecs179-project/commit/586c103658c53909e6fe53fdccc935da143a020c), [flashing timer](https://github.com/Vg34100/ecs179-project/commit/da587ec778f21a07a8e8586533542533c98d4324), [treasure counter](https://github.com/Vg34100/ecs179-project/commit/cb0fe89ab10034a692ff063e772a1c3694c1c47d), [health bar and hit juice](https://github.com/Vg34100/ecs179-project/commit/fe46e62b51b9da2829b657d27a83f83305b766b5), [squad pop and Pikmin popup](https://github.com/Vg34100/ecs179-project/commit/d2dfbba4ef5659674a96434e1df764acfac44625), [Onion menu redesign](https://github.com/Vg34100/ecs179-project/commit/6bb2f8971f8f2be1e9bb81d2afcda3cb47ea5cb2), [fonts](https://github.com/Vg34100/ecs179-project/commit/fe0994eec75f16990f0aaaf1249a3f5cde03e304), [title screen redesign](https://github.com/Vg34100/ecs179-project/commit/2e29b4bd39241851a15c716acd96e3245f1b1662), [finished title screen](https://github.com/Vg34100/ecs179-project/commit/9797425f960d5089d496ed5b4f63dd21a7dcbb17), [level select](https://github.com/Vg34100/ecs179-project/commit/3b8036d9ca60b159fed34ccf1e20c315fa73cc0e).
+
+### Subrole: Press Kit and Trailer
+
+I made a 56-second trailer with a structure like a captioned game trailer. It opens on the title screen with a short story intro, shows one gameplay shot per core mechanic with a caption (Lead Your Squad, Fight Back, Grow Your Army, Every Color Has a Job, Bring the Treasure Home, Just Don't Let the Sun Go Down), and ends with the title. I recorded the clips in Godot and edited them in CapCut. The captions use the game's font and the title's outline style so they match the game.
+
+I also made a press kit website using Google Sites. It has the title header, the trailer, features, screenshots, factsheet, the story, controls, credits, system requirements, and a footer saying it is not affiliated with Nintendo. I kept the style consistent with the game by using the same green color and fonts, and the same control names as the in game controls screen. 
+
+Evidence: [trailer](https://drive.google.com/file/d/12GxW-who6Igu_RKk9ev8HHVlLap3MrOt/view?usp=sharing), [original trailer file](https://drive.google.com/file/d/1QiszHyTyHBkACLXxyJrffklbaZqGmSf7/view?usp=drive_link), and [press kit](https://sites.google.com/ucdavis.edu/not-pikmin-press-kit/home).
 
 ### Contributions outside these roles
 
-[]
+- **Day 3 difficulty:** Day 3 felt too easy when I played it, so I made the player start with only red Pikmin. Players have to find the yellow and blue Onions to unlock those colors. I also added water geysers around the yellow Onion and fire geysers on the ramp, so players need the right color to go through. I added three new treasures, and one of them sits on top of a hill guarded by fire geysers. At the end there's a gauntlet with an electric gate, a row of fire geysers, a row of water geysers, and a heavy final treasure guarded by a Bulborb. I also added more enemies throughout the map and a dirt wall blocking the tunnel. [See Harder Day 3](https://github.com/Vg34100/ecs179-.project/commit/b1dd6972c9d4fcee2022367db180a7066185893a)
+- **Level fixes:** While playtesting, I found that the player could jump over the world 2 border walls, so I [raised their collision height](https://github.com/Vg34100/ecs179-project/commit/749efaadc3f0060cf9678f7ce200409d45788677). I also fixed a warning on the tunnel dirt wall by [resizing its collision shape](https://github.com/Vg34100/ecs179-project/commit/4bb303ff7fda4132d10a75bb9f9046d55f335512) instead of stretching the whole wall. 
+- **Missing UID file:** After pulling the pathfinding update, I noticed it was missing the `navigation.gd.uid`, so Godot made a different one on each person's computer. Since it was Johnny's script, I opened [PR #3](https://github.com/Vg34100/ecs179-project/pull/3) instead of pushing to main, so he could check it first. He reviewed and merged it.
 
 ### Joint contributions
 
-[]
+My UI is built on top of systems my teammates made. The HUD shows Pablo's squad, Onion storage, and treasure systems, and my health bar uses Johnny's [captain health system](https://github.com/Vg34100/ecs179-project/commit/15b93fdb2afad3c62e59d19b34514c041e5fb985). My Onion menu redesign is based on Pablo's [original Onion menu](https://github.com/Vg34100/ecs179-project/commit/7147971a121042f42c37c592a41774ef2d125834) and storage logic, and I merged his [Onion PR #2](https://github.com/Vg34100/ecs179-project/pull/2). My end of the day screen uses his next level setting to move from one day to the next. 
+
+Teammates also added to the UI I built. Johnny added [mouse aiming](https://github.com/Vg34100/ecs179-project/commit/5d2901ca838caccfefa650b24c77b31201afe552) to the pause menu, and Pablo added [gameplay feedback](https://github.com/Vg34100/ecs179-project/commit/6eca186f0b2abf84e9afa56e209d08bbffd55642) and [controller and browser input](https://github.com/Vg34100/ecs179-project/commit/da7216f3101a3c64ebd55c2798dc32b9fcf41e80#diff-42f699c5e3406aedeea28688f204e6452571ea72cb2d56063fcf718b3390dcbe), including Pikmin portraits and controller hints in the HUD. Jasmine first added practice day buttons to the title screen. I later [removed them](https://github.com/Vg34100/ecs179-project/commit/0ab8bfe582d1553da05c6ee2a3739c3b53d4235f) to clean up the menu, then added a [Levels menu](https://github.com/Vg34100/ecs179-project/commit/3b8036d9ca60b159fed34ccf1e20c315fa73cc0e) so players can still start any day directly. Henry built the Day 3 layout and the [tunnel](https://github.com/Vg34100/ecs179-project/commit/033c1e95d65f827174066c253735ec86564e656e), and Jasmine built world 2. My work on those levels focused more on difficulty and fixes, not building the levels themselves. 
+
+The original systems and these additions remain my teammates' individual contributions. 
 
 ### Competency claims
 
