@@ -331,6 +331,8 @@ My individual contribution focused on movement and physics improvements, squad j
 
 I designed and built the game's third level, Day 3. The layout decision was based around the existing systems that were already built. From the logic to the (straight-line carrying, Olimar's 1.28 m jump, CharacterBody3D slope limits) so the level works with the team's code without changing it.
 
+I also added the tutorial world, a separate level that teaches new players the controls before Day 1.
+
 #### Day 3 level: (scenes/world_3.tscn)
 [World 3](https://github.com/Vg34100/ecs179-project/blob/main/scenes/world_3.tscn)
 
@@ -344,6 +346,25 @@ The map is 64 x 60, so it more than twice the area of Day 2 (40 x 36 m). It is s
 - **Hidden Bunker**: A bunnker in the top right corner with a electrical gate (only yellow Pikmins can destroy it) to protect the Gold Treasure
 
 Designing around straight-line carrying. Our carry code walks items in a straight line to the nearest Ship (treasure) or Onion (food), with no pathfinding. A treasure placed behind a wall would be stuck forever. I placed every treasure and food item so that its straight line home runs through one of the three crossings: the item, the center of its crossing and its drop-off point are all on one line.
+
+#### Tutorial world (scenes/tutorial.tscn)
+[Tutorial](scenes/tutorial.tscn) | [Lesson script](scripts/world/tutorial.gd) | [Lesson box](scripts/ui/tutorial_panel.gd)
+ 
+When we playtested the three levels, people didn't know how to use the controls or what they were supposed to do. I decided to fix this with a new world that players go through before Day 1. It has 17 short lessons, and each one has to be done before the next one starts.
+ 
+| Area | What it teaches |
+| --- | --- |
+| Start | Run, turn the camera, look ahead |
+| Logs | Jump, punch |
+| Pikmin camp | Whistle, aim and throw, disband, call everyone back, rush a dirt wall |
+| Home base | Attack a Dwarf Bulborb, carry food to the Onion, use the Onion menu, switch colors, open the electric gate |
+| Treasure room | Defeat the guard and carry the rubber duck to the Ship |
+ 
+- **One thing at a time:** a box at the top says what to do and which keys to press. It switches between keyboard and controller buttons. Most lessons also have an arrow pointing to the goal.
+- **The map controls the order:** wooden gates, logs, a dirt wall and an electric gate separate the areas, so players can't skip ahead before learning the control they need.
+- **Players can't fail:** there is no timer, Olimar's health refills, and the Onion replaces Pikmin if too many die. If the squad is empty during a lesson that needs Pikmin, the box reminds the player to whistle.
+- **Getting there:** Start asks "First time playing?" so new players get the tutorial and everyone else can go straight to Day 1. It is also in the Levels menu, and can be skipped from the pause menu.
+ 
 
 #### Hill system (scripts/world/hill.gd, scenes/hill.tscn)
 
@@ -370,6 +391,7 @@ A passage through rock with two walls and a roof, sized from the Inspector (leng
 - I made sure all the treasures can get back to the Ship. To ensure that they don't get stuck and the game will not be complete.
 - I made sure all the foods can get back to the Onion so that they can duplicate so that the other features in the map can be completed as well
 - Made sure the levels were able to be completed
+- Playtesting showed that new players didn't understand the controls or the goal, which led to the tutorial world.
 
 ### Contributions outside these roles
 
@@ -379,6 +401,7 @@ Level progression to Day 3 (scripts/ui/hud.gd, scenes/world.tscn, scenes/world_2
 
 - **Carrying system**: Day 3's layout depends on the team's carryable.gd, especially its straight-line movement to the nearest delivery point. The three new carryables are inherited scenes of the shared carryable.tscn. Worked with the team to ensure the pathfinding was correct and implemented the same as all the other levels. 
 - **HUD and day flow**: the hud.gd progression change sits inside the HUD's existing day-end logic and needed to fit with its newer Allow Day Advance setting.
+- **Tutorial:** it is built from the team's existing systems (squad, throwing, carrying, enemies, Onion menu, obstacles and HUD), so players practice with the same mechanics they use in the real levels. It also adds to Jocelyn's title screen, HUD and pause menu.
 
 ### Competency claim: Engine Use [Mastered]
 
@@ -440,8 +463,8 @@ I found bugs in play and in the editor. I made sure to fix issues that made the 
 I can work on a shared Godot project without interfering with my teammates' work, and leave my systems documented so others can build on them.
 
 #### Technical Approach
-- New work lives in new files (world_3.tscn, hill.gd, tunnel.gd, new carryable scenes), so it can't conflict with teammates' files. Godot .tscn files merge badly, so avoiding shared scenes matters.
-- Shared files I touched: hud.gd, title_screen.gd/.tscn, world.tscn, world_2.tscn, each with small, isolated changes.
+- New work lives in new files (world_3.tscn, hill.gd, tunnel.gd, new carryable scenes, and the tutorial's tutorial.tscn, tutorial.gd, tutorial_panel.tscn and tutorial_panel.gd), so it can't conflict with teammates' files. Godot .tscn files merge badly, so avoiding shared scenes matters.
+- Shared files I touched: hud.gd, title_screen.gd/.tscn, pause_menu.tscn, controller_menu_test.gd, world.tscn, world_2.tscn
 
 #### Development and Iteration
 - I am making sure each commit and merge has a description so that my teammates can understand what I am doing.
@@ -449,7 +472,7 @@ I can work on a shared Godot project without interfering with my teammates' work
 - Making sure all the commits and merges do not mess with my teams work beforehand. 
 
 Testing and Evaluation
-- After merging, all three levels load and chain together, and the title screen's Practice Day 3 button works.
+- After merging, all three levels load and chain together, and the title screen's Levels menu can open the tutorial and any day. Finishing the tutorial leads into Day 1.
 - Always updating and recloning the GIT to make sure the version I am updating is current
 - Always testing what my team is doing to make sure that it is correct.
 
@@ -469,6 +492,7 @@ I designed Day 3 around how the team's systems interact, so the level works with
 - Movement: Olimar's jump peaks at 1.28 m, so the 1.7 m ledge can't be jumped onto, and walls are 3–4 m so they can't be jumped over even from a hilltop.
 - Camera and aiming: the tunnel roof fades because the camera sits behind Olimar; the roof's collider spans 2.6–4.5 m because the aim ray starts 4 m above him.
 - Physics: a ramp starting exactly at floor level stopped carried treasure, so every hill sinks 0.3 m into the floor.
+- Tutorial: each lesson checks the real game systems to know when it's done. For example, the whistle lesson checks the squad size, the food lesson waits for a delivery to the Onion, and the treasure lesson listens for the Ship's treasure_collected signal.
 
 #### Development and Iteration
 - First layout had treasure placed by feel; it was redone so every item lines up with a crossing after realising carried items never route around obstacles.
@@ -494,7 +518,7 @@ Changed the color to look like a late afternoon (warmer light, darker grass) so 
 #### Testing and Evaluation
 - Implementing like features from the first two days to make sure the player knows what they are doing
 - Adding harder obstacles to overcome
-- Players can solve the puzzles without instructions
+- Playtesting showed that Days 1 to 3 didn't explain enough to new players. The tutorial now teaches dirt walls, electric gates and carrying before players need them in Day 3.
 
 #### My Contribution
 The design context and choices of Day 3 are all mine. Making sure the level is more difficult and making the game longer and a challenging twist to it. 
@@ -508,6 +532,7 @@ Day 3's layout strengthens the game's core loop and adds smaller loops around ea
 - Core loop: explore → gather the squad → clear enemies → carry home → food becomes more Pikmin.
 - Growth first: food lies on routes to the Onion. No yellow or blue food to start with. Players need to find the onion on the map in order to gain a yellow or blue food to unlock other treasures
 - Crossing loop: choose a crossing, clear its guard, escort the carriers through, return.
+- Tutorial loop: the tutorial walks players through the core loop once in a safe place: whistle, throw, defeat an enemy, carry food home, get more Pikmin, open a path, and bring back treasure.
 
 #### Testing and Evaluation
 - Natural play loop is to collect food and then grow your squad and then be able to destroy the obstacles in order to retrieve the treasures back to the ship.
@@ -529,10 +554,11 @@ Each round: play or render the level, note what's wrong, change the design or th
 - Duplication: building the walls exposed the Ctrl+D bug, which changed the Hill script.
 - Color: the first renders looked washed out with bright orange slopes, so the colours were toned down.
 - Older levels: testing Day 3's walls led to checking Days 1 and 2, which found extra bugs
+- Tutorial: playtesters were confused about the controls and the goal, so instead of only changing the levels, the tutorial world was added before Day 1.
 
 #### Testing and Evaluation
 - Each change was checked by replaying the same case.
-- Next iteration: pathfinding for carried enemy corpses, and playtests with other people to tune the timer.
+- Next iteration: pathfinding for carried enemy corpses, and more playtests with other people to tune the timer and see if the tutorial fixed the confusion.
 
 #### My Contribution
 
