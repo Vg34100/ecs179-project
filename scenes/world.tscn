@@ -18,6 +18,9 @@
 [ext_resource type="Script" uid="uid://drxdq3a0g53bd" path="res://scripts/narrative/dialogue_ui.gd" id="16_lakw3"]
 [ext_resource type="Resource" uid="uid://b7bwl6c8es0yt" path="res://assets/narrative_resources/test_sequence.tres" id="16_pm21f"]
 [ext_resource type="PackedScene" uid="uid://dxdr2tuc0k1a1" path="res://scenes/dialogue_box.tscn" id="17_7t5mc"]
+[ext_resource type="Script" uid="uid://bkinsmetpv6g3" path="res://scripts/narrative/level_start_trigger.gd" id="19_7iits"]
+[ext_resource type="Script" uid="uid://cwykvxo6kh13v" path="res://scripts/narrative/dialogue_line.gd" id="20_oo54l"]
+[ext_resource type="Script" uid="uid://cw55hdoskc053" path="res://scripts/narrative/narrative_sequence.gd" id="21_kpybi"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -44,6 +47,23 @@ size = Vector2(28, 24)
 
 [sub_resource type="BoxShape3D" id="Shape_ground"]
 size = Vector3(28, 0.1, 24)
+
+[sub_resource type="Resource" id="Resource_sto6j"]
+script = ExtResource("20_oo54l")
+character_name = "Olimar"
+dialogue_text = "This is the text that shows up when you start level 1."
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_1qocc"]
+script = ExtResource("20_oo54l")
+character_name = "Olimar"
+dialogue_text = "It has multiple lines"
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_hsd6q"]
+script = ExtResource("21_kpybi")
+dialogue_lines = Array[ExtResource("20_oo54l")]([SubResource("Resource_sto6j"), SubResource("Resource_1qocc")])
+metadata/_custom_type_script = "uid://cw55hdoskc053"
 
 [node name="World" type="Node3D" unique_id=753570163]
 
@@ -186,3 +206,7 @@ test_sequence = ExtResource("16_pm21f")
 script = ExtResource("16_lakw3")
 
 [node name="DialogueBox" parent="NarrativeManager/DialogueUI" unique_id=1867371682 instance=ExtResource("17_7t5mc")]
+
+[node name="LevelStartTrigger" type="Node" parent="." unique_id=552424276]
+script = ExtResource("19_7iits")
+sequence = SubResource("Resource_hsd6q")
