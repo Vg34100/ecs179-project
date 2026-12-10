@@ -463,7 +463,7 @@ Testing and Evaluation
 I designed Day 3 around how the team's systems interact, so the level works with their code without changing it.
 
 #### Technical Approach
-- Carrying: items walk in a straight line to the nearest Ship (treasure) or Onion (food) with no pathfinding. Each item sits on the line from its drop-off point through the middle of one crossing. 
+- Carrying: Carrying originally used straight line, but now it uses the navigation mesh, so treasure can also path around walls
 - Movement: Olimar's jump peaks at 1.28 m, so the 1.7 m ledge can't be jumped onto, and walls are 3–4 m so they can't be jumped over even from a hilltop.
 - Camera and aiming: the tunnel roof fades because the camera sits behind Olimar; the roof's collider spans 2.6–4.5 m because the aim ray starts 4 m above him.
 - Physics: a ramp starting exactly at floor level stopped carried treasure, so every hill sinks 0.3 m into the floor.
