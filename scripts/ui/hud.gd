@@ -49,6 +49,8 @@ var popup_tween: Tween
 @onready var health_panel: Control = $HealthPanel
 @onready var pikmin_popup: Label = %PikminPopup
 
+@onready var pause_menu = get_parent().get_node("PauseMenu")
+
 
 func _ready() -> void:
 	time_left = day_length
@@ -161,6 +163,10 @@ func on_captain_died() -> void:
 func end_day(won: bool = false) -> void:
 	if day_over:
 		return
+		
+	#Disable pausing during end of day screen	
+	pause_menu.pause_enabled = false	
+		
 	day_over = true
 	advance_to_next_day = won and next_level != "" and allow_day_advance
 	play_again_button.text = "Next Day" if advance_to_next_day else "Play Again"
@@ -182,8 +188,11 @@ func end_day(won: bool = false) -> void:
 func play_again() -> void:
 	get_tree().paused = false
 	if advance_to_next_day:
+		
+		pause_menu.pause_enabled = true
 		get_tree().change_scene_to_file(next_level)
 	else:
+		pause_menu.pause_enabled = true
 		get_tree().reload_current_scene()
 
 

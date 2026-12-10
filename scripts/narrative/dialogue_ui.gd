@@ -6,6 +6,7 @@ extends CanvasLayer
 @onready var dialogue_text: Label = $DialogueBox/VBoxContainer/Text
 @onready var continue_prompt: Label = $DialogueBox/VBoxContainer/ContinuePrompt
 
+
 var typing: bool = false
 var character_acc: float = 0.0
 
@@ -14,7 +15,10 @@ func _ready() -> void:
 	hide()
 
 func _process(delta: float) -> void:
-	if not typing or get_tree().paused:
+	if not typing:
+		return
+		
+	if get_parent().is_pause_menu_open():
 		return
 		
 	character_acc += delta * characters_per_sec
