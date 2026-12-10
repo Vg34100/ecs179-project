@@ -332,6 +332,8 @@ My individual contribution focused on movement and physics improvements, squad j
 I designed and built the game's third level, Day 3. The layout decision was based around the existing systems that were already built. From the logic to the (straight-line carrying, Olimar's 1.28 m jump, CharacterBody3D slope limits) so the level works with the team's code without changing it.
 
 #### Day 3 level: (scenes/world_3.tscn)
+[World 3](https://github.com/Vg34100/ecs179-project/blob/main/scenes/world_3.tscn)
+
 The map is 64 x 60, so it more than twice the area of Day 2 (40 x 36 m). It is split by a 4.5 m rock ridge running east to west across the middle. Base camp (Ship, Onion, starting squad) sits in the south; most treasure sits north of the ridge, so every trip to get across the ridge is a challenge. 
 
 - **Three ways across the ridge, each with a different feel:**
@@ -417,9 +419,9 @@ My approach was to attack the levels' edges: jump at every wall, carry every tre
 1. Day 1: Players could walk off the map with no boundaries walls
    - Fix: Added Boundary Walls
 2. Treasures were being stuck behind walls and could not reach the ship
-  - Relocated the treasures in different places so that our pathfinding method worked. 
+   - Relocated the treasures in different places so that our pathfinding method worked. 
 3. When duplicating the walls, it created a T shape and did not implement correctly
-- Fixed the code and added rebuild() code so that it was deleting the copied Generated* children first
+   - Fixed the code and added rebuild() code so that it was deleting the copied Generated* children first
 
 #### Developed and Iteration
 - **Bug 3** showed up while building Day 3's walls: duplicated walls turned into a T and then a plus shape. Checking which wall was selected showed the extra bar was 64 m long, WallNorth's size, which pointed to the copy carrying the original's shape.
