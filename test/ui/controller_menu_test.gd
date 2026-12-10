@@ -9,8 +9,25 @@ func test_controller_a_starts_the_game() -> void:
 	var title := get_tree().current_scene
 	title.get_node("%StartButton").grab_focus()
 	await _confirm_with_a()
+	assert_bool(title.get_node("%StartChoice").visible).is_true()
+	title.get_node("%SkipTutorialButton").grab_focus()
+	await _confirm_with_a()
 	use_world(get_tree().current_scene)
 	assert_str(world.scene_file_path).is_equal("res://scenes/world.tscn")
+
+
+func test_controller_a_starts_the_tutorial() -> void:
+	world.queue_free()
+	await frames(2)
+	get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
+	await frames(5)
+	var title := get_tree().current_scene
+	title.get_node("%StartButton").grab_focus()
+	await _confirm_with_a()
+	# the tutorial is the default answer, so A twice is enough.
+	await _confirm_with_a()
+	use_world(get_tree().current_scene)
+	assert_str(world.scene_file_path).is_equal("res://scenes/tutorial.tscn")
 
 
 func test_controller_a_advances_to_next_day() -> void:

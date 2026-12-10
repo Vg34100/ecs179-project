@@ -1633,6 +1633,16 @@ visible = false
 layout_mode = 2
 theme_override_constants/separation = 16
 
+[node name="TutorialLevelButton" type="Button" parent="CenterContainer/VBoxContainer/LevelButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgrm8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc4i4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
+text = "Tutorial"
+
 [node name="Day1Button" type="Button" parent="CenterContainer/VBoxContainer/LevelButtons" unique_id=616108806]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 34)
@@ -1664,6 +1674,51 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
 text = "Day 3"
 
 [node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer/LevelButtons" unique_id=1984248184]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgrm8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc4i4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
+text = "Back"
+
+[node name="StartChoice" type="VBoxContainer" parent="CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Question" type="Label" parent="CenterContainer/VBoxContainer/StartChoice"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0.29803923, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_sa3yf")
+theme_override_font_sizes/font_size = 28
+text = "First time playing?"
+horizontal_alignment = 1
+
+[node name="TutorialButton" type="Button" parent="CenterContainer/VBoxContainer/StartChoice"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgrm8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc4i4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
+text = "Yes, teach me how to play"
+
+[node name="SkipTutorialButton" type="Button" parent="CenterContainer/VBoxContainer/StartChoice"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgrm8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc4i4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e54dn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3yumr")
+text = "No, go to Day 1"
+
+[node name="StartBackButton" type="Button" parent="CenterContainer/VBoxContainer/StartChoice"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 34)
 layout_mode = 2

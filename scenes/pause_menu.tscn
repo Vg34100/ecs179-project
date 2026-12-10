@@ -111,6 +111,16 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_oo0fn")
 theme_override_styles/focus = SubResource("StyleBoxFlat_6fi6k")
 text = "Restart"
 
+[node name="SkipButton" type="Button" parent="CenterContainer/MainPanel/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahhtf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5ysmq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oo0fn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_6fi6k")
+text = "Skip Tutorial"
+
 [node name="ControlsButton" type="Button" parent="CenterContainer/MainPanel/VBoxContainer" unique_id=222572517]
 unique_name_in_owner = true
 layout_mode = 2

@@ -7,6 +7,7 @@ extends CanvasLayer
 @export var day_length: float = 300.0 # seconds in one day.
 @export var warning_time: float = 30.0 # seconds left when timer starts flashing. 
 @export_file("*.tscn") var next_level: String = "" # level to load after winning this one. leave empty on the last day.
+@export var is_tutorial: bool = false # no timer, and the lessons decide when it ends.
 @export var low_health: int = 2 # health left when the bar starts flashing. 
 
 const WARNING_COLOR = Color("ff4d4dff")
@@ -58,6 +59,7 @@ func _ready() -> void:
 	time_left = day_length
 	$DayPanel/VBoxContainer/HBoxContainer/Label.text = "DAY %d" % day_number
 	day_bar.max_value = day_length
+	$DayPanel.visible = not is_tutorial
 	var player := get_tree().get_first_node_in_group("player")
 	if player:
 		captain = player
@@ -88,7 +90,8 @@ func update_control_hints() -> void:
 func _process(delta: float) -> void:
 	if day_over:
 		return
-	update_timer(delta)
+	if not is_tutorial:
+		update_timer(delta)
 	update_squad_info()
 	update_health()
 
@@ -192,10 +195,19 @@ func end_day(won: bool = false) -> void:
 	else:
 		day_end_title.text = "Day Over!"
 		day_end_summary.text = "Treasure: %d / %d\nPikmin: %d" % [treasure_count, treasure_total, total]
+	if won and is_tutorial:
+		show_tutorial_summary()
 	day_end_screen.show()
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	play_again_button.grab_focus()
+
+
+func show_tutorial_summary() -> void:
+	day_end_title.text = "Tutorial Complete!"
+	day_end_summary.text = "In a real day, bring every treasure to your ship\nbefore the timer at the top runs out.\n\nBig Bulborbs: throw Pikmin onto their backs!\nForgot a button? Press pause, then Controls."
+	%PikminLost.get_parent().hide()
+	play_again_button.text = "Start Day 1"
 
 
 func play_again() -> void:
@@ -225,7 +237,7 @@ func on_treasure_collected() -> void:
 	treasure_label.scale = Vector2.ONE * 1.15
 	treasure_tween = create_tween()
 	treasure_tween.tween_property(treasure_label, "scale", Vector2.ONE, 0.25)
-	if treasure_count >= treasure_total:
+	if treasure_count >= treasure_total and not is_tutorial:
 		end_day(true)
 
 
