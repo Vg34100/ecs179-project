@@ -5,7 +5,7 @@ extends Node3D
 # enemies and carried treasure can all go through it. The roof fades out while
 # Olimar is inside so the camera can still see him and his squad.
 # Line the tunnel up with the path from a treasure to the ship, because carried
-# objects walk in a straight line to their delivery point.
+# Carried Objects follow the navigation mesh, so breake the NavigationRegion3D after moving a tunnel
 
 @export var length: float = 6.0:
 	set(value):
