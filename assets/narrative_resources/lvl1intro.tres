@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="NarrativeSequence" format=3 uid="uid://enh6vn1nutyx"]
+
+[ext_resource type="Script" uid="uid://cwykvxo6kh13v" path="res://scripts/narrative/dialogue_line.gd" id="1_ngw3q"]
+[ext_resource type="Script" uid="uid://cw55hdoskc053" path="res://scripts/narrative/narrative_sequence.gd" id="2_cldq7"]
+
+[sub_resource type="Resource" id="Resource_sto6j"]
+script = ExtResource("1_ngw3q")
+character_name = "Olimar"
+dialogue_text = "Log 4, Day 1 of contact with unidentified body of asteroids dubbed \"Final Destination.\""
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_1qocc"]
+script = ExtResource("1_ngw3q")
+character_name = "Olimar"
+dialogue_text = "My mission is to collect any lifeforms deemed safe enough to eat and any materials deemed good enough to sell. "
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_ctatt"]
+script = ExtResource("1_ngw3q")
+character_name = "Olimar"
+dialogue_text = "I can't believe we've fallen on such hard times..."
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_xgqkh"]
+script = ExtResource("1_ngw3q")
+character_name = "Olimar"
+dialogue_text = "But it seems like my natural charisma has won over some of the local fauna! It's my lucky day!"
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[resource]
+script = ExtResource("2_cldq7")
+dialogue_lines = Array[ExtResource("1_ngw3q")]([SubResource("Resource_sto6j"), SubResource("Resource_1qocc"), SubResource("Resource_ctatt"), SubResource("Resource_xgqkh")])
+metadata/_custom_type_script = "uid://cw55hdoskc053"

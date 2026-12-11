@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NarrativeSequence" format=3 uid="uid://b7bwl6c8es0yt"]
+
+[ext_resource type="Script" uid="uid://cwykvxo6kh13v" path="res://scripts/narrative/dialogue_line.gd" id="1_hqhet"]
+[ext_resource type="Script" uid="uid://cw55hdoskc053" path="res://scripts/narrative/narrative_sequence.gd" id="2_tmp6c"]
+
+[sub_resource type="Resource" id="Resource_oopsk"]
+script = ExtResource("1_hqhet")
+character_name = "Me"
+dialogue_text = "Testing 1 2 3 is this thing on"
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_a2cdk"]
+script = ExtResource("1_hqhet")
+character_name = "Me, again"
+dialogue_text = "Hooray its working"
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[resource]
+script = ExtResource("2_tmp6c")
+dialogue_lines = Array[ExtResource("1_hqhet")]([SubResource("Resource_oopsk"), SubResource("Resource_a2cdk")])
+metadata/_custom_type_script = "uid://cw55hdoskc053"

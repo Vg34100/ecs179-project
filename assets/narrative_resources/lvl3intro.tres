@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="NarrativeSequence" format=3 uid="uid://c3xhyp7ssm8ew"]
+
+[ext_resource type="Script" uid="uid://cwykvxo6kh13v" path="res://scripts/narrative/dialogue_line.gd" id="1_d1xs7"]
+[ext_resource type="Script" uid="uid://cw55hdoskc053" path="res://scripts/narrative/narrative_sequence.gd" id="2_klim5"]
+
+[sub_resource type="Resource" id="Resource_sto6j"]
+script = ExtResource("1_d1xs7")
+character_name = "Olimar"
+dialogue_text = "Log 7, Day 3 of contact with unidentified body of asteroids dubbed \"Final Destination.\""
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_1qocc"]
+script = ExtResource("1_d1xs7")
+character_name = "Olimar"
+dialogue_text = "The more I visit, the more bountiful this small, floating rock becomes."
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_ctatt"]
+script = ExtResource("1_d1xs7")
+character_name = "Olimar"
+dialogue_text = "These small creatures have been a true help in gathering resources and warding off the local predators. "
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_f53ia"]
+script = ExtResource("1_d1xs7")
+character_name = "Olimar"
+dialogue_text = "My natural leadership skills are a perfect fit for their loyalty and work ethic!"
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_7uo55"]
+script = ExtResource("1_d1xs7")
+character_name = "Olimar"
+dialogue_text = "The Stage is set, so let's get to work!"
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[resource]
+script = ExtResource("2_klim5")
+dialogue_lines = Array[ExtResource("1_d1xs7")]([SubResource("Resource_sto6j"), SubResource("Resource_1qocc"), SubResource("Resource_ctatt"), SubResource("Resource_f53ia"), SubResource("Resource_7uo55")])
+metadata/_custom_type_script = "uid://cw55hdoskc053"

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dyelu3qhn42ca"]
+
+[ext_resource type="Script" uid="uid://bkivety2kvfxp" path="res://scripts/narrative/dialogue_trigger_3d.gd" id="1_jc5km"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hsd6q"]
+size = Vector3(2.256958, 2.246582, 1.4707031)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1qocc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_sto6j"]
+material = SubResource("StandardMaterial3D_1qocc")
+size = Vector3(2.1684265, 2.2061768, 1.1845703)
+
+[node name="DialogueTrigger3D" type="Area3D" unique_id=356300309]
+collision_mask = 2
+script = ExtResource("1_jc5km")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=10627913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.628479, 0.623291, 0.23535156)
+shape = SubResource("BoxShape3D_hsd6q")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=578881137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6300404, 0.5398079, 0.30295897)
+visible = false
+mesh = SubResource("BoxMesh_sto6j")

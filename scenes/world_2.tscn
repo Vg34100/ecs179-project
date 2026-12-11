@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7sdt4xnpcdsf"]
 
-[ext_resource type="Script" uid="uid://b0hup2p6ppfqh" path="res://scripts/world/navigation.gd" id="1_emu1g"]
+[ext_resource type="Script" uid="uid://baimr0v6ku7au" path="res://scripts/world/navigation.gd" id="1_emu1g"]
 [ext_resource type="PackedScene" uid="uid://bhjwiduaa2r4j" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://cuf8fccua1h2h" path="res://scenes/red_pikmin.tscn" id="2_red"]
 [ext_resource type="PackedScene" path="res://scenes/bulborb.tscn" id="4_bulborb"]
@@ -14,6 +14,12 @@
 [ext_resource type="PackedScene" uid="uid://81k6cp3bp5lk" path="res://scenes/ship.tscn" id="11_ship"]
 [ext_resource type="PackedScene" uid="uid://bepqxlo4k5lam" path="res://scenes/hud.tscn" id="12_q5onr"]
 [ext_resource type="PackedScene" path="res://scenes/forest_treasure.tscn" id="13_gold"]
+[ext_resource type="Script" uid="uid://bkinsmetpv6g3" path="res://scripts/narrative/level_start_trigger.gd" id="15_co50f"]
+[ext_resource type="Resource" uid="uid://dmex3vn2e2v43" path="res://assets/narrative_resources/lvl2intro.tres" id="16_rg7ok"]
+[ext_resource type="Script" uid="uid://del6wuekciafu" path="res://scripts/narrative/narrative_manager.gd" id="18_s8ivg"]
+[ext_resource type="Resource" uid="uid://b7bwl6c8es0yt" path="res://assets/narrative_resources/test_sequence.tres" id="19_ab5jv"]
+[ext_resource type="Script" uid="uid://drxdq3a0g53bd" path="res://scripts/narrative/dialogue_ui.gd" id="20_rbd1q"]
+[ext_resource type="PackedScene" uid="uid://dxdr2tuc0k1a1" path="res://scenes/dialogue_box.tscn" id="21_3xk2h"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_o5aqj"]
 vertices = PackedVector3Array(-12.75, 0.4000001, -9.75, -12, 0.4000001, -12.25, -12.5, 0.4000001, -12.5, -12.5, 0.4000001, -15.25, -9.25, 0.4000001, -15.5, -9, 0.4000001, -16.75, -18.75, 0.4000001, -16.75, -17, 0.4000001, -9.75, -18.75, 0.4000001, -4.75, -17, 0.4000001, -5, -17, 0.4000001, -3.25, -7.25, 0.4000001, -15.25, 17, 0.4000001, -5.5, 17.25, 0.4000001, -3.5, 19, 0.4000001, -3.75, 19, 0.4000001, -16.75, -18.75, 0.4000001, 3, -16, 0.4000001, 3, -15.75, 0.4000001, 1.75, -14, 0.9000001, -6, -14, 1.1500001, -9, -16, 1.1500001, -9, -16, 0.6500001, -3.25, -15.333334, 0.9000001, -4.166667, -16, 0.9000001, -4.6875, -7.25, 0.4000001, -12.75, 13.25, 0.4000001, -5.5, -12.75, 0.4000001, -6.25, -10.25, 0.4000001, 1.75, -14.025, 0.9000001, -4.5249996, -13.989987, 0.4000001, -3.0140123, -7.75, 0.4000001, -12.25, 13, 0.4000001, -0.75, -11.5, 1.6500001, -14.5, -11.5, 1.6500001, -13.5, -8.5, 1.6500001, -13.5, -8.5, 1.6500001, -14.5, 14, 1.6500001, -4.5, 14, 1.6500001, -1.5, 16, 1.6500001, -1.5, 16, 1.6500001, -4.5, 17.25, 0.4000001, -0.75, 19, 0.4000001, 17, -9.75, 0.4000001, 4, -11.5, 0.4000001, 4.25, -11.25, 0.4000001, 17, 13.5, 0.4000001, -0.25, -9.75, 0.4000001, 2.25, 16.75, 0.4000001, -0.25, -15, 1.1500001, 2.75, -15, 1.1500001, 3.25, -11, 1.1500001, 3.25, -11, 1.1500001, 2.75, -15.75, 0.4000001, 4.25, -18.75, 0.4000001, 17)
@@ -249,7 +255,7 @@ shadow_opacity = 0.65
 directional_shadow_max_distance = 40.0
 
 [node name="Player" parent="." unique_id=355310308 instance=ExtResource("1_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 2.5)
 
 [node name="Red1" parent="." unique_id=164822375 instance=ExtResource("2_red")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.05, 10)
@@ -342,3 +348,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 12)
 day_number = 2
 day_length = 360.0
 next_level = "uid://25tew1qi4e20"
+
+[node name="LevelStartTrigger" type="Node" parent="." unique_id=50313628]
+script = ExtResource("15_co50f")
+sequence = ExtResource("16_rg7ok")
+
+[node name="NarrativeManager" type="Node" parent="." unique_id=1635572175]
+script = ExtResource("18_s8ivg")
+test_sequence = ExtResource("19_ab5jv")
+
+[node name="DialogueUI" type="CanvasLayer" parent="NarrativeManager" unique_id=882949373]
+script = ExtResource("20_rbd1q")
+
+[node name="DialogueBox" parent="NarrativeManager/DialogueUI" unique_id=1770208065 instance=ExtResource("21_3xk2h")]

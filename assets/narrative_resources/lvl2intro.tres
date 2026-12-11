@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="NarrativeSequence" format=3 uid="uid://dmex3vn2e2v43"]
+
+[ext_resource type="Script" uid="uid://cwykvxo6kh13v" path="res://scripts/narrative/dialogue_line.gd" id="1_eores"]
+[ext_resource type="Script" uid="uid://cw55hdoskc053" path="res://scripts/narrative/narrative_sequence.gd" id="2_tjxox"]
+
+[sub_resource type="Resource" id="Resource_sto6j"]
+script = ExtResource("1_eores")
+character_name = "Olimar"
+dialogue_text = "Log 6, Day 2 of contact with unidentified body of asteroids dubbed \"Final Destination.\""
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_1qocc"]
+script = ExtResource("1_eores")
+character_name = "Olimar"
+dialogue_text = "It seems this small landmass is not only fertile, but dynamic!"
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_ctatt"]
+script = ExtResource("1_eores")
+character_name = "Olimar"
+dialogue_text = "I was feeling a little bad for plundering the local scene, but the rate at which they come back is astonishing!"
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[resource]
+script = ExtResource("2_tjxox")
+dialogue_lines = Array[ExtResource("1_eores")]([SubResource("Resource_sto6j"), SubResource("Resource_1qocc"), SubResource("Resource_ctatt")])
+metadata/_custom_type_script = "uid://cw55hdoskc053"

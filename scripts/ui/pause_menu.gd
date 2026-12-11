@@ -13,6 +13,10 @@ extends CanvasLayer
 @onready var sensitivity_slider: HSlider = %SensitivitySlider
 @onready var sensitivity_box: VBoxContainer = %SensitivityBox
 
+var pause_enabled: bool = true
+var paused_before_menu: bool = false
+signal pause_menu_opened
+signal pause_menu_closed
 var web_document
 var pointer_lock_callback
 
@@ -65,25 +69,34 @@ func _unhandled_input(event: InputEvent) -> void:
 		hide_controls()
 	elif visible:
 		resume_game()
-	elif not get_tree().paused:
+	elif pause_enabled:
 		# Only pause normal gameplay, not end of day screen.
 		pause_game()
 	get_viewport().set_input_as_handled()
 
 
 func pause_game() -> void:
+	paused_before_menu = get_tree().paused
+	
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	show()
 	resume_button.grab_focus()
+	
+	pause_menu_opened.emit()
 
 
 func resume_game() -> void:
 	controls_panel.hide()
 	main_panel.show()
 	hide()
-	get_tree().paused = false
+	
+	if not paused_before_menu:
+		get_tree().paused = false
+		
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	pause_menu_closed.emit()
 
 
 func restart_game() -> void:

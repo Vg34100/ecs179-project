@@ -52,6 +52,8 @@ var popup_tween: Tween
 @onready var health_panel: Control = $HealthPanel
 @onready var pikmin_popup: Label = %PikminPopup
 
+@onready var pause_menu = get_parent().get_node("PauseMenu")
+
 
 func _ready() -> void:
 	InputHints.changed.connect(update_control_hints)
@@ -180,6 +182,10 @@ func record_pikmin_death() -> void:
 func end_day(won: bool = false) -> void:
 	if day_over:
 		return
+		
+	#Disable pausing during end of day screen	
+	pause_menu.pause_enabled = false	
+		
 	day_over = true
 	$UpgradeNotice.hide()
 	pikmin_popup.hide()
@@ -213,8 +219,11 @@ func show_tutorial_summary() -> void:
 func play_again() -> void:
 	get_tree().paused = false
 	if advance_to_next_day:
+		
+		pause_menu.pause_enabled = true
 		get_tree().change_scene_to_file(next_level)
 	else:
+		pause_menu.pause_enabled = true
 		get_tree().reload_current_scene()
 
 
