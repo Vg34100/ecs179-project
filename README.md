@@ -565,27 +565,76 @@ Each round: play or render the level, note what's wrong, change the design or th
 The iteration decisions are mine from play testing and debugging. 
 
 ---
-## Johnny Betmansour — []
+## Johnny Betmansour — jbetmans
 
-### Main role: []
+### Main role: AI and Behavior Designer
 
-[]
+I extended how Pikmin and the captain respond to the player, building on Pablo's Pikmin states and carrying code. My work covers the charge command, per-type combat stats, captain health (and ability to be damaged), carrying navigation, and mouse-aiming controls.
 
-### Subrole: []
+- **Charge command:** [Charge](https://github.com/Vg34100/ecs179-project/commit/d6085cf) sends the squad to the cursor location through a new CHARGING state in `pikmin.gd`, as in Pikmin, instead of only at snapped targets. Pikmin will automatically attack or carry whatever they find at the location.
+- **Per-type stats:** [Red Pikmin deal bonus damage to enemies](https://github.com/Vg34100/ecs179-project/commit/b71c141) (as in the original game), so color choice matters in combat.
+- **Captain health:** [Captain health, damage, and death](https://github.com/Vg34100/ecs179-project/commit/15b93fd) gives the player a way to fail. I extended the existing scripts to enable the player to take damage, knock-back, and die. 
+- **Carrying navigation:** [Pathfinding while carrying](https://github.com/Vg34100/ecs179-project/commit/83cdd94) replaced straight-line carrying with Godot's navigation. [More Pikmin carry faster](https://github.com/Vg34100/ecs179-project/commit/7a879b6) gives players a reason to assign more Pikmin than needed to a task.
+- **Mouse aiming controls:** [Mouse aiming mode](https://github.com/Vg34100/ecs179-project/commit/4d425c5) and [mouse-aim toggle](https://github.com/Vg34100/ecs179-project/commit/5d2901c) added a new control scheme to the game for people who wish to play using mouse and keyboard. I designed it to fit seamlessly with the existing controls, with a toggle in the menu to change as needed plus sensitivity controls.
 
-[]
+### Subrole: Player Onboarding and Tutorial Design
+
+I made the new controls visible in the game. [Charge controls](https://github.com/Vg34100/ecs179-project/commit/b4eeb92) and a [mouse-aim toggle](https://github.com/Vg34100/ecs179-project/commit/5d2901c) were added to the pause menu's Controls panel. [Mouse aiming mode](https://github.com/Vg34100/ecs179-project/commit/4d425c5) lets the mouse move the aim cursor and holding a button drag the camera. It is optional, so WASD/stick aiming still works.
 
 ### Contributions outside these roles
 
-[]
+- I reviewed and merged [PR #3](https://github.com/Vg34100/ecs179-project/pull/3), which Jocelyn opened after finding that `navigation.gd` was missing its `.uid` file, so Godot generated a different one on each machine.
+- I designed the original version of the health bar for the HUD in [Captain health, damage, and death](https://github.com/Vg34100/ecs179-project/commit/15b93fd), which Jocelyn later built on and modified.
 
 ### Joint contributions
 
-[]
+- Pablo wrote the original Pikmin states. I picked it up from there and implemented the new commands and pathfinding in the places he left. He also made slight modifications to the charge later, to make it only target Pikmin of the selected type, and to add a controller button for the command. I also extended his design of the player character to enable them to take damage, knock-back, and die.
+- I implemented the original, simple versions of the health bar and mouse control toggle, for the sake of visual feedback. Jocelyn modified them to improve the style in later commits.
+- Jasmine built world 2 and Henry built world 3, as well as the tutorial world and its lesson scripts. I provided feedback on the level design. I also manually adjusted navigation meshes around the world design to assure that pathfinding would work properly in the level.
 
-### Competency claims
+### Competency claim: Engine Usage (Mastered)
 
-[]
+**Evidence:** [carrying pathfinding commit](https://github.com/Vg34100/ecs179-project/commit/83cdd94), [navigation.gd](https://github.com/Vg34100/ecs179-project/blob/89c748c3e7514804d293d5d0de40201d22542fe7/scripts/world/navigation.gd), as well as various settings in the editor I don't know how to link here.
+
+Carrying used to move items in a straight line, so levels had to be designed around it and Pikmin could get stuck. I replaced it with Godot's navigation services. A `NavigationRegion3D` holds the navmesh, and each carryable gets a `NavigationAgent3D` that uses the region to choose its carry direction. When an obstacle emits its "completed" signal, the navmesh is rebaked so newly opened paths are used. When a target is unreachable, the item moves in a straight line instead.
+
+I made three decisions about how to use the engine:
+
+- **Static colliders only.** A navmesh bake can parse static colliders, mesh instances, or both. I started with both and saw performance problems. I believe this is because mesh data lives on the GPU and has to be pulled back to the CPU for every runtime rebake. Parsing only static colliders avoids that.
+- **Gameplay reason.** Parsing meshes would make Pikmin route around active geysers. Geysers turn on and off, so I think Pikmin should walk over them and the player should time the crossing. That also suits Pikmin being simple workers while the player is the brains behind the operation.
+- **One shared region instead of one per color.** I considered a separate region, mesh, and agent per Pikmin color, which would enable, for example, red pikmin to pathfind through fire geysers. I decided against this because every geyser would need two rebakes and every rock wall or electric gate three, and carryables would need logic to choose a region. The only paths that should change are those blocked by hard, impassable walls, so one shared mesh is enough.
+
+### Competency claim: System Interrelations (Mastered)
+
+**Evidence:** [carrying pathfinding commit](https://github.com/Vg34100/ecs179-project/commit/83cdd94), [carry speed commit](https://github.com/Vg34100/ecs179-project/commit/7a879b6), [navigation straight-line fallback](https://github.com/Vg34100/ecs179-project/blob/89c748c3e7514804d293d5d0de40201d22542fe7/scripts/objects/carryable.gd#L73) as well as various settings in the editor I don't know how to link here.
+
+The pathfinding depends on code and levels I didn't write, and I changed it where they interacted.
+
+- **Pablo's carrying code.** His carrying left a space for pathfinding, with a straight line as the placeholder. After testing, I found Pikmin stalling on ledges they were meant to walk off, because the navmesh had no route there. I fixed this by keeping his straight-line code as the fallback when no target is reachable.
+- **Obstacles.** Obstacles, designed by Pablo, have a "Passage", and when they're cleared and the passage opens, they signal that they've been completed. Upon receiving this signal, the rebake opens the new route. Geysers, which have an area that deals damage, do not cause any changes.
+- **Levels.** I playtested each world and adjusted its bake rules so Pikmin couldn't catch on corners, then checked that rebaking worked in each one. This involved significant testing of the various levels, luring enemies to different locations, testing whether Pikmin could carry items out, and breaking obstacles in different orders to test how the mesh would change.
+
+**Limitation:** This was all mostly manually checked. It's possible that there are edge cases where pathfinding fails.
+
+### Competency claim: Debugging and Testing (Developed)
+
+**Evidence:** [carrying pathfinding commit](https://github.com/Vg34100/ecs179-project/commit/83cdd94), [navigation straight-line fallback](https://github.com/Vg34100/ecs179-project/blob/89c748c3e7514804d293d5d0de40201d22542fe7/scripts/objects/carryable.gd#L73).
+
+I found and fixed three problems in the navigation work:
+
+1. **Stalls on ledges.** After implementing pathfinding and testing each world, I found that the section in world 3, involving a raised, isolated platform that requires Pikmin to be thrown on it, caused Pikmin to completely stall on the edge. The cause was that the navmesh had no route off the ledge, and the fix was the straight-line fallback.
+2. **Performance.** Including meshes in the bake caused slowdowns, with the game freezing for short moments. I changed the bake to parse static colliders only, and the problem went away. I believe the cause was GPU-to-CPU data transfer but can't confirm for certain.
+3. **Corner snagging.** Pikmin got caught on corners in some worlds, with them continuously trying to walk in a wall and getting stuck in a single location. I tuned the bake settings per world and checked each one again.
+
+**Limitation:** These were manual tests rather than automated ones. I also can't confirm the cause of the performance problems, but my changes did fix them.
+
+### Competency claim: Versioning and Team Development (Developed)
+
+**Evidence:** [merge of main](https://github.com/Vg34100/ecs179-project/commit/1fa632e), [second merge of main](https://github.com/Vg34100/ecs179-project/commit/63d28bd), [PR #3](https://github.com/Vg34100/ecs179-project/pull/3) and [merge](https://github.com/Vg34100/ecs179-project/commit/c361313), [charge](https://github.com/Vg34100/ecs179-project/commit/d6085cf), [mouse aiming](https://github.com/Vg34100/ecs179-project/commit/4d425c5), [mouse aim controls to pause menu](https://github.com/Vg34100/ecs179-project/commit/5d2901c).
+
+I kept each feature in its own commit so a teammate could review or undo one without the others. I merged main into my work before pushing, so my changes sat on top of teammates' updates instead of overwriting them. All of my code was designed to function within the existing systems, such as my mouse aim controls not overwriting any previous controls, and including a toggle to switch between them. When Jocelyn found the missing `.uid` file, she opened PR #3 for me to check instead of pushing to main. I reviewed, confirmed the uid was fine, and merged it. 
+
+**AI Disclosure:** All code handwritten by yours truly.
 
 ---
 ## William Tulius — []
