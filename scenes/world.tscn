@@ -21,6 +21,8 @@
 [ext_resource type="Script" uid="uid://bkinsmetpv6g3" path="res://scripts/narrative/level_start_trigger.gd" id="19_7iits"]
 [ext_resource type="Script" uid="uid://cwykvxo6kh13v" path="res://scripts/narrative/dialogue_line.gd" id="20_oo54l"]
 [ext_resource type="Script" uid="uid://cw55hdoskc053" path="res://scripts/narrative/narrative_sequence.gd" id="21_kpybi"]
+[ext_resource type="PackedScene" uid="uid://dyelu3qhn42ca" path="res://scenes/dialoguetrigger3d.tscn" id="22_kpybi"]
+[ext_resource type="Script" uid="uid://ddb1gt832dkdj" path="res://scripts/narrative/cutscene_manager.gd" id="23_kpybi"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -61,9 +63,101 @@ dialogue_text = "It has multiple lines"
 metadata/_custom_type_script = "uid://cwykvxo6kh13v"
 
 [sub_resource type="Resource" id="Resource_hsd6q"]
+script = ExtResource("20_oo54l")
+dialogue_text = "bleep bloop "
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_ctatt"]
+script = ExtResource("20_oo54l")
+dialogue_text = "tree"
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_xgqkh"]
+script = ExtResource("20_oo54l")
+dialogue_text = "testing out the new camera..."
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_45mti"]
+script = ExtResource("20_oo54l")
+dialogue_text = "hooray"
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_munwf"]
 script = ExtResource("21_kpybi")
-dialogue_lines = Array[ExtResource("20_oo54l")]([SubResource("Resource_sto6j"), SubResource("Resource_1qocc")])
+dialogue_lines = Array[ExtResource("20_oo54l")]([SubResource("Resource_sto6j"), SubResource("Resource_1qocc"), SubResource("Resource_hsd6q"), SubResource("Resource_ctatt"), SubResource("Resource_xgqkh"), SubResource("Resource_45mti")])
 metadata/_custom_type_script = "uid://cw55hdoskc053"
+
+[sub_resource type="Resource" id="Resource_5h5tv"]
+script = ExtResource("20_oo54l")
+character_name = "Olimmar"
+dialogue_text = "you triggered the text!"
+metadata/_custom_type_script = "uid://cwykvxo6kh13v"
+
+[sub_resource type="Resource" id="Resource_pjp6a"]
+script = ExtResource("21_kpybi")
+dialogue_lines = Array[ExtResource("20_oo54l")]([SubResource("Resource_5h5tv")])
+metadata/_custom_type_script = "uid://cw55hdoskc053"
+
+[sub_resource type="Animation" id="Animation_ts3gi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CutsceneManager/CutsceneCamera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 5.533, 3.478)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CutsceneManager/CutsceneCamera:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.7941248, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0nbtd"]
+resource_name = "intro_cutscene"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CutsceneManager/CutsceneCamera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.8666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 5.533, 3.478), Vector3(0, 4.533, 3.478)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CutsceneManager/CutsceneCamera:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.7941248, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_37qwj"]
+_data = {
+&"RESET": SubResource("Animation_ts3gi"),
+&"intro_cutscene": SubResource("Animation_0nbtd")
+}
 
 [node name="World" type="Node3D" unique_id=753570163]
 
@@ -209,4 +303,18 @@ script = ExtResource("16_lakw3")
 
 [node name="LevelStartTrigger" type="Node" parent="." unique_id=552424276]
 script = ExtResource("19_7iits")
-sequence = SubResource("Resource_hsd6q")
+sequence = SubResource("Resource_munwf")
+
+[node name="DialogueTriggerArea" parent="." unique_id=1136228866 instance=ExtResource("22_kpybi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.429991)
+sequence = SubResource("Resource_pjp6a")
+
+[node name="CutsceneManager" type="Node" parent="." unique_id=1861472447]
+script = ExtResource("23_kpybi")
+
+[node name="CutsceneCamera" type="Camera3D" parent="CutsceneManager" unique_id=120658003]
+transform = Transform3D(1, 0, 0, 0, 0.70090926, 0.71325046, 0, -0.71325046, 0.70090926, 0, 5.533, 3.478)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CutsceneManager" unique_id=1218570420]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_37qwj")
