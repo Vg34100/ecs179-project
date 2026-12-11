@@ -10,10 +10,10 @@ fill_from = Vector2(0.6666667, 0.67948717)
 fill_to = Vector2(1, 1)
 
 [node name="DialogueBox" type="PanelContainer" unique_id=1770208065]
-offset_left = 297.0
-offset_top = 505.0
-offset_right = 847.0
-offset_bottom = 655.0
+offset_left = 321.0
+offset_top = 541.0
+offset_right = 871.0
+offset_bottom = 691.0
 script = ExtResource("1_rc1id")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1569114167]

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cruoirnvc3i7l"]
+
+[sub_resource type="Curve3D" id="Curve3D_kpybi"]
+closed = true
+bake_interval = 0.01
+_data = {
+"points": PackedVector3Array(-0.13326666, 0, -0.15308724, 0.13326666, 0, 0.15308724, 0.35423842, 0.00012207031, -0.35468516, 0.21676382, 0, -0.2074407, -0.21676382, 0, 0.2074407, 0.40551582, 0.00012207031, 0.3002681, 0.20744073, 0, 0.21909466, -0.20744073, 0, -0.21909466, -0.33101526, 0.00012207031, 0.3189144, -0.1468401, 0, 0.1678172, 0.1468401, 0, -0.1678172, -0.33567676, 0.00012207031, -0.33836958),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[node name="NPCPath" type="Path3D" unique_id=235427633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01096791)
+curve = SubResource("Curve3D_kpybi")

@@ -20,9 +20,11 @@
 [ext_resource type="PackedScene" uid="uid://dxdr2tuc0k1a1" path="res://scenes/dialogue_box.tscn" id="17_7t5mc"]
 [ext_resource type="Script" uid="uid://bkinsmetpv6g3" path="res://scripts/narrative/level_start_trigger.gd" id="19_7iits"]
 [ext_resource type="Script" uid="uid://cwykvxo6kh13v" path="res://scripts/narrative/dialogue_line.gd" id="20_oo54l"]
+[ext_resource type="Resource" uid="uid://enh6vn1nutyx" path="res://assets/narrative_resources/lvl1intro.tres" id="20_xgqkh"]
 [ext_resource type="Script" uid="uid://cw55hdoskc053" path="res://scripts/narrative/narrative_sequence.gd" id="21_kpybi"]
 [ext_resource type="PackedScene" uid="uid://dyelu3qhn42ca" path="res://scenes/dialoguetrigger3d.tscn" id="22_kpybi"]
 [ext_resource type="Script" uid="uid://ddb1gt832dkdj" path="res://scripts/narrative/cutscene_manager.gd" id="23_kpybi"]
+[ext_resource type="PackedScene" uid="uid://cruoirnvc3i7l" path="res://scenes/npc_path.tscn" id="24_ctatt"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -50,47 +52,8 @@ size = Vector2(28, 24)
 [sub_resource type="BoxShape3D" id="Shape_ground"]
 size = Vector3(28, 0.1, 24)
 
-[sub_resource type="Resource" id="Resource_sto6j"]
-script = ExtResource("20_oo54l")
-character_name = "Olimar"
-dialogue_text = "This is the text that shows up when you start level 1."
-metadata/_custom_type_script = "uid://cwykvxo6kh13v"
-
-[sub_resource type="Resource" id="Resource_1qocc"]
-script = ExtResource("20_oo54l")
-character_name = "Olimar"
-dialogue_text = "It has multiple lines"
-metadata/_custom_type_script = "uid://cwykvxo6kh13v"
-
-[sub_resource type="Resource" id="Resource_hsd6q"]
-script = ExtResource("20_oo54l")
-dialogue_text = "bleep bloop "
-metadata/_custom_type_script = "uid://cwykvxo6kh13v"
-
-[sub_resource type="Resource" id="Resource_ctatt"]
-script = ExtResource("20_oo54l")
-dialogue_text = "tree"
-metadata/_custom_type_script = "uid://cwykvxo6kh13v"
-
-[sub_resource type="Resource" id="Resource_xgqkh"]
-script = ExtResource("20_oo54l")
-dialogue_text = "testing out the new camera..."
-metadata/_custom_type_script = "uid://cwykvxo6kh13v"
-
-[sub_resource type="Resource" id="Resource_45mti"]
-script = ExtResource("20_oo54l")
-dialogue_text = "hooray"
-metadata/_custom_type_script = "uid://cwykvxo6kh13v"
-
-[sub_resource type="Resource" id="Resource_munwf"]
-script = ExtResource("21_kpybi")
-dialogue_lines = Array[ExtResource("20_oo54l")]([SubResource("Resource_sto6j"), SubResource("Resource_1qocc"), SubResource("Resource_hsd6q"), SubResource("Resource_ctatt"), SubResource("Resource_xgqkh"), SubResource("Resource_45mti")])
-metadata/_custom_type_script = "uid://cw55hdoskc053"
-
 [sub_resource type="Resource" id="Resource_5h5tv"]
 script = ExtResource("20_oo54l")
-character_name = "Olimmar"
-dialogue_text = "you triggered the text!"
 metadata/_custom_type_script = "uid://cwykvxo6kh13v"
 
 [sub_resource type="Resource" id="Resource_pjp6a"]
@@ -99,7 +62,7 @@ dialogue_lines = Array[ExtResource("20_oo54l")]([SubResource("Resource_5h5tv")])
 metadata/_custom_type_script = "uid://cw55hdoskc053"
 
 [sub_resource type="Animation" id="Animation_ts3gi"]
-length = 0.001
+length = 24.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -107,27 +70,27 @@ tracks/0/path = NodePath("CutsceneManager/CutsceneCamera:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 12, 15.433333, 120),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 5.533, 3.478)]
+"values": [Vector3(3.741653, 7.07125, 5.9377704), Vector3(3.741653, 1.9885671, 5.9377704), Vector3(-1.1235853, 3.7592106, 4.592965), Vector3(-1.1239183, 3.997086, 4.611917)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("CutsceneManager/CutsceneCamera:rotation")
+tracks/1/path = NodePath("Player:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 14.933333),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.7941248, 0, 0)]
+"values": [Vector3(0, 0.05, 2.5), Vector3(-1, 0.05, 6.86)]
 }
 
 [sub_resource type="Animation" id="Animation_0nbtd"]
 resource_name = "intro_cutscene"
-length = 4.0
+length = 13.01
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -135,10 +98,10 @@ tracks/0/path = NodePath("CutsceneManager/CutsceneCamera:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 3.8666666),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 13, 13.01),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 5.533, 3.478), Vector3(0, 4.533, 3.478)]
+"values": [Vector3(3.952, 7.544, 5.999), Vector3(3.952, 2.5, 5.999), Vector3(-1, 2, 5)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -147,16 +110,102 @@ tracks/1/path = NodePath("CutsceneManager/CutsceneCamera:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 13),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector3(0.7853982, -1.5707964, 0), Vector3(-0.87266463, 3.1415927, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Player:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 13),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.7941248, 0, 0)]
+"values": [Vector3(0, 0.05, 8), Vector3(-1, 0.05, 7)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_37qwj"]
 _data = {
 &"RESET": SubResource("Animation_ts3gi"),
 &"intro_cutscene": SubResource("Animation_0nbtd")
+}
+
+[sub_resource type="Animation" id="Animation_ctatt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NPCPath/Pikmin2Follow:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.9561802]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NPCPath/Pikmin3Follow:progress_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.9123604]
+}
+
+[sub_resource type="Animation" id="Animation_xgqkh"]
+resource_name = "pikmin_square"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NPCPath/Pikmin1Follow:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NPCPath/Pikmin2Follow:progress_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.25, 0.25]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("NPCPath/Pikmin3Follow:progress_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.5, 1.5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_munwf"]
+_data = {
+&"RESET": SubResource("Animation_ctatt"),
+&"pikmin_square": SubResource("Animation_xgqkh")
 }
 
 [node name="World" type="Node3D" unique_id=753570163]
@@ -303,7 +352,7 @@ script = ExtResource("16_lakw3")
 
 [node name="LevelStartTrigger" type="Node" parent="." unique_id=552424276]
 script = ExtResource("19_7iits")
-sequence = SubResource("Resource_munwf")
+sequence = ExtResource("20_xgqkh")
 
 [node name="DialogueTriggerArea" parent="." unique_id=1136228866 instance=ExtResource("22_kpybi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.429991)
@@ -313,8 +362,34 @@ sequence = SubResource("Resource_pjp6a")
 script = ExtResource("23_kpybi")
 
 [node name="CutsceneCamera" type="Camera3D" parent="CutsceneManager" unique_id=120658003]
-transform = Transform3D(1, 0, 0, 0, 0.70090926, 0.71325046, 0, -0.71325046, 0.70090926, 0, 5.533, 3.478)
+transform = Transform3D(-1, 6.6969726e-08, -5.6194278e-08, 0, 0.6427876, 0.7660444, 8.742278e-08, 0.7660444, -0.6427876, 3.741653, 7.07125, 5.9377704)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CutsceneManager" unique_id=1218570420]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_37qwj")
+
+[node name="NPCPath" parent="CutsceneManager" unique_id=235427633 instance=ExtResource("24_ctatt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1261845, 0.028645039, 6.7981124)
+
+[node name="Pikmin1Follow" type="PathFollow3D" parent="CutsceneManager/NPCPath" unique_id=1875106223]
+transform = Transform3D(-0.7541331, 0, -0.65649366, 0, 0.9999985, 0, 0.65649366, 0, -0.7541331, 0.35423842, 0.00012207031, -0.35468516)
+
+[node name="RedPikmin7" parent="CutsceneManager/NPCPath/Pikmin1Follow" unique_id=1456814396 instance=ExtResource("2_red")]
+transform = Transform3D(1.0000005, 0, -5.9604645e-08, 0, 0.9999997, 0, 5.9604645e-08, 0, 0.9999999, -1.4824715, 0.12161896, -0.24654627)
+
+[node name="Pikmin2Follow" type="PathFollow3D" parent="CutsceneManager/NPCPath" unique_id=1076514932]
+transform = Transform3D(-0.37684318, 0, -0.9261145, 0, 1, 0, 0.9261145, 0, -0.37684318, 0.24495609, 0.00012207031, -0.42806906)
+progress = 2.8983974
+
+[node name="RedPikmin8" parent="CutsceneManager/NPCPath/Pikmin2Follow" unique_id=1363451342 instance=ExtResource("2_red")]
+transform = Transform3D(0.9092359, 0, -0.41628072, 0, 0.9999999, 0, 0.41628072, 0, 0.9092359, 1.5120721, 0.021232886, 0.50449467)
+
+[node name="Pikmin3Follow" type="PathFollow3D" parent="CutsceneManager/NPCPath" unique_id=977280908]
+transform = Transform3D(-0.13351953, 0, -0.99089044, 0, 0.9999997, 0, 0.99089044, 0, -0.13351953, 0.11662317, 0.00012207031, -0.4609756)
+progress = 2.7655697
+
+[node name="RedPikmin9" parent="CutsceneManager/NPCPath/Pikmin3Follow" unique_id=554429044 instance=ExtResource("2_red")]
+transform = Transform3D(-0.75424653, 0, 0.65659237, 0, 0.9999998, 0, -0.6565922, 0, -0.7542465, 1.1034036, 0.021232892, -0.17544794)
+
+[node name="PikminPlayer" type="AnimationPlayer" parent="CutsceneManager" unique_id=931722622]
+libraries/ = SubResource("AnimationLibrary_munwf")
