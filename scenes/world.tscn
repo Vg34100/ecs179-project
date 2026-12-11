@@ -78,7 +78,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_0nbtd"]
 resource_name = "intro_cutscene"
-length = 13.01
+length = 10.01
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -86,7 +86,7 @@ tracks/0/path = NodePath("CutsceneManager/CutsceneCamera:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 13, 13.01),
+"times": PackedFloat32Array(0, 10, 10.01),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector3(3.952, 7.544, 5.999), Vector3(3.952, 2.5, 5.999), Vector3(-1, 2, 5)]
@@ -98,7 +98,7 @@ tracks/1/path = NodePath("CutsceneManager/CutsceneCamera:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 13),
+"times": PackedFloat32Array(0, 10),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [Vector3(0.7853982, -1.5707964, 0), Vector3(-0.87266463, 3.1415927, 0)]
@@ -110,7 +110,7 @@ tracks/2/path = NodePath("Player:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 13),
+"times": PackedFloat32Array(0, 10),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(0, 0.05, 8), Vector3(-1, 0.05, 7)]
@@ -347,7 +347,7 @@ sequence = ExtResource("20_oo54l")
 script = ExtResource("23_kpybi")
 
 [node name="CutsceneCamera" type="Camera3D" parent="CutsceneManager" unique_id=120658003]
-transform = Transform3D(-1, 6.6969726e-08, -5.6194278e-08, 0, 0.6427876, 0.7660444, 8.742278e-08, 0.7660444, -0.6427876, 3.741653, 7.07125, 5.9377704)
+transform = Transform3D(-4.371139e-08, -0.7071067, -0.7071067, 0, 0.7071067, -0.7071067, 1, -3.0908616e-08, -3.0908616e-08, 3.741653, 7.07125, 5.9377704)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CutsceneManager" unique_id=1218570420]
 root_node = NodePath("../..")
@@ -370,7 +370,7 @@ progress = 2.8983974
 transform = Transform3D(0.9092359, 0, -0.41628072, 0, 0.9999999, 0, 0.41628072, 0, 0.9092359, 1.5120721, 0.021232886, 0.50449467)
 
 [node name="Pikmin3Follow" type="PathFollow3D" parent="CutsceneManager/NPCPath" unique_id=977280908]
-transform = Transform3D(-0.13351949, 0, -0.99089015, 0, 0.9999997, 0, 0.99089015, 0, -0.13351949, 0.11662317, 0.00012207031, -0.4609756)
+transform = Transform3D(-0.13351949, 0, -0.9908901, 0, 0.9999997, 0, 0.9908901, 0, -0.13351949, 0.11662317, 0.00012207031, -0.4609756)
 progress = 2.7655697
 
 [node name="RedPikmin9" parent="CutsceneManager/NPCPath/Pikmin3Follow" unique_id=554429044 instance=ExtResource("2_red")]
