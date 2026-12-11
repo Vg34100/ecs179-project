@@ -10,15 +10,15 @@ This is our ECS 179 final project. You control Olimar and decide where to send y
 
 | Resource | Link / status |
 | --- | --- |
-| Play in your browser | [] itch.io link and tested browser |
+| Play in your browser |  [itch.io link](https://vglevelup.itch.io/totally-not-pikmin) |
 | Gameplay demonstration | [Watch the 32 second recording](.github/videos/gameplay-demo.mp4), captured in Godot with scripted controls |
 | Trailer | [Watch link](https://drive.google.com/file/d/12GxW-who6Igu_RKk9ev8HHVlLap3MrOt/view?usp=sharing)|
-| Original trailer file | [] class Drive upload link |
+| Original trailer file | [Drive upload link](https://drive.google.com/file/d/12GxW-who6Igu_RKk9ev8HHVlLap3MrOt/view?usp=sharing) |
 | Press kit | [Not Pikmin press kit](https://sites.google.com/ucdavis.edu/not-pikmin-press-kit/home) |
-| Initial plan | [] team's completed plan |
-| Progress reports | [] |
-| Festival slides | [] link to our slides |
-| Final build / source revision | [] release link and commit |
+| Initial plan | (team's completed plan)[https://docs.google.com/document/d/1wtYSnezMeW4NOl1sNUobLEd_DceexkStEy8snkJHsXw/edit?usp=drive_link] |
+| Progress reports | N/A |
+| Festival slides | (link to slides)[https://docs.google.com/presentation/d/18DdqWpRDYOYHGNDdb1UIt9uS6s0xNsXP4nWcZs8rlfA/edit?usp=sharing] |
+| Final build / source revision | Here |
 | Source code | [GitHub repository](https://github.com/Vg34100/ecs179-project) |
 
 ## How to play
@@ -65,8 +65,6 @@ In the Onion menu, L/R also switches between unlocked colors. Press down from th
 - **Obstacle test** opens [the obstacle arena](scenes/test_level.tscn). Dirt accepts every color. Electric gates can shock vulnerable Pikmin and push Olimar back; yellow Pikmin can damage them safely. Fire and water geysers are passable and periodically activate. Red resists fire and blue resists water. Whistling can rescue a vulnerable Pikmin before its danger timer runs out.
 - **Progression test** opens [the progression arena](scenes/progression_demo.tscn), starting with red Pikmin and a smaller field cap. Yellow/blue Onion pickups unlock those colors, and Flarlic increases capacity. These encounters are separate from the campaign layouts.
 
-[] Add the final level walkthrough and any changes to the controls or objectives.
-
 ## Running and testing the project
 
 Open [project.godot](project.godot) in **Godot 4.7.2** and run the project. The main scene is the title screen. Let Godot finish importing assets before playing.
@@ -79,21 +77,14 @@ Open [project.godot](project.godot) in **Godot 4.7.2** and run the project. The 
 | Obstacles + Onion progression before merge | 66 tests passed; no failures, errors, skips, or flaky tests reported | [Combined report](reports/onion-progression.xml) |
 | Merged source before the later charge and mouse aiming additions | 66 tests passed on revision `47a7288` | [Final merged report](reports/final-merged.xml) |
 | Local browser smoke check | Title screen, Start, and keyboard movement checked in Edge | Web release; Compatibility renderer; single threaded |
-| Teammate playtest | [] | [] observations and resulting changes |
-
-### Web export
-
-The **Web** export preset writes to `builds/web/index.html`. The current upload ZIP is `builds/not-pikmin-html.zip`. On itch.io, choose **HTML**, upload the ZIP, mark it as playable in the browser, and enable fullscreen. Use Click to Play so the browser can enable audio. Builds are ignored by Git.
-
-The XML files are snapshots of actual runs, not proof that every future revision or the browser export passes. The tests check gameplay rules and integration; they do not establish whether movement, difficulty, or feedback feels good.
 
 ### Current limitations
 
 - Carryables use navigation paths where available, with a straight route as a fallback. Difficult delivery routes still need checking through a full playthrough.
 - Onion storage, unlocked colors, and capacity do not persist between levels.
-- Obstacle and progression encounters are currently demonstrated in separate test worlds.
-- The Onion menu is a basic functional version.
-- [] Add remaining bugs, browser issues, and unfinished features found during final testing.
+- Only 3 Pikmin Types, 1 Obstacle Type each, and 2 Enemy Types, more would have been preferred. No chance to add a full boss.
+- No persistent world levels that are revisited across several days, levels instead play more as Dandori challenges from Pikmin 4 where you must collect all treasures during a strict time limit as a particular multi-tasking challenge.  
+
 
 ## Team
 
@@ -122,8 +113,6 @@ The main code is in [player aiming](scripts/player/player_aim.gd), [squad comman
 The initial aiming and throwing went through several changes: steering the reticle with movement instead of camera rotation, making side-to-side aiming faster, adding forgiving target snapping, and guiding locked throws toward moving enemies. These are control and gameplay changes. Jasmine's later acceleration, following, jumping, and audio work is her contribution.
 
 Evidence: [enemy aim assistance](https://github.com/Vg34100/ecs179-project/commit/4d0f773), [moving-target throw guidance](https://github.com/Vg34100/ecs179-project/commit/dadf050), and [carryable aim assistance](https://github.com/Vg34100/ecs179-project/commit/2659c83).
-
-[]
 
 ### Contributions outside these roles
 
@@ -772,9 +761,3 @@ I used AI to help debug and suggest test cases, but the architecture was written
 | Tutorials and design references | []  |
 | Generative AI | Codex helped me (Pablo) with merge conflicts to create PRs |
 
-## Before final submission
-
-- [ ] Replace remaining required `[]` entries and have each teammate confirm their own contribution/claim sections.
-- [ ] Publish and test the final browser build; link it above.
-- [ ] Add the trailer, original video upload, and press kit links.
-- [ ] Add our festival slides and check the class project spreadsheet entry.
