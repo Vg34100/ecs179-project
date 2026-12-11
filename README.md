@@ -103,7 +103,7 @@ The XML files are snapshots of actual runs, not proof that every future revision
 | Jocelyn Vu | [jocelynvu](https://github.com/jocelynvu) | User Interface and Input | Press Kit and Trailer |
 | Pei Yu Lin / Jasmine | [LinpyJasmine](https://github.com/LinpyJasmine) | Movement/Physics | Audio |
 | Henry Nguyen | [henrynguyen05](https://github.com/henrynguyen05) | Level and World Designer | Gameplay Testing |
-| Johnny Betmansour | [] | AI and Behavior Designer | Player Onboarding and Tutorial Design |
+| Johnny Betmansour | [jbetmans](https://github.com/jbetmans) | AI and Behavior Designer | Player Onboarding and Tutorial Design |
 | William Tulius | [] | User Interface and Input | [] |
 
 The roles organize our work. The sections below describe individual contributions and should be updated as more work is integrated.
@@ -585,6 +585,7 @@ I made the new controls visible in the game. [Charge controls](https://github.co
 
 - I reviewed and merged [PR #3](https://github.com/Vg34100/ecs179-project/pull/3), which Jocelyn opened after finding that `navigation.gd` was missing its `.uid` file, so Godot generated a different one on each machine.
 - I designed the original version of the health bar for the HUD in [Captain health, damage, and death](https://github.com/Vg34100/ecs179-project/commit/15b93fd), which Jocelyn later built on and modified.
+- I did playtesting of the levels and provided feedback to Henry for the level design.
 
 ### Joint contributions
 
@@ -634,7 +635,9 @@ I found and fixed three problems in the navigation work:
 
 I kept each feature in its own commit so a teammate could review or undo one without the others. I merged main into my work before pushing, so my changes sat on top of teammates' updates instead of overwriting them. All of my code was designed to function within the existing systems, such as my mouse aim controls not overwriting any previous controls, and including a toggle to switch between them. When Jocelyn found the missing `.uid` file, she opened PR #3 for me to check instead of pushing to main. I reviewed, confirmed the uid was fine, and merged it. 
 
-**AI Disclosure:** All code handwritten by yours truly.
+### AI Disclosure 
+
+I did not use generative AI for this work. All code handwritten by yours truly.
 
 ---
 ## William Tulius — []
