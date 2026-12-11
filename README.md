@@ -728,18 +728,30 @@ I integrated a small narrative and animations into the game to give context to t
 
 ### Competency claim: Engine Usage (Developed)
 
+**Evidence:** The AnimationPlayers in worlds 1 and 3 scenes. 
+
 I made use of Godot’s AnimationPlayer and Path3D tools to create dynamic opening cutscenes for 2 of the 3 levels. The level 1 cutscene involves a panning shot followed by a cut, but since the property track in Godot allows only continuous or discrete for the entire playback, the solution (for using one camera) is to place a key frame as close as possible after the position for the final pan to give the illusion of a discrete change in position. Because the camera’s rotation is on a different track, we can set it to discrete and in game, it functionally appears as if there was a camera cut.
 
 ### Competency claim: Design Patterns (Developed)
+
+**Evidence:** [CustsceneManager](scripts/narrative/cutscene_manager.gd), [NarrativeManager](scripts/narrative/narrative_manager.gd), [DialogueUI](scripts/narrative/dialogue_ui.gd), [cutscene](scripts/narrative/level_start_trigger.gd) [triggers](scripts/narrative/dialogue_trigger_3d.gd)
 
 To implement the narrative into the game, I separated two controllers that work together to play the moments in between gameplay when control is taken away from the player. The text boxes are controlled by narrative_manager.gd which makes use of dialogue_ui.gd (which encapsulates the visual presentation of the text boxes) to allow the player to either proceed, skip or pause during a cutscene while disabling everything else until there is no longer a cutscene being played. Cutscene_manager.gd is similar, except it controls the play of textboxes by accessing the narrative manager while simultaneously controlling the play of animations. It’s currently hardcoded to play animations with the same name because my cutscenes had similar structure, but it's built to be modularized if needed. While this architecture would not allow animated cutscenes without text boxes, I chose to implement it this way because I believe I was not skilled enough to create a cutscene that would be able to speak for itself without text, and the length of the game does not warrant watching a full length cutscene with nothing else. (Continued in game design reasoning)
 
 
 ### Competency claim: Versioning and Team Development (Developed)
 
+**Evidence:** [my branch](https://github.com/Vg34100/ecs179-project/tree/narrative)
+
+The implementation of the pause menu and ui did not originally account for how I intended for dialogue to interact with it, so I made minimal changes to the existing scripts to allow the logic to work as previously intended while also working with my additions. Since my features were otherwise self-contained, there were minimal issues working in a separate branch because my programs did not rely on heavily modifying any other systems.  
+
+### Competency claim: Game Design Reasoning (Developed)
+
 (Continued from Design patterns) I also decoupled text and animations because originally I was going to have triggered dialogue within the world itself, but it got too in the way of play and the whole urgency of having a time limit (even if you can just pause at any time). Perhaps I could have also implemented smaller floating text bubbles that require no input and triggered off of different game states like taking damage, entering an area, current pikmin actions etc, but this has less ability to convey narrative and is more useful as a method of characterization.
 
 ### Competency claim: Evaluation and Iteration (Developed)
+
+**Evidence:** [first implementation](083d21fd28cb75db0426722f847d94b3b1b8b637), [final result](ad25570a87b71c3504d603e273bce9460fb97029). I did not save most of the different variations of cutscenes because it was mostly a lot of minor tweaking.
 
 The introductory cutscene was hard to get right, it needed to be long enough that the player was able to read the (small amount) of exposition while also not so fast in which the cutscene was over while the player was still reading. Currently, it is lined up so that if a player only presses confirm after the text has finished typing, the cutscene will hit its final scene when the player gets to the final text box. I played around with a lot of different durations, camera angles, and transitions. If I were to do something different, it would be to implement a logic that allows the cut to immediately happen when the player gets to the final textbox, but this most likely would involve making it a separate cutscene that plays immediately after. Additionally the pikmin’s movements all share the same path, but after trying different speeds and variations, I found mixing their directions also helped to break up the homogeneity to make the scene feel frantic as intended. 
 
