@@ -19,7 +19,7 @@
 [ext_resource type="Resource" uid="uid://b7bwl6c8es0yt" path="res://assets/narrative_resources/test_sequence.tres" id="16_pm21f"]
 [ext_resource type="PackedScene" uid="uid://dxdr2tuc0k1a1" path="res://scenes/dialogue_box.tscn" id="17_7t5mc"]
 [ext_resource type="Script" uid="uid://bkinsmetpv6g3" path="res://scripts/narrative/level_start_trigger.gd" id="19_7iits"]
-[ext_resource type="Resource" uid="uid://dmex3vn2e2v43" path="res://assets/narrative_resources/lvl2intro.tres" id="20_oo54l"]
+[ext_resource type="Resource" uid="uid://enh6vn1nutyx" path="res://assets/narrative_resources/lvl1intro.tres" id="20_oo54l"]
 [ext_resource type="Script" uid="uid://ddb1gt832dkdj" path="res://scripts/narrative/cutscene_manager.gd" id="23_kpybi"]
 [ext_resource type="PackedScene" uid="uid://cruoirnvc3i7l" path="res://scenes/npc_path.tscn" id="24_ctatt"]
 
@@ -363,15 +363,15 @@ transform = Transform3D(-0.7541331, 0, -0.65649366, 0, 0.9999985, 0, 0.65649366,
 transform = Transform3D(1.0000005, 0, -5.9604645e-08, 0, 0.9999997, 0, 5.9604645e-08, 0, 0.9999999, -1.4824715, 0.12161896, -0.24654627)
 
 [node name="Pikmin2Follow" type="PathFollow3D" parent="CutsceneManager/NPCPath" unique_id=1076514932]
-transform = Transform3D(-0.6606542, 0, 0.7504898, 0, 1, 0, -0.7504898, 0, -0.6606542, 0.38440722, 0.00012207031, 0.31964672)
-progress = 0.7578063
+transform = Transform3D(-0.37684318, 0, -0.9261145, 0, 1, 0, 0.9261145, 0, -0.37684318, 0.24495609, 0.00012207031, -0.42806906)
+progress = 2.8983974
 
 [node name="RedPikmin8" parent="CutsceneManager/NPCPath/Pikmin2Follow" unique_id=1363451342 instance=ExtResource("2_red")]
 transform = Transform3D(0.9092359, 0, -0.41628072, 0, 0.9999999, 0, 0.41628072, 0, 0.9092359, 1.5120721, 0.021232886, 0.50449467)
 
 [node name="Pikmin3Follow" type="PathFollow3D" parent="CutsceneManager/NPCPath" unique_id=977280908]
-transform = Transform3D(0.67503256, 0, 0.73757833, 0, 0.9999997, 0, -0.73757833, 0, 0.67503256, -0.30367842, 0.00012207031, 0.34581017)
-progress = 1.5156126
+transform = Transform3D(-0.13351949, 0, -0.99089015, 0, 0.9999997, 0, 0.99089015, 0, -0.13351949, 0.11662317, 0.00012207031, -0.4609756)
+progress = 2.7655697
 
 [node name="RedPikmin9" parent="CutsceneManager/NPCPath/Pikmin3Follow" unique_id=554429044 instance=ExtResource("2_red")]
 transform = Transform3D(-0.75424653, 0, 0.65659237, 0, 0.9999998, 0, -0.6565922, 0, -0.7542465, 1.1034036, 0.021232892, -0.17544794)

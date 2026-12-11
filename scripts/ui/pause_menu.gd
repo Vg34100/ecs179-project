@@ -15,6 +15,8 @@ extends CanvasLayer
 
 var pause_enabled: bool = true
 var paused_before_menu: bool = false
+signal pause_menu_opened
+signal pause_menu_closed
 
 func _ready() -> void:
 	hide()
@@ -57,6 +59,8 @@ func pause_game() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	show()
 	resume_button.grab_focus()
+	
+	pause_menu_opened.emit()
 
 
 func resume_game() -> void:
@@ -68,6 +72,8 @@ func resume_game() -> void:
 		get_tree().paused = false
 		
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	pause_menu_closed.emit()
 
 
 func restart_game() -> void:
