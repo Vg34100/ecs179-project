@@ -209,9 +209,77 @@ Teammates also added to the UI I built. Johnny added [mouse aiming](https://gith
 
 The original systems and these additions remain my teammates' individual contributions. 
 
-### Competency claims
+### Competency claim: Interaction Design (Mastered)
 
-[]
+I designed the HUD so players can read what is important at a glance and see the game reacts to what they do. In the last 30 seconds of the day, the timer red and flashes, so players notice the time is running out without reading the numbers. The squad count pops when it changes, and a "+N Pikmin!" message floats up when more Pikmin are made. Johnny previously made the captain's health system, but I turned the health bar to where it shakes when he gets hit, and flashes when the health gets low. I kept these effects short so they stand out without getting in the way. My goal was to make the game more interactive to the actions you choose to make as a player. 
+
+Every menu button has a normal, hover, pressed, and focus states, and focus moves to the first button when a menu opens. I did this so keyboard and controller plays can always see what is selected.
+
+At the class festival, players outside the team tried the game. I noticed that majority of the people were  lost and didn't know things like going back to the Onion to unlock new colors. After the festival, Pablo added more hints to the HUD. A limitation is that it was hard for me to tell what was missing from a new player's perspective, because I already knew how the gaem works. The festival showed me that the HUD was good at showing what happened, but not at telling what the player should do next.
+
+**Evidence:** [flashing timer](https://github.com/Vg34100/ecs179-project/commit/da587ec778f21a07a8e8586533542533c98d4324), [squad pop and Pikmin popup](https://github.com/Vg34100/ecs179-project/commit/d2dfbba4ef5659674a96434e1df764acfac44625),[health bar and hit juice](https://github.com/Vg34100/ecs179-project/commit/fe46e62b51b9da2829b657d27a83f83305b766b5), [button styles](https://github.com/Vg34100/ecs179-project/commit/287c1edeaf46ec0385b29aed0519a6f941efb84c).
+
+### Competency claim: Interaction Loops (Mastered)
+
+The core loop is: gather Pikmin, throw them at enemies, carry the bodies to the Onion, get more Pikmin, and use the bigger squad to carry treasure. I made the HUD show each step so the player can see the loop is working. The squad count shows how many Pikmin that are following you, the "+N Pikmin!" pop confirms when the Onion makes new Pikmin, and the treasure counter shows the progress toward finishing the day. The timer adds pressure, so every trip you have to decide whether you want to grow your squad or go for the treasure. When the time runs out or all the treasure is collected, the end of day screen closes the day and next day continues to be a bigger loop. 
+
+On Day 3 I added a second loop on top: find an Onion, unlock a new color, and use it to get past hazards that require that color. I kept Pablo's single "Next Day / Play Again" button instead of adding a separate Continue button, because players can restart the level from the main menu. 
+
+A limitation is that the HUD shows the result of each step but not what to do next. Henry's tutorial now teaches the controls, but we didn't have it yet at the festival, and many players didn't know what the goal was. They didn't realize they were supposed to collect treasure before the time ran out. The HUD shows the treasure counter and timer, but never explains them, so more hints would help new players understand the loop. 
+
+**Evidence:** [treasure count](https://github.com/Vg34100/ecs179-project/commit/cb0fe89ab10034a692ff063e772a1c3694c1c47d), [end of day screen](https://github.com/Vg34100/ecs179-project/commit/e7b266c058621a82d7f459ad23e75cb2c8c29545), [HUD](https://github.com/Vg34100/ecs179-project/commit/1604d1c6826218e62c3cc541a4e7b4f2f74c6c1c), and [harder Day 3](https://github.com/Vg34100/ecs179-project/commit/b1dd6972c9d4fcee2022367db180a7066185893a).
+
+### Competency claim: Evaluation and Iteration (Mastered)
+
+When playing Day 3, I felt that it was too easy. I could finish in two minutes with a large squad count of every color and never needed a real game plan. I decided the problem was that the color rules never mattered, so I made it where the player only starts with red Pikmin and placed yellow and blue Onions behind water and fire geysers. This makes the player earn each color and then use it. I added more treasures, enemies, and obstacles throughout the map. I also added a final gauntlet guarded with electric gates, water geysers, and fire geysers, ending in a heavy treasure, so it tests both the color and squad size. I kept the timer the same amount, so the challenge is coming from planning, and not rushing. 
+
+After the redesign I played it again and found two ways to skip the obstacles. The fire around the hill did not need to be destroyed, so I moved it to on top next to the treasure. The tunnel had no obstacle, so I added a dirt wall that has to be broken first. In world 2, I noticed that you can jump over the border walls and run in the void, so I raised the collisions but kept it to where it doesn't block the camera. 
+
+At the festival, I watched players outside my team try the game, and Day 3 turned out to be way too hard for them, mostly because they didn't know what to do next. When I tested Day 3 myself, it felt balanced, but I already knew the rules and controls, so I couldn't see this. The festival showed me that my changes made the level harder to understand, not just harder to play. 
+
+**Evidence:** [harder Day 3](https://github.com/Vg34100/ecs179-project/commit/b1dd6972c9d4fcee2022367db180a7066185893a) and [world 2 border walls](https://github.com/Vg34100/ecs179-project/commit/749efaadc3f0060cf9678f7ce200409d45788677).
+
+### Competency claim: Versioning and Team Development (Mastered)
+
+Throughout the project, I used Git and GitHub to merge my interface work with my changes. I kept each commit focused on one change and skipped Godot's automatic .import files. I also used prefixes like feat:, style:, or fix:, to show what kind of change I am making. Teammates often pushed while I was still working. When that happened, I committed my work first, fetched, checked whether anyone changed the same files, and then pulled, so I never overwrote anyone's work. I also merged Pablo's [PR #2](https://github.com/Vg34100/ecs179-project/pull/2) into his obstacle branch, which reached main through PR #1, and later built my Onion redesign on top of it. When I noticed navigation.gd.uid was missing from the pathfinding commit, I opened [PR #3](https://github.com/Vg34100/ecs179-project/pull/3) on its own branch instead of pushing to main. The script was Johnny's, so I used the same review process and let Johnny approve the change. He reviewed and merged it. 
+
+I also ran into two problems. When I merged PR #2, I didn't realize at first that it targeted the obstacle branch instead of main. Later, a pull failed because my project folder had untracked files. I checked that they weren't my own changes, discarded them, and pulled again. In the future projects, I would check a PR's target branch before merging and keeping unnecessary files out of my repository folder. 
+
+### Competency claim: Debugging and Testing (Developed)
+
+While playtesting world 2, I found that I was able to jump out of the map from the JumpLog and the steps. The walls' collision was only 1.3 units tall, so I raised it. My first attempt didn't fully fix it, so I went back, resized them, and repeated the same jumps. 
+
+On Day 3, Godot warned that the tunnel dirt wall's non-uniform scale could make physics behave wrong. I think notice that it tended to lag around tunnel, so I reset the scale and resized the collision shape and model instead. I retested that the Pikmin can break and go through the tunnel to carry a treasure. A limitation is that I tested these by playing them myself. If the levels change later, someone would have to replay them to make sure the same bugs don't come back. 
+
+**Evidence:** [world 2 walls](https://github.com/Vg34100/ecs179-project/commit/749efaadc3f0060cf9678f7ce200409d45788677) and [tunnel wall fix](https://github.com/Vg34100/ecs179-project/commit/4bb303ff7fda4132d10a75bb9f9046d55f335512).
+
+### Competency claim: Code Standards and Review (Developed)
+
+I tried to write my UI code my teammates could safely change. In the Onion menu script, I used unique names instead of long node paths, so the layout can be rearranged without breaking the code. In HUD script, I made settings like the day length, warning time, and low health threshold editable in the Inspector, so anyone can adjust them without changing the code.  
+
+I also reviewed Henry's tunnel code after pathfinding was added. I pointed out comments that still described carrying as a straight line with no pathfinding, which can mislead someone placing new tunnels. I suggested new wording and let him know to check my comments, and he later fixed it. My comments focused more on readability rather than bugs. 
+
+**Evidence:** [comment in tunnel.gd](https://github.com/Vg34100/ecs179-project/commit/033c1e95d65f827174066c253735ec86564e656e), and [his README](https://github.com/Vg34100/ecs179-project/commit/e23d7d6fdba4846dcdd3652b65dd31a88d3be337#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5). [his tunnel fix](https://github.com/Vg34100/ecs179-project/commit/b46e1fda473489313e39ac1819f6f17fe6b9cb06), and [his README fix](https://github.com/Vg34100/ecs179-project/commit/d6a2fb75874d659090040b900a0b2f309a3d32b2).
+
+### Competency claim: Design Context (Developed)
+
+Since our game is based on Pikmin, I modeled the HUD after the series. Like in Pikmin, the squad count sits in the bottom corner and the selected Pikmin type in the other, so players who know the series can find information where they expect it. The day bar at the top gives the same sense of a day running out that the series uses. 
+
+For trailer and press kit I looked at how real indie games are presented. The trailer tells a quick story with captions over gameplay and ends on the title, so the viewers understand the game in under a minute. The press kit gives the basic info someone would need to write about the game: factsheet, screenshots, and credits. Since the game is based on Pikmin, I added a note that it's a fan project not affiliated with Nintendo. 
+
+**Evidence:** [trailer](https://drive.google.com/drive/home?dmr=1&ec=wgc-drive-hero-goto) and [press kit](https://sites.google.com/ucdavis.edu/not-pikmin-press-kit/home). 
+
+### Competency claim: System Interrelations (Developed)
+
+The HUD depends on systems my teammates built: the squad, Onion storage, treasure delivery, captain health, and the day flow. For the "+N Pikmin!" popup I count Pikmin both on the field and in Onion storage, because the field limit can send them straight into storage. 
+
+On Day 3 I designed around how systems affect each other. Each hazard only lets one color through, and the Onion pickups unlock new colors, so the hazards can affect the order players progress. The heavy final treasure needs a squad close to the field limit. I also learned that when walls move, the navigation mesh has to be rebaked or Pikmin will still walk where the old walls were. A limitation is that with so many systems connected, I couldn't test every situation a player might run into, so some cases can leave a player stuck.
+
+**Evidence:** [squad pop and popup](https://github.com/Vg34100/ecs179-project/commit/d2dfbba4ef5659674a96434e1df764acfac44625) and [Day 3](https://github.com/Vg34100/ecs179-project/commit/b1dd6972c9d4fcee2022367db180a7066185893a).
+
+### Individual contribution and assistance
+
+My individual contribution focused on the user interface (HUD, pause menu, controls screen, end of day screen, Onion menu redesign, and the title screen), the trailer and press kit. I used AI assistance for implementation guidance, debugging, and Godot features. I did the actual building, designing, level design, testing, press kit and trailer. My teammates built the systems my work depends on, including gameplay logic, movement, audio, levels, and pathfinding. 
 
 ---
 ## Pei Yu Lin / Jasmine - LinpyJasmine
