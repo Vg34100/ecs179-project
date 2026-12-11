@@ -755,6 +755,10 @@ The implementation of the pause menu and ui did not originally account for how I
 
 The introductory cutscene was hard to get right, it needed to be long enough that the player was able to read the (small amount) of exposition while also not so fast in which the cutscene was over while the player was still reading. Currently, it is lined up so that if a player only presses confirm after the text has finished typing, the cutscene will hit its final scene when the player gets to the final text box. I played around with a lot of different durations, camera angles, and transitions. If I were to do something different, it would be to implement a logic that allows the cut to immediately happen when the player gets to the final textbox, but this most likely would involve making it a separate cutscene that plays immediately after. Additionally the pikmin’s movements all share the same path, but after trying different speeds and variations, I found mixing their directions also helped to break up the homogeneity to make the scene feel frantic as intended. 
 
+### AI Disclosure
+
+I used AI to help debug and suggest test cases, but the architecture was written and designed by me.
+
 ## Credits and external resources
 
 | Resource | Use / attribution |
