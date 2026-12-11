@@ -17,8 +17,17 @@ var pause_enabled: bool = true
 var paused_before_menu: bool = false
 signal pause_menu_opened
 signal pause_menu_closed
+var web_document
+var pointer_lock_callback
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		# The browser can consume Esc before Godot sees it. Listen for capture ending.
+		web_document = JavaScriptBridge.get_interface("document")
+		pointer_lock_callback = JavaScriptBridge.create_callback(on_pointer_lock_changed)
+		web_document.addEventListener("pointerlockchange", pointer_lock_callback)
+	InputHints.changed.connect(update_control_hints)
+	update_control_hints()
 	hide()
 	controls_panel.hide()
 	resume_button.pressed.connect(resume_game)
@@ -36,6 +45,20 @@ func _ready() -> void:
 	
 	sensitivity_slider.value = PlayerAim.mouse_cursor_speed
 	sensitivity_slider.value_changed.connect(set_cursor_speed)
+
+
+func _exit_tree() -> void:
+	if web_document != null:
+		web_document.removeEventListener("pointerlockchange", pointer_lock_callback)
+
+
+func on_pointer_lock_changed(_arguments: Array) -> void:
+	if web_document.pointerLockElement == null and not get_tree().paused:
+		pause_game()
+
+
+func update_control_hints() -> void:
+	controls_panel.get_node("VBoxContainer/Label2").text = InputHints.controls_text()
 
 
 func _unhandled_input(event: InputEvent) -> void:

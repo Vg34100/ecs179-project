@@ -26,14 +26,8 @@ func _ready() -> void:
 
 
 func update_aim(direction: Vector3, delta: float) -> void:
-	# right stick aims as well as turning the camera, even in mouse mode.
-	var look := Input.get_vector("look_left", "look_right", "look_up", "look_down")
-	if look.length_squared() > 0.0:
-		var cursor_direction := Vector3(look.x, 0.0, look.y)
-		cursor_direction = cursor_direction.rotated(Vector3.UP, player.get_node("CameraPivot").rotation.y)
-		aim_offset += cursor_direction * aim_speed * delta
-	elif not mouse_aim:
-		# keep movement aiming when mouse aiming is switched off.
+	# Controller aiming follows movement. The right stick only turns the camera.
+	if InputHints.using_controller or not mouse_aim:
 		aim_offset += direction * aim_speed * delta
 	aim_offset = aim_offset.limit_length(aim_max_distance)
 	aim_target = player.global_position + aim_offset
@@ -60,6 +54,13 @@ func update_aim(direction: Vector3, delta: float) -> void:
 	elif not update_obstacle_aim():
 		update_carryable_aim()
 	player.get_node("AimTarget").global_position = aim_target + Vector3.UP * 0.03
+	# Brackets identify the snapped target; the ground circle still shows the throw.
+	var marker: Sprite3D = player.get_node("LockOn")
+	marker.visible = is_instance_valid(aim_enemy) or is_instance_valid(aim_carryable) or is_instance_valid(aim_obstacle)
+	if marker.visible:
+		marker.global_position = aim_target + Vector3.UP * 0.6
+		marker.modulate = aim_material.albedo_color
+		marker.scale = Vector3.ONE * (1.2 if is_instance_valid(aim_enemy) and aim_enemy.allows_latching else 1.0)
 
 
 func get_throw_origin() -> Vector3:

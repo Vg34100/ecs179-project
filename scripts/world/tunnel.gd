@@ -5,7 +5,7 @@ extends Node3D
 # enemies and carried treasure can all go through it. The roof fades out while
 # Olimar is inside so the camera can still see him and his squad.
 # Line the tunnel up with the path from a treasure to the ship, because carried
-# objects walk in a straight line to their delivery point.
+# Carried Objects follow the navigation mesh, so breake the NavigationRegion3D after moving a tunnel
 
 @export var length: float = 6.0:
 	set(value):
@@ -66,6 +66,8 @@ func rebuild() -> void:
 	add_box(rock, "RightWall", Vector3(wall_x, total_height * 0.5, 0.0), wall_size, wall_material)
 
 	roof_material = make_material(rock_color)
+	# Keep one rendering mode. Switching it on entry can stall web shader compilation.
+	roof_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	var roof_height := total_height - inner_height
 	add_box(rock, "Roof", Vector3(0.0, inner_height + roof_height * 0.5, 0.0),
 		Vector3(inner_width, roof_height, length), roof_material)
@@ -135,13 +137,8 @@ func _on_body_exited(body: Node3D) -> void:
 func fade_roof(alpha: float) -> void:
 	if fade_tween != null:
 		fade_tween.kill()
-	# only use transparency while faded. opaque rock sorts and shadows better.
-	roof_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	fade_tween = create_tween()
 	fade_tween.tween_property(roof_material, "albedo_color:a", alpha, fade_time)
-	if alpha >= 1.0:
-		fade_tween.tween_callback(func() -> void:
-			roof_material.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED)
 
 
 func is_roof_faded() -> bool:

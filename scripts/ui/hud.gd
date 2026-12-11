@@ -7,14 +7,15 @@ extends CanvasLayer
 @export var day_length: float = 300.0 # seconds in one day.
 @export var warning_time: float = 30.0 # seconds left when timer starts flashing. 
 @export_file("*.tscn") var next_level: String = "" # level to load after winning this one. leave empty on the last day.
+@export var is_tutorial: bool = false # no timer, and the lessons decide when it ends.
 @export var low_health: int = 2 # health left when the bar starts flashing. 
 
 const WARNING_COLOR = Color("ff4d4dff")
 
-const TYPE_COLORS = {
-	Pikmin.Type.RED: Color("ef2b30"),
-	Pikmin.Type.YELLOW: Color("ffe735"),
-	Pikmin.Type.BLUE: Color("287df5"),
+const TYPE_PORTRAITS = {
+	Pikmin.Type.RED: preload("res://assets/ui/red_pikmin.png"),
+	Pikmin.Type.YELLOW: preload("res://assets/ui/yellow_pikmin.png"),
+	Pikmin.Type.BLUE: preload("res://assets/ui/blue_pikmin.png"),
 } 
 
 var time_left: float = 0.0
@@ -22,6 +23,8 @@ var squad: PlayerSquad
 var day_over: bool = false
 var advance_to_next_day: bool = false
 var treasure_count: int = 0
+var pikmin_lost: int = 0
+var treasure_tween: Tween
 var treasure_total: int = 0
 var captain: Node
 var last_health: int = -1
@@ -36,7 +39,7 @@ var popup_tween: Tween
 @onready var time_label: Label = %TimeLabel
 @onready var squad_label: Label = %SquadLabel
 @onready var field_label: Label = %FieldLabel
-@onready var type_icon: ColorRect = %TypeIcon
+@onready var type_icon: TextureRect = %TypeIcon
 @onready var type_label: Label = %TypeLabel
 @onready var day_end_screen: Control = %DayEndScreen
 @onready var day_end_summary: Label = %DayEndSummary
@@ -53,9 +56,12 @@ var popup_tween: Tween
 
 
 func _ready() -> void:
+	InputHints.changed.connect(update_control_hints)
+	update_control_hints()
 	time_left = day_length
 	$DayPanel/VBoxContainer/HBoxContainer/Label.text = "DAY %d" % day_number
 	day_bar.max_value = day_length
+	$DayPanel.visible = not is_tutorial
 	var player := get_tree().get_first_node_in_group("player")
 	if player:
 		captain = player
@@ -74,12 +80,20 @@ func _ready() -> void:
 			point.connect("treasure_collected", on_treasure_collected)
 	update_treasure_label()
 	main_menu_button.pressed.connect(go_to_title_screen)
+	for onion in get_tree().get_nodes_in_group("onions"):
+		onion.upgrade_received.connect($UpgradeNotice.add_notice)
+
+
+func update_control_hints() -> void:
+	$TypePanel/HBoxContainer/VBoxContainer/HintLabel.text = "L / R to switch" if InputHints.using_controller else "Z / C to switch"
+	$PauseHint.text = "+: Pause / Controls" if InputHints.using_controller else "Esc: Pause / Controls"
 
 
 func _process(delta: float) -> void:
 	if day_over:
 		return
-	update_timer(delta)
+	if not is_tutorial:
+		update_timer(delta)
 	update_squad_info()
 	update_health()
 
@@ -123,7 +137,7 @@ func update_squad_info() -> void:
 	var selected := squad.selected_type
 	var count := squad.count_type(selected)
 	type_label.text = "%s x%d" % [squad.TYPE_NAMES[selected], count]
-	type_icon.color = TYPE_COLORS[selected]
+	type_icon.texture = TYPE_PORTRAITS[selected]
 	# Juice: fade the icon when you have none of this type.
 	type_icon.modulate.a = 1.0 if count > 0 else 0.35
 
@@ -160,6 +174,11 @@ func on_captain_died() -> void:
 	day_end_title.text = "Captain Down!"
 
 
+func record_pikmin_death() -> void:
+	# Count actual deaths, not deposits or other changes to the field population.
+	pikmin_lost += 1
+
+
 func end_day(won: bool = false) -> void:
 	if day_over:
 		return
@@ -168,6 +187,9 @@ func end_day(won: bool = false) -> void:
 	pause_menu.pause_enabled = false	
 		
 	day_over = true
+	$UpgradeNotice.hide()
+	pikmin_popup.hide()
+	%PikminLost.text = "Pikmin lost: %d" % pikmin_lost
 	advance_to_next_day = won and next_level != "" and allow_day_advance
 	play_again_button.text = "Next Day" if advance_to_next_day else "Play Again"
 	var total := get_tree().get_nodes_in_group("pikmin").size()
@@ -179,10 +201,19 @@ func end_day(won: bool = false) -> void:
 	else:
 		day_end_title.text = "Day Over!"
 		day_end_summary.text = "Treasure: %d / %d\nPikmin: %d" % [treasure_count, treasure_total, total]
+	if won and is_tutorial:
+		show_tutorial_summary()
 	day_end_screen.show()
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	play_again_button.grab_focus()
+
+
+func show_tutorial_summary() -> void:
+	day_end_title.text = "Tutorial Complete!"
+	day_end_summary.text = "In a real day, bring every treasure to your ship\nbefore the timer at the top runs out.\n\nBig Bulborbs: throw Pikmin onto their backs!\nForgot a button? Press pause, then Controls."
+	%PikminLost.get_parent().hide()
+	play_again_button.text = "Start Day 1"
 
 
 func play_again() -> void:
@@ -207,7 +238,15 @@ func count_treasure() -> int:
 func on_treasure_collected() -> void:
 	treasure_count += 1
 	update_treasure_label()
-	if treasure_count >= treasure_total:
+	$UpgradeNotice.add_notice("Treasure collected!", "%d / %d treasures delivered to the ship." % [treasure_count, treasure_total])
+	GameAudio.play_at(&"select", captain.global_position)
+	if treasure_tween != null:
+		treasure_tween.kill()
+	treasure_label.pivot_offset = treasure_label.size * 0.5
+	treasure_label.scale = Vector2.ONE * 1.15
+	treasure_tween = create_tween()
+	treasure_tween.tween_property(treasure_label, "scale", Vector2.ONE, 0.25)
+	if treasure_count >= treasure_total and not is_tutorial:
 		end_day(true)
 
 

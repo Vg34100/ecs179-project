@@ -10,9 +10,17 @@ var effect: Effect = Effect.NONE
 var time_left: float = 0.0
 var grace_left: float = 0.0
 var escape_direction := Vector3.ZERO
+var cue_time: float = 0.0
+
+const DANGER_ICONS = [null,
+	preload("res://assets/ui/danger_fire.svg"),
+	preload("res://assets/ui/danger_water.svg"),
+	preload("res://assets/ui/danger_electric.svg"),
+]
 
 @onready var pikmin: Pikmin = get_parent()
 @onready var status: Label3D = $"../HazardStatus"
+@onready var icon: Sprite3D = $"../DangerIcon"
 
 
 func affect(kind: Effect, source: Vector3) -> void:
@@ -40,12 +48,20 @@ func affect(kind: Effect, source: Vector3) -> void:
 	status.text = ["", "Burning!", "Drowning!", "Shocked!"][kind]
 	status.modulate = [Color.WHITE, Color.ORANGE_RED, Color.DEEP_SKY_BLUE, Color.YELLOW][kind]
 	status.show()
+	icon.texture = DANGER_ICONS[kind]
+	icon.modulate = Color.WHITE
+	icon.show()
+	cue_time = 0.0
 
 
 func update(delta: float) -> void:
 	grace_left = maxf(0.0, grace_left - delta)
+	cue_time += delta
 	if effect == Effect.NONE:
 		return
+	# The danger icon pulses faster as the rescue window runs out.
+	icon.modulate.a = 0.65 + 0.35 * sin(cue_time * (12.0 if time_left < 1.0 else 6.0))
+	icon.position.y = 1.1 + sin(cue_time * 6.0) * 0.05
 	# leaving the source doesn't cure it. the whistle gives the player a rescue window.
 	time_left -= delta
 	if time_left <= 0.0:
@@ -62,5 +78,6 @@ func rescue() -> void:
 	time_left = 0.0
 	grace_left = rescue_grace
 	status.hide()
+	icon.hide()
 	pikmin.state = Pikmin.State.IDLE
 	pikmin.velocity = Vector3.ZERO

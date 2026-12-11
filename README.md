@@ -12,9 +12,9 @@ This is our ECS 179 final project. You control Olimar and decide where to send y
 | --- | --- |
 | Play in your browser | [] itch.io link and tested browser |
 | Gameplay demonstration | [Watch the 32 second recording](.github/videos/gameplay-demo.mp4), captured in Godot with scripted controls |
-| Trailer | [] watch link |
+| Trailer | [Watch link](https://drive.google.com/file/d/12GxW-who6Igu_RKk9ev8HHVlLap3MrOt/view?usp=sharing)|
 | Original trailer file | [] class Drive upload link |
-| Press kit | [] |
+| Press kit | [Not Pikmin press kit](https://sites.google.com/ucdavis.edu/not-pikmin-press-kit/home) |
 | Initial plan | [] team's completed plan |
 | Progress reports | [] |
 | Festival slides | [] link to our slides |
@@ -23,7 +23,7 @@ This is our ECS 179 final project. You control Olimar and decide where to send y
 
 ## How to play
 
-Choose **Start** to play Day 1. Whistle the nearby Pikmin into your squad, select a color, and throw them at an enemy or toward an object. The landing circle and arc show where a throw is aimed. The right stick turns the camera and steers the reticle, including aiming closer or further away. It works with either mouse aiming setting. Nearby targets have aim assistance, and throws locked onto a living enemy adjust toward it while airborne.
+Choose **Start** to play Day 1. Whistle the nearby Pikmin into your squad, select a color, and throw them at an enemy or toward an object. The landing circle and arc show where a throw is aimed. The left stick moves Olimar and steers the reticle, including aiming closer or further away. The right stick turns the camera. Controller aiming works with either mouse aiming setting. Nearby targets have aim assistance, and throws locked onto a living enemy adjust toward it while airborne.
 
 Large Bulborbs can carry attacking Pikmin on their backs and shake them off. Dwarf Bulborbs take a strong landing hit. Whistle Pikmin back when you want to interrupt their job or keep them out of danger.
 
@@ -31,28 +31,33 @@ Idle Pikmin near a carryable object try to carry it. The count above the object 
 
 Near the Onion, open its menu to store or withdraw followers. The field cap includes Pikmin outside your squad, including workers and airborne Pikmin. Food produced beyond that cap goes into storage. Onion storage and upgrades reset when the level restarts or changes.
 
-Also includes a squad charge command and bonus enemy damage for red Pikmin. Mouse aiming is enabled by default and can be changed in the pause menu's controls panel. In that mode, the mouse steers the reticle; hold the middle mouse button or left Alt to rotate the camera. Turning mouse aiming off lets movement steer the reticle too.
+Delivering a colored Onion releases three starters of that color, with overflow going into storage. If the field is full and none of the new color are outside, one delivery carrier is replaced with that color and the other two starters go into storage.
+
+After a Pikmin dies, the Onion checks whether an unlocked color has no Pikmin in the field or storage and produces one rescue Pikmin if needed. At the field cap, that Pikmin goes into storage. Workers still count as alive. Running out of time or losing Olimar still ends the day.
+
+Rush sends only the selected Pikmin color toward the cursor; other colors keep following. Red Pikmin deal bonus enemy damage. With an empty squad, the throw button punches one nearby enemy for 2 damage. Mouse aiming is enabled by default and can be changed in the pause menu's controls panel. In that mode, the mouse steers the reticle; hold the middle mouse button or left Alt to rotate the camera. Turning mouse aiming off lets movement steer the reticle too.
 
 ### Controls
 
-Controller buttons use Xbox names.
+Face buttons use Godot's standard A/B/X/Y mapping. Shoulder and trigger controls are L/R and ZL (LB/RB and LT on Xbox controllers). Hints switch between controller and keyboard when either is used.
 
 | Action | Keyboard / mouse | Controller |
 | --- | --- | --- |
 | Move | WASD | Left stick |
-| Aim | Mouse, or WASD with mouse aiming off | Right stick |
+| Aim | Mouse, or WASD with mouse aiming off | Left stick |
 | Rotate camera | Hold middle mouse / left Alt and move mouse, or just mouse with mouse aiming off | Right stick |
 | Throw selected color | Left click | A |
 | Hold whistle | Q or right click | B |
-| Dismiss squad | E | X |
-| Charge | F (also used for Onion interaction) | RT |
-| Previous / next color | Z / C | LB / RB |
-| Jump and start the squad's delayed jump | Space | Click left stick |
-| Open / close Onion menu nearby | F | Y |
-| Pause / controls; close Onion menu | Escape | Start; B goes back in menus |
+| Dismiss squad | E | Hold Y |
+| Rush | R | Tap Y |
+| Previous / next color | Z / C | L / R |
+| Jump and start the squad's delayed jump | Space | X |
+| Open Onion menu nearby | F | D-pad Up |
+| Pause / controls; close Onion menu | Escape | +; B goes back in menus |
+| Look ahead / face camera forward | Tab | ZL |
 | Menu navigation | Mouse or keyboard UI controls | D-pad / left stick; A confirms; B goes back |
 
-In the Onion menu, LB/RB also switches between unlocked colors. Press down from the color cards to reach Amount, then use left/right to adjust it. Press down again for Withdraw, or left from Withdraw for Deposit. A confirms the focused button; B or Y closes the menu.
+In the Onion menu, L/R also switches between unlocked colors. Press down from the color cards to reach Amount, then use left/right to adjust it. Press down again for Withdraw, or left from Withdraw for Deposit. A confirms the focused button; B or + closes the menu.
 
 ### Extra scenes
 
@@ -88,7 +93,6 @@ The XML files are snapshots of actual runs, not proof that every future revision
 - Onion storage, unlocked colors, and capacity do not persist between levels.
 - Obstacle and progression encounters are currently demonstrated in separate test worlds.
 - The Onion menu is a basic functional version.
-- F is currently shared between charge and Onion interaction.
 - [] Add remaining bugs, browser issues, and unfinished features found during final testing.
 
 ## Team
@@ -99,7 +103,7 @@ The XML files are snapshots of actual runs, not proof that every future revision
 | Jocelyn Vu | [jocelynvu](https://github.com/jocelynvu) | User Interface and Input | Press Kit and Trailer |
 | Pei Yu Lin / Jasmine | [LinpyJasmine](https://github.com/LinpyJasmine) | Movement/Physics | Audio |
 | Henry Nguyen | [henrynguyen05](https://github.com/henrynguyen05) | Level and World Designer | Gameplay Testing |
-| Johnny Betmansour | [] | AI and Behavior Designer | Player Onboarding and Tutorial Design |
+| Johnny Betmansour | [jbetmans](https://github.com/jbetmans) | AI and Behavior Designer | Player Onboarding and Tutorial Design |
 | William Tulius | [] | User Interface and Input | [] |
 
 The roles organize our work. The sections below describe individual contributions and should be updated as more work is integrated.
@@ -168,25 +172,114 @@ The [gameplay recording](.github/videos/gameplay-demo.mp4) shows a delivery bein
 ---
 ## Jocelyn Vu — jocelynvu
 
-### Main role: []
+### Main role: User Interface and Input
 
-[]
+My contribution covers the menus and on-screen information the player sees from the title screen to the end of Day 3: the HUD, pause menu, controls screen, Onion menu redesign, and title screen. My goal was to make the game feel responsive and easy to read: the player should always know what's happening and see the game react to what they do. 
 
-### Subrole: []
+- **HUD:** day timer with progress bar, squad count and field count, selected Pikmin type, treasure counter, and a pause hint. In the last 30 seconds of the day, the timer turns red and flashes. When the squad changes, the number pops, and a "+N Pikmin!" message floats up when new Pikmin are made. The health bar shakes when Olimar is hit and flashes when health is low. 
+- **Pause menu:** Resume, Restart, Controls, Main Menu, and Quit. It keeps running while the rest of the game is paused, and it opens with Escape or controller's + button.
+- **Onion menu redesign:** I replaced the first functional layout with three color cards that show stored counts, fade out locked colors, add an On Field bar, and center the open and close hint. 
+- **End of day screen:** shows whether the day was finished, time ran out, or the captain went down, with Next Day / Play Again and Main Menu buttons. Day 3 shows "Expedition Complete!"
+- **Title screen:** created a 2D background (sky, sun, moving clouds, hills, trees, dirt, grass, flowers) behind a 3D scene with the Onion, ship, a rubber duck, and a Dwarf Bulborb on the hill. Pikmin run in from both sides at different times, gather in the middle, and celebrate, then wander around. Smaller clouds move slower so they look farther away. A Levels menu lets players start any day directly, and Esc or B goes back.
+- **Visual style:** I picked the fonts (DynaPuff for titles and Balsamiq Sans for everything else) and gave every panel and button the same rounded corner style, with hover, pressed, and focus styles, so mouse, keyboard, and controller players can see what is selected. 
 
-[]
+The main implementation is in the [HUD](https://github.com/Vg34100/ecs179-project/blob/main/scripts/ui/hud.gd), [pause menu](https://github.com/Vg34100/ecs179-project/blob/main/scripts/ui/pause_menu.gd), [Onion menu](https://github.com/Vg34100/ecs179-project/blob/main/scripts/ui/onion_menu.gd), and [title screen](https://github.com/Vg34100/ecs179-project/blob/main/scripts/ui/title_screen.gd).
+
+Evidence: [HUD](https://github.com/Vg34100/ecs179-project/commit/1604d1c6826218e62c3cc541a4e7b4f2f74c6c1c), [pause menu](https://github.com/Vg34100/ecs179-project/commit/34cec26f6ff55d4a1b7bf66328d7008f1ce406b3), [controls screen](https://github.com/Vg34100/ecs179-project/commit/43169cdc491f83fa5ea0451c351a271afb4310aa), [end of day screen](https://github.com/Vg34100/ecs179-project/commit/e7b266c058621a82d7f459ad23e75cb2c8c29545), [win screen](https://github.com/Vg34100/ecs179-project/commit/586c103658c53909e6fe53fdccc935da143a020c), [flashing timer](https://github.com/Vg34100/ecs179-project/commit/da587ec778f21a07a8e8586533542533c98d4324), [treasure counter](https://github.com/Vg34100/ecs179-project/commit/cb0fe89ab10034a692ff063e772a1c3694c1c47d), [health bar and hit juice](https://github.com/Vg34100/ecs179-project/commit/fe46e62b51b9da2829b657d27a83f83305b766b5), [squad pop and Pikmin popup](https://github.com/Vg34100/ecs179-project/commit/d2dfbba4ef5659674a96434e1df764acfac44625), [Onion menu redesign](https://github.com/Vg34100/ecs179-project/commit/6bb2f8971f8f2be1e9bb81d2afcda3cb47ea5cb2), [fonts](https://github.com/Vg34100/ecs179-project/commit/fe0994eec75f16990f0aaaf1249a3f5cde03e304), [title screen redesign](https://github.com/Vg34100/ecs179-project/commit/2e29b4bd39241851a15c716acd96e3245f1b1662), [finished title screen](https://github.com/Vg34100/ecs179-project/commit/9797425f960d5089d496ed5b4f63dd21a7dcbb17), [level select](https://github.com/Vg34100/ecs179-project/commit/3b8036d9ca60b159fed34ccf1e20c315fa73cc0e).
+
+### Subrole: Press Kit and Trailer
+
+I made a 56-second trailer with a structure like a captioned game trailer. It opens on the title screen with a short story intro, shows one gameplay shot per core mechanic with a caption (Lead Your Squad, Fight Back, Grow Your Army, Every Color Has a Job, Bring the Treasure Home, Just Don't Let the Sun Go Down), and ends with the title. I recorded the clips in Godot and edited them in CapCut. The captions use the game's font and the title's outline style so they match the game.
+
+I also made a press kit website using Google Sites. It has the title header, the trailer, features, screenshots, factsheet, the story, controls, credits, system requirements, and a footer saying it is not affiliated with Nintendo. I kept the style consistent with the game by using the same green color and fonts, and the same control names as the in game controls screen. 
+
+Evidence: [trailer](https://drive.google.com/file/d/12GxW-who6Igu_RKk9ev8HHVlLap3MrOt/view?usp=sharing), [original trailer file](https://drive.google.com/file/d/1QiszHyTyHBkACLXxyJrffklbaZqGmSf7/view?usp=drive_link), and [press kit](https://sites.google.com/ucdavis.edu/not-pikmin-press-kit/home).
 
 ### Contributions outside these roles
 
-[]
+- **Day 3 difficulty:** Day 3 felt too easy when I played it, so I made the player start with only red Pikmin. Players have to find the yellow and blue Onions to unlock those colors. I also added water geysers around the yellow Onion and fire geysers on the ramp, so players need the right color to go through. I added three new treasures, and one of them sits on top of a hill guarded by fire geysers. At the end there's a gauntlet with an electric gate, a row of fire geysers, a row of water geysers, and a heavy final treasure guarded by a Bulborb. I also added more enemies throughout the map and a dirt wall blocking the tunnel. [See Harder Day 3](https://github.com/Vg34100/ecs179-.project/commit/b1dd6972c9d4fcee2022367db180a7066185893a)
+- **Level fixes:** While playtesting, I found that the player could jump over the world 2 border walls, so I [raised their collision height](https://github.com/Vg34100/ecs179-project/commit/749efaadc3f0060cf9678f7ce200409d45788677). I also fixed a warning on the tunnel dirt wall by [resizing its collision shape](https://github.com/Vg34100/ecs179-project/commit/4bb303ff7fda4132d10a75bb9f9046d55f335512) instead of stretching the whole wall. 
+- **Missing UID file:** After pulling the pathfinding update, I noticed it was missing the `navigation.gd.uid`, so Godot made a different one on each person's computer. Since it was Johnny's script, I opened [PR #3](https://github.com/Vg34100/ecs179-project/pull/3) instead of pushing to main, so he could check it first. He reviewed and merged it.
 
 ### Joint contributions
 
-[]
+My UI is built on top of systems my teammates made. The HUD shows Pablo's squad, Onion storage, and treasure systems, and my health bar uses Johnny's [captain health system](https://github.com/Vg34100/ecs179-project/commit/15b93fdb2afad3c62e59d19b34514c041e5fb985). My Onion menu redesign is based on Pablo's [original Onion menu](https://github.com/Vg34100/ecs179-project/commit/7147971a121042f42c37c592a41774ef2d125834) and storage logic, and I merged his [Onion PR #2](https://github.com/Vg34100/ecs179-project/pull/2). My end of the day screen uses his next level setting to move from one day to the next. 
 
-### Competency claims
+Teammates also added to the UI I built. Johnny added [mouse aiming](https://github.com/Vg34100/ecs179-project/commit/5d2901ca838caccfefa650b24c77b31201afe552) to the pause menu, and Pablo added [gameplay feedback](https://github.com/Vg34100/ecs179-project/commit/6eca186f0b2abf84e9afa56e209d08bbffd55642) and [controller and browser input](https://github.com/Vg34100/ecs179-project/commit/da7216f3101a3c64ebd55c2798dc32b9fcf41e80#diff-42f699c5e3406aedeea28688f204e6452571ea72cb2d56063fcf718b3390dcbe), including Pikmin portraits and controller hints in the HUD. Jasmine first added practice day buttons to the title screen. I later [removed them](https://github.com/Vg34100/ecs179-project/commit/0ab8bfe582d1553da05c6ee2a3739c3b53d4235f) to clean up the menu, then added a [Levels menu](https://github.com/Vg34100/ecs179-project/commit/3b8036d9ca60b159fed34ccf1e20c315fa73cc0e) so players can still start any day directly. Henry built the Day 3 layout and the [tunnel](https://github.com/Vg34100/ecs179-project/commit/033c1e95d65f827174066c253735ec86564e656e), and Jasmine built world 2. My work on those levels focused more on difficulty and fixes, not building the levels themselves. 
 
-[]
+The original systems and these additions remain my teammates' individual contributions. 
+
+### Competency claim: Interaction Design (Mastered)
+
+I designed the HUD so players can read what is important at a glance and see the game reacts to what they do. In the last 30 seconds of the day, the timer red and flashes, so players notice the time is running out without reading the numbers. The squad count pops when it changes, and a "+N Pikmin!" message floats up when more Pikmin are made. Johnny previously made the captain's health system, but I turned the health bar to where it shakes when he gets hit, and flashes when the health gets low. I kept these effects short so they stand out without getting in the way. My goal was to make the game more interactive to the actions you choose to make as a player. 
+
+Every menu button has a normal, hover, pressed, and focus states, and focus moves to the first button when a menu opens. I did this so keyboard and controller plays can always see what is selected.
+
+At the class festival, players outside the team tried the game. I noticed that majority of the people were  lost and didn't know things like going back to the Onion to unlock new colors. After the festival, Pablo added more hints to the HUD. A limitation is that it was hard for me to tell what was missing from a new player's perspective, because I already knew how the gaem works. The festival showed me that the HUD was good at showing what happened, but not at telling what the player should do next.
+
+**Evidence:** [flashing timer](https://github.com/Vg34100/ecs179-project/commit/da587ec778f21a07a8e8586533542533c98d4324), [squad pop and Pikmin popup](https://github.com/Vg34100/ecs179-project/commit/d2dfbba4ef5659674a96434e1df764acfac44625),[health bar and hit juice](https://github.com/Vg34100/ecs179-project/commit/fe46e62b51b9da2829b657d27a83f83305b766b5), [button styles](https://github.com/Vg34100/ecs179-project/commit/287c1edeaf46ec0385b29aed0519a6f941efb84c).
+
+### Competency claim: Interaction Loops (Mastered)
+
+The core loop is: gather Pikmin, throw them at enemies, carry the bodies to the Onion, get more Pikmin, and use the bigger squad to carry treasure. I made the HUD show each step so the player can see the loop is working. The squad count shows how many Pikmin that are following you, the "+N Pikmin!" pop confirms when the Onion makes new Pikmin, and the treasure counter shows the progress toward finishing the day. The timer adds pressure, so every trip you have to decide whether you want to grow your squad or go for the treasure. When the time runs out or all the treasure is collected, the end of day screen closes the day and next day continues to be a bigger loop. 
+
+On Day 3 I added a second loop on top: find an Onion, unlock a new color, and use it to get past hazards that require that color. I kept Pablo's single "Next Day / Play Again" button instead of adding a separate Continue button, because players can restart the level from the main menu. 
+
+A limitation is that the HUD shows the result of each step but not what to do next. Henry's tutorial now teaches the controls, but we didn't have it yet at the festival, and many players didn't know what the goal was. They didn't realize they were supposed to collect treasure before the time ran out. The HUD shows the treasure counter and timer, but never explains them, so more hints would help new players understand the loop. 
+
+**Evidence:** [treasure count](https://github.com/Vg34100/ecs179-project/commit/cb0fe89ab10034a692ff063e772a1c3694c1c47d), [end of day screen](https://github.com/Vg34100/ecs179-project/commit/e7b266c058621a82d7f459ad23e75cb2c8c29545), [HUD](https://github.com/Vg34100/ecs179-project/commit/1604d1c6826218e62c3cc541a4e7b4f2f74c6c1c), and [harder Day 3](https://github.com/Vg34100/ecs179-project/commit/b1dd6972c9d4fcee2022367db180a7066185893a).
+
+### Competency claim: Evaluation and Iteration (Mastered)
+
+When playing Day 3, I felt that it was too easy. I could finish in two minutes with a large squad count of every color and never needed a real game plan. I decided the problem was that the color rules never mattered, so I made it where the player only starts with red Pikmin and placed yellow and blue Onions behind water and fire geysers. This makes the player earn each color and then use it. I added more treasures, enemies, and obstacles throughout the map. I also added a final gauntlet guarded with electric gates, water geysers, and fire geysers, ending in a heavy treasure, so it tests both the color and squad size. I kept the timer the same amount, so the challenge is coming from planning, and not rushing. 
+
+After the redesign I played it again and found two ways to skip the obstacles. The fire around the hill did not need to be destroyed, so I moved it to on top next to the treasure. The tunnel had no obstacle, so I added a dirt wall that has to be broken first. In world 2, I noticed that you can jump over the border walls and run in the void, so I raised the collisions but kept it to where it doesn't block the camera. 
+
+At the festival, I watched players outside my team try the game, and Day 3 turned out to be way too hard for them, mostly because they didn't know what to do next. When I tested Day 3 myself, it felt balanced, but I already knew the rules and controls, so I couldn't see this. The festival showed me that my changes made the level harder to understand, not just harder to play. 
+
+**Evidence:** [harder Day 3](https://github.com/Vg34100/ecs179-project/commit/b1dd6972c9d4fcee2022367db180a7066185893a) and [world 2 border walls](https://github.com/Vg34100/ecs179-project/commit/749efaadc3f0060cf9678f7ce200409d45788677).
+
+### Competency claim: Versioning and Team Development (Mastered)
+
+Throughout the project, I used Git and GitHub to merge my interface work with my changes. I kept each commit focused on one change and skipped Godot's automatic .import files. I also used prefixes like feat:, style:, or fix:, to show what kind of change I am making. Teammates often pushed while I was still working. When that happened, I committed my work first, fetched, checked whether anyone changed the same files, and then pulled, so I never overwrote anyone's work. I also merged Pablo's [PR #2](https://github.com/Vg34100/ecs179-project/pull/2) into his obstacle branch, which reached main through PR #1, and later built my Onion redesign on top of it. When I noticed navigation.gd.uid was missing from the pathfinding commit, I opened [PR #3](https://github.com/Vg34100/ecs179-project/pull/3) on its own branch instead of pushing to main. The script was Johnny's, so I used the same review process and let Johnny approve the change. He reviewed and merged it. 
+
+I also ran into two problems. When I merged PR #2, I didn't realize at first that it targeted the obstacle branch instead of main. Later, a pull failed because my project folder had untracked files. I checked that they weren't my own changes, discarded them, and pulled again. In the future projects, I would check a PR's target branch before merging and keeping unnecessary files out of my repository folder. 
+
+### Competency claim: Debugging and Testing (Developed)
+
+While playtesting world 2, I found that I was able to jump out of the map from the JumpLog and the steps. The walls' collision was only 1.3 units tall, so I raised it. My first attempt didn't fully fix it, so I went back, resized them, and repeated the same jumps. 
+
+On Day 3, Godot warned that the tunnel dirt wall's non-uniform scale could make physics behave wrong. I think notice that it tended to lag around tunnel, so I reset the scale and resized the collision shape and model instead. I retested that the Pikmin can break and go through the tunnel to carry a treasure. A limitation is that I tested these by playing them myself. If the levels change later, someone would have to replay them to make sure the same bugs don't come back. 
+
+**Evidence:** [world 2 walls](https://github.com/Vg34100/ecs179-project/commit/749efaadc3f0060cf9678f7ce200409d45788677) and [tunnel wall fix](https://github.com/Vg34100/ecs179-project/commit/4bb303ff7fda4132d10a75bb9f9046d55f335512).
+
+### Competency claim: Code Standards and Review (Developed)
+
+I tried to write my UI code my teammates could safely change. In the Onion menu script, I used unique names instead of long node paths, so the layout can be rearranged without breaking the code. In HUD script, I made settings like the day length, warning time, and low health threshold editable in the Inspector, so anyone can adjust them without changing the code.  
+
+I also reviewed Henry's tunnel code after pathfinding was added. I pointed out comments that still described carrying as a straight line with no pathfinding, which can mislead someone placing new tunnels. I suggested new wording and let him know to check my comments, and he later fixed it. My comments focused more on readability rather than bugs. 
+
+**Evidence:** [comment in tunnel.gd](https://github.com/Vg34100/ecs179-project/commit/033c1e95d65f827174066c253735ec86564e656e), and [his README](https://github.com/Vg34100/ecs179-project/commit/e23d7d6fdba4846dcdd3652b65dd31a88d3be337#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5). [his tunnel fix](https://github.com/Vg34100/ecs179-project/commit/b46e1fda473489313e39ac1819f6f17fe6b9cb06), and [his README fix](https://github.com/Vg34100/ecs179-project/commit/d6a2fb75874d659090040b900a0b2f309a3d32b2).
+
+### Competency claim: Design Context (Developed)
+
+Since our game is based on Pikmin, I modeled the HUD after the series. Like in Pikmin, the squad count sits in the bottom corner and the selected Pikmin type in the other, so players who know the series can find information where they expect it. The day bar at the top gives the same sense of a day running out that the series uses. 
+
+For trailer and press kit I looked at how real indie games are presented. The trailer tells a quick story with captions over gameplay and ends on the title, so the viewers understand the game in under a minute. The press kit gives the basic info someone would need to write about the game: factsheet, screenshots, and credits. Since the game is based on Pikmin, I added a note that it's a fan project not affiliated with Nintendo. 
+
+**Evidence:** [trailer](https://drive.google.com/drive/home?dmr=1&ec=wgc-drive-hero-goto) and [press kit](https://sites.google.com/ucdavis.edu/not-pikmin-press-kit/home). 
+
+### Competency claim: System Interrelations (Developed)
+
+The HUD depends on systems my teammates built: the squad, Onion storage, treasure delivery, captain health, and the day flow. For the "+N Pikmin!" popup I count Pikmin both on the field and in Onion storage, because the field limit can send them straight into storage. 
+
+On Day 3 I designed around how systems affect each other. Each hazard only lets one color through, and the Onion pickups unlock new colors, so the hazards can affect the order players progress. The heavy final treasure needs a squad close to the field limit. I also learned that when walls move, the navigation mesh has to be rebaked or Pikmin will still walk where the old walls were. A limitation is that with so many systems connected, I couldn't test every situation a player might run into, so some cases can leave a player stuck.
+
+**Evidence:** [squad pop and popup](https://github.com/Vg34100/ecs179-project/commit/d2dfbba4ef5659674a96434e1df764acfac44625) and [Day 3](https://github.com/Vg34100/ecs179-project/commit/b1dd6972c9d4fcee2022367db180a7066185893a).
+
+### Individual contribution and assistance
+
+My individual contribution focused on the user interface (HUD, pause menu, controls screen, end of day screen, Onion menu redesign, and the title screen), the trailer and press kit. I used AI assistance for implementation guidance, debugging, and Godot features. I did the actual building, designing, level design, testing, press kit and trailer. My teammates built the systems my work depends on, including gameplay logic, movement, audio, levels, and pathfinding. 
 
 ---
 ## Pei Yu Lin / Jasmine - LinpyJasmine
@@ -306,7 +399,11 @@ My individual contribution focused on movement and physics improvements, squad j
 
 I designed and built the game's third level, Day 3. The layout decision was based around the existing systems that were already built. From the logic to the (straight-line carrying, Olimar's 1.28 m jump, CharacterBody3D slope limits) so the level works with the team's code without changing it.
 
+I also added the tutorial world, a separate level that teaches new players the controls before Day 1.
+
 #### Day 3 level: (scenes/world_3.tscn)
+[World 3](https://github.com/Vg34100/ecs179-project/blob/main/scenes/world_3.tscn)
+
 The map is 64 x 60, so it more than twice the area of Day 2 (40 x 36 m). It is split by a 4.5 m rock ridge running east to west across the middle. Base camp (Ship, Onion, starting squad) sits in the south; most treasure sits north of the ridge, so every trip to get across the ridge is a challenge. 
 
 - **Three ways across the ridge, each with a different feel:**
@@ -317,6 +414,25 @@ The map is 64 x 60, so it more than twice the area of Day 2 (40 x 36 m). It is s
 - **Hidden Bunker**: A bunnker in the top right corner with a electrical gate (only yellow Pikmins can destroy it) to protect the Gold Treasure
 
 Designing around straight-line carrying. Our carry code walks items in a straight line to the nearest Ship (treasure) or Onion (food), with no pathfinding. A treasure placed behind a wall would be stuck forever. I placed every treasure and food item so that its straight line home runs through one of the three crossings: the item, the center of its crossing and its drop-off point are all on one line.
+
+#### Tutorial world (scenes/tutorial.tscn)
+[Tutorial](scenes/tutorial.tscn) | [Lesson script](scripts/world/tutorial.gd) | [Lesson box](scripts/ui/tutorial_panel.gd)
+ 
+When we playtested the three levels, people didn't know how to use the controls or what they were supposed to do. I decided to fix this with a new world that players go through before Day 1. It has 17 short lessons, and each one has to be done before the next one starts.
+ 
+| Area | What it teaches |
+| --- | --- |
+| Start | Run, turn the camera, look ahead |
+| Logs | Jump, punch |
+| Pikmin camp | Whistle, aim and throw, disband, call everyone back, rush a dirt wall |
+| Home base | Attack a Dwarf Bulborb, carry food to the Onion, use the Onion menu, switch colors, open the electric gate |
+| Treasure room | Defeat the guard and carry the rubber duck to the Ship |
+ 
+- **One thing at a time:** a box at the top says what to do and which keys to press. It switches between keyboard and controller buttons. Most lessons also have an arrow pointing to the goal.
+- **The map controls the order:** wooden gates, logs, a dirt wall and an electric gate separate the areas, so players can't skip ahead before learning the control they need.
+- **Players can't fail:** there is no timer, Olimar's health refills, and the Onion replaces Pikmin if too many die. If the squad is empty during a lesson that needs Pikmin, the box reminds the player to whistle.
+- **Getting there:** Start asks "First time playing?" so new players get the tutorial and everyone else can go straight to Day 1. It is also in the Levels menu, and can be skipped from the pause menu.
+ 
 
 #### Hill system (scripts/world/hill.gd, scenes/hill.tscn)
 
@@ -343,6 +459,7 @@ A passage through rock with two walls and a roof, sized from the Inspector (leng
 - I made sure all the treasures can get back to the Ship. To ensure that they don't get stuck and the game will not be complete.
 - I made sure all the foods can get back to the Onion so that they can duplicate so that the other features in the map can be completed as well
 - Made sure the levels were able to be completed
+- Playtesting showed that new players didn't understand the controls or the goal, which led to the tutorial world.
 
 ### Contributions outside these roles
 
@@ -352,6 +469,7 @@ Level progression to Day 3 (scripts/ui/hud.gd, scenes/world.tscn, scenes/world_2
 
 - **Carrying system**: Day 3's layout depends on the team's carryable.gd, especially its straight-line movement to the nearest delivery point. The three new carryables are inherited scenes of the shared carryable.tscn. Worked with the team to ensure the pathfinding was correct and implemented the same as all the other levels. 
 - **HUD and day flow**: the hud.gd progression change sits inside the HUD's existing day-end logic and needed to fit with its newer Allow Day Advance setting.
+- **Tutorial:** it is built from the team's existing systems (squad, throwing, carrying, enemies, Onion menu, obstacles and HUD), so players practice with the same mechanics they use in the real levels. It also adds to Jocelyn's title screen, HUD and pause menu.
 
 ### Competency claim: Engine Use [Mastered]
 
@@ -392,9 +510,9 @@ My approach was to attack the levels' edges: jump at every wall, carry every tre
 1. Day 1: Players could walk off the map with no boundaries walls
    - Fix: Added Boundary Walls
 2. Treasures were being stuck behind walls and could not reach the ship
-  - Relocated the treasures in different places so that our pathfinding method worked. 
+   - Relocated the treasures in different places so that our pathfinding method worked. 
 3. When duplicating the walls, it created a T shape and did not implement correctly
-- Fixed the code and added rebuild() code so that it was deleting the copied Generated* children first
+   - Fixed the code and added rebuild() code so that it was deleting the copied Generated* children first
 
 #### Developed and Iteration
 - **Bug 3** showed up while building Day 3's walls: duplicated walls turned into a T and then a plus shape. Checking which wall was selected showed the extra bar was 64 m long, WallNorth's size, which pointed to the copy carrying the original's shape.
@@ -413,8 +531,8 @@ I found bugs in play and in the editor. I made sure to fix issues that made the 
 I can work on a shared Godot project without interfering with my teammates' work, and leave my systems documented so others can build on them.
 
 #### Technical Approach
-- New work lives in new files (world_3.tscn, hill.gd, tunnel.gd, new carryable scenes), so it can't conflict with teammates' files. Godot .tscn files merge badly, so avoiding shared scenes matters.
-- Shared files I touched: hud.gd, title_screen.gd/.tscn, world.tscn, world_2.tscn, each with small, isolated changes.
+- New work lives in new files (world_3.tscn, hill.gd, tunnel.gd, new carryable scenes, and the tutorial's tutorial.tscn, tutorial.gd, tutorial_panel.tscn and tutorial_panel.gd), so it can't conflict with teammates' files. Godot .tscn files merge badly, so avoiding shared scenes matters.
+- Shared files I touched: hud.gd, title_screen.gd/.tscn, pause_menu.tscn, controller_menu_test.gd, world.tscn, world_2.tscn
 
 #### Development and Iteration
 - I am making sure each commit and merge has a description so that my teammates can understand what I am doing.
@@ -422,7 +540,7 @@ I can work on a shared Godot project without interfering with my teammates' work
 - Making sure all the commits and merges do not mess with my teams work beforehand. 
 
 Testing and Evaluation
-- After merging, all three levels load and chain together, and the title screen's Practice Day 3 button works.
+- After merging, all three levels load and chain together, and the title screen's Levels menu can open the tutorial and any day. Finishing the tutorial leads into Day 1.
 - Always updating and recloning the GIT to make sure the version I am updating is current
 - Always testing what my team is doing to make sure that it is correct.
 
@@ -438,10 +556,11 @@ Testing and Evaluation
 I designed Day 3 around how the team's systems interact, so the level works with their code without changing it.
 
 #### Technical Approach
-- Carrying: items walk in a straight line to the nearest Ship (treasure) or Onion (food) with no pathfinding. Each item sits on the line from its drop-off point through the middle of one crossing. 
+- Carrying: Carrying originally used straight line, but now it uses the navigation mesh, so treasure can also path around walls
 - Movement: Olimar's jump peaks at 1.28 m, so the 1.7 m ledge can't be jumped onto, and walls are 3–4 m so they can't be jumped over even from a hilltop.
 - Camera and aiming: the tunnel roof fades because the camera sits behind Olimar; the roof's collider spans 2.6–4.5 m because the aim ray starts 4 m above him.
 - Physics: a ramp starting exactly at floor level stopped carried treasure, so every hill sinks 0.3 m into the floor.
+- Tutorial: each lesson checks the real game systems to know when it's done. For example, the whistle lesson checks the squad size, the food lesson waits for a delivery to the Onion, and the treasure lesson listens for the Ship's treasure_collected signal.
 
 #### Development and Iteration
 - First layout had treasure placed by feel; it was redone so every item lines up with a crossing after realising carried items never route around obstacles.
@@ -467,7 +586,7 @@ Changed the color to look like a late afternoon (warmer light, darker grass) so 
 #### Testing and Evaluation
 - Implementing like features from the first two days to make sure the player knows what they are doing
 - Adding harder obstacles to overcome
-- Players can solve the puzzles without instructions
+- Playtesting showed that Days 1 to 3 didn't explain enough to new players. The tutorial now teaches dirt walls, electric gates and carrying before players need them in Day 3.
 
 #### My Contribution
 The design context and choices of Day 3 are all mine. Making sure the level is more difficult and making the game longer and a challenging twist to it. 
@@ -481,6 +600,7 @@ Day 3's layout strengthens the game's core loop and adds smaller loops around ea
 - Core loop: explore → gather the squad → clear enemies → carry home → food becomes more Pikmin.
 - Growth first: food lies on routes to the Onion. No yellow or blue food to start with. Players need to find the onion on the map in order to gain a yellow or blue food to unlock other treasures
 - Crossing loop: choose a crossing, clear its guard, escort the carriers through, return.
+- Tutorial loop: the tutorial walks players through the core loop once in a safe place: whistle, throw, defeat an enemy, carry food home, get more Pikmin, open a path, and bring back treasure.
 
 #### Testing and Evaluation
 - Natural play loop is to collect food and then grow your squad and then be able to destroy the obstacles in order to retrieve the treasures back to the ship.
@@ -502,37 +622,90 @@ Each round: play or render the level, note what's wrong, change the design or th
 - Duplication: building the walls exposed the Ctrl+D bug, which changed the Hill script.
 - Color: the first renders looked washed out with bright orange slopes, so the colours were toned down.
 - Older levels: testing Day 3's walls led to checking Days 1 and 2, which found extra bugs
+- Tutorial: playtesters were confused about the controls and the goal, so instead of only changing the levels, the tutorial world was added before Day 1.
 
 #### Testing and Evaluation
 - Each change was checked by replaying the same case.
-- Next iteration: pathfinding for carried enemy corpses, and playtests with other people to tune the timer.
+- Next iteration: pathfinding for carried enemy corpses, and more playtests with other people to tune the timer and see if the tutorial fixed the confusion.
 
 #### My Contribution
 
 The iteration decisions are mine from play testing and debugging. 
 
 ---
-## Johnny Betmansour — []
+## Johnny Betmansour — jbetmans
 
-### Main role: []
+### Main role: AI and Behavior Designer
 
-[]
+I extended how Pikmin and the captain respond to the player, building on Pablo's Pikmin states and carrying code. My work covers the charge command, per-type combat stats, captain health (and ability to be damaged), carrying navigation, and mouse-aiming controls.
 
-### Subrole: []
+- **Charge command:** [Charge](https://github.com/Vg34100/ecs179-project/commit/d6085cf) sends the squad to the cursor location through a new CHARGING state in `pikmin.gd`, as in Pikmin, instead of only at snapped targets. Pikmin will automatically attack or carry whatever they find at the location.
+- **Per-type stats:** [Red Pikmin deal bonus damage to enemies](https://github.com/Vg34100/ecs179-project/commit/b71c141) (as in the original game), so color choice matters in combat.
+- **Captain health:** [Captain health, damage, and death](https://github.com/Vg34100/ecs179-project/commit/15b93fd) gives the player a way to fail. I extended the existing scripts to enable the player to take damage, knock-back, and die. 
+- **Carrying navigation:** [Pathfinding while carrying](https://github.com/Vg34100/ecs179-project/commit/83cdd94) replaced straight-line carrying with Godot's navigation. [More Pikmin carry faster](https://github.com/Vg34100/ecs179-project/commit/7a879b6) gives players a reason to assign more Pikmin than needed to a task.
+- **Mouse aiming controls:** [Mouse aiming mode](https://github.com/Vg34100/ecs179-project/commit/4d425c5) and [mouse-aim toggle](https://github.com/Vg34100/ecs179-project/commit/5d2901c) added a new control scheme to the game for people who wish to play using mouse and keyboard. I designed it to fit seamlessly with the existing controls, with a toggle in the menu to change as needed plus sensitivity controls.
 
-[]
+### Subrole: Player Onboarding and Tutorial Design
+
+I made the new controls visible in the game. [Charge controls](https://github.com/Vg34100/ecs179-project/commit/b4eeb92) and a [mouse-aim toggle](https://github.com/Vg34100/ecs179-project/commit/5d2901c) were added to the pause menu's Controls panel. [Mouse aiming mode](https://github.com/Vg34100/ecs179-project/commit/4d425c5) lets the mouse move the aim cursor and holding a button drag the camera. It is optional, so WASD/stick aiming still works.
 
 ### Contributions outside these roles
 
-[]
+- I reviewed and merged [PR #3](https://github.com/Vg34100/ecs179-project/pull/3), which Jocelyn opened after finding that `navigation.gd` was missing its `.uid` file, so Godot generated a different one on each machine.
+- I designed the original version of the health bar for the HUD in [Captain health, damage, and death](https://github.com/Vg34100/ecs179-project/commit/15b93fd), which Jocelyn later built on and modified.
+- I did playtesting of the levels and provided feedback to Henry for the level design.
 
 ### Joint contributions
 
-[]
+- Pablo wrote the original Pikmin states. I picked it up from there and implemented the new commands and pathfinding in the places he left. He also made slight modifications to the charge later, to make it only target Pikmin of the selected type, and to add a controller button for the command. I also extended his design of the player character to enable them to take damage, knock-back, and die.
+- I implemented the original, simple versions of the health bar and mouse control toggle, for the sake of visual feedback. Jocelyn modified them to improve the style in later commits.
+- Jasmine built world 2 and Henry built world 3, as well as the tutorial world and its lesson scripts. I provided feedback on the level design. I also manually adjusted navigation meshes around the world design to assure that pathfinding would work properly in the level.
 
-### Competency claims
+### Competency claim: Engine Usage (Mastered)
 
-[]
+**Evidence:** [carrying pathfinding commit](https://github.com/Vg34100/ecs179-project/commit/83cdd94), [navigation.gd](https://github.com/Vg34100/ecs179-project/blob/89c748c3e7514804d293d5d0de40201d22542fe7/scripts/world/navigation.gd), as well as various settings in the editor I don't know how to link here.
+
+Carrying used to move items in a straight line, so levels had to be designed around it and Pikmin could get stuck. I replaced it with Godot's navigation services. A `NavigationRegion3D` holds the navmesh, and each carryable gets a `NavigationAgent3D` that uses the region to choose its carry direction. When an obstacle emits its "completed" signal, the navmesh is rebaked so newly opened paths are used. When a target is unreachable, the item moves in a straight line instead.
+
+I made three decisions about how to use the engine:
+
+- **Static colliders only.** A navmesh bake can parse static colliders, mesh instances, or both. I started with both and saw performance problems. I believe this is because mesh data lives on the GPU and has to be pulled back to the CPU for every runtime rebake. Parsing only static colliders avoids that.
+- **Gameplay reason.** Parsing meshes would make Pikmin route around active geysers. Geysers turn on and off, so I think Pikmin should walk over them and the player should time the crossing. That also suits Pikmin being simple workers while the player is the brains behind the operation.
+- **One shared region instead of one per color.** I considered a separate region, mesh, and agent per Pikmin color, which would enable, for example, red pikmin to pathfind through fire geysers. I decided against this because every geyser would need two rebakes and every rock wall or electric gate three, and carryables would need logic to choose a region. The only paths that should change are those blocked by hard, impassable walls, so one shared mesh is enough.
+
+### Competency claim: System Interrelations (Mastered)
+
+**Evidence:** [carrying pathfinding commit](https://github.com/Vg34100/ecs179-project/commit/83cdd94), [carry speed commit](https://github.com/Vg34100/ecs179-project/commit/7a879b6), [navigation straight-line fallback](https://github.com/Vg34100/ecs179-project/blob/89c748c3e7514804d293d5d0de40201d22542fe7/scripts/objects/carryable.gd#L73) as well as various settings in the editor I don't know how to link here.
+
+The pathfinding depends on code and levels I didn't write, and I changed it where they interacted.
+
+- **Pablo's carrying code.** His carrying left a space for pathfinding, with a straight line as the placeholder. After testing, I found Pikmin stalling on ledges they were meant to walk off, because the navmesh had no route there. I fixed this by keeping his straight-line code as the fallback when no target is reachable.
+- **Obstacles.** Obstacles, designed by Pablo, have a "Passage", and when they're cleared and the passage opens, they signal that they've been completed. Upon receiving this signal, the rebake opens the new route. Geysers, which have an area that deals damage, do not cause any changes.
+- **Levels.** I playtested each world and adjusted its bake rules so Pikmin couldn't catch on corners, then checked that rebaking worked in each one. This involved significant testing of the various levels, luring enemies to different locations, testing whether Pikmin could carry items out, and breaking obstacles in different orders to test how the mesh would change.
+
+**Limitation:** This was all mostly manually checked. It's possible that there are edge cases where pathfinding fails.
+
+### Competency claim: Debugging and Testing (Developed)
+
+**Evidence:** [carrying pathfinding commit](https://github.com/Vg34100/ecs179-project/commit/83cdd94), [navigation straight-line fallback](https://github.com/Vg34100/ecs179-project/blob/89c748c3e7514804d293d5d0de40201d22542fe7/scripts/objects/carryable.gd#L73).
+
+I found and fixed three problems in the navigation work:
+
+1. **Stalls on ledges.** After implementing pathfinding and testing each world, I found that the section in world 3, involving a raised, isolated platform that requires Pikmin to be thrown on it, caused Pikmin to completely stall on the edge. The cause was that the navmesh had no route off the ledge, and the fix was the straight-line fallback.
+2. **Performance.** Including meshes in the bake caused slowdowns, with the game freezing for short moments. I changed the bake to parse static colliders only, and the problem went away. I believe the cause was GPU-to-CPU data transfer but can't confirm for certain.
+3. **Corner snagging.** Pikmin got caught on corners in some worlds, with them continuously trying to walk in a wall and getting stuck in a single location. I tuned the bake settings per world and checked each one again.
+
+**Limitation:** These were manual tests rather than automated ones. I also can't confirm the cause of the performance problems, but my changes did fix them.
+
+### Competency claim: Versioning and Team Development (Developed)
+
+**Evidence:** [merge of main](https://github.com/Vg34100/ecs179-project/commit/1fa632e), [second merge of main](https://github.com/Vg34100/ecs179-project/commit/63d28bd), [PR #3](https://github.com/Vg34100/ecs179-project/pull/3) and [merge](https://github.com/Vg34100/ecs179-project/commit/c361313), [charge](https://github.com/Vg34100/ecs179-project/commit/d6085cf), [mouse aiming](https://github.com/Vg34100/ecs179-project/commit/4d425c5), [mouse aim controls to pause menu](https://github.com/Vg34100/ecs179-project/commit/5d2901c).
+
+I kept each feature in its own commit so a teammate could review or undo one without the others. I merged main into my work before pushing, so my changes sat on top of teammates' updates instead of overwriting them. All of my code was designed to function within the existing systems, such as my mouse aim controls not overwriting any previous controls, and including a toggle to switch between them. When Jocelyn found the missing `.uid` file, she opened PR #3 for me to check instead of pushing to main. I reviewed, confirmed the uid was fine, and merged it. 
+
+### AI Disclosure 
+
+I did not use generative AI for this work. All code handwritten by yours truly.
 
 ---
 ## William Tulius — []

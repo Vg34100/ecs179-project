@@ -1,4 +1,19 @@
 extends "res://test/support/gameplay_fixture.gd"
+
+
+func test_tunnel_fades_without_changing_its_material_rendering_mode() -> void:
+	var tunnel: Tunnel = auto_free(load("res://scenes/tunnel.tscn").instantiate())
+	world.add_child(tunnel)
+	tunnel.global_position = Vector3(20, 0, 20)
+	var mode := tunnel.roof_material.transparency
+	tunnel.fade_time = 0.01
+	tunnel.fade_roof(0.12)
+	await frames(4)
+	assert_bool(tunnel.is_roof_faded()).is_true()
+	tunnel.fade_roof(1.0)
+	await frames(4)
+	assert_float(tunnel.roof_material.albedo_color.a).is_equal_approx(1.0, 0.001)
+	assert_int(tunnel.roof_material.transparency).is_equal(mode)
 # checks the boundaries between our commands and the team's movement/audio work.
 
 
@@ -17,9 +32,9 @@ func test_space_jumps_without_throwing() -> void:
 	await _check_jump(key)
 
 
-func test_left_stick_click_jumps_without_throwing() -> void:
+func test_controller_x_jumps_without_throwing() -> void:
 	var button := InputEventJoypadButton.new()
-	button.button_index = JOY_BUTTON_LEFT_STICK
+	button.button_index = JOY_BUTTON_X
 	await _check_jump(button)
 
 
@@ -106,8 +121,8 @@ func test_losing_a_round_restarts_the_current_level() -> void:
 func test_title_keeps_the_campaign_day_two_entry() -> void:
 	var title: Control = auto_free(load("res://scenes/title_screen.tscn").instantiate())
 	add_child(title)
-	var button: Button = title.get_node("%DayTwoButton")
-	assert_bool(button.pressed.is_connected(Callable(title, "start_day_two"))).is_true()
+	var button: Button = title.get_node("%Day2Button")
+	assert_bool(button.pressed.is_connected(Callable(title, "start_level").bind("res://scenes/world_2.tscn"))).is_true()
 
 
 func test_winning_the_test_arena_does_not_enter_the_campaign() -> void:

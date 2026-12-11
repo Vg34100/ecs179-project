@@ -11,6 +11,7 @@ var formation_heading: float = 0.0
 var squad: Array[Pikmin] = []
 var whistle_radius: float = 0.0
 var selected_type: Pikmin.Type = Pikmin.Type.RED
+var rush_hold_time: float = -1.0
 
 const TYPE_ORDER = [Pikmin.Type.RED, Pikmin.Type.YELLOW, Pikmin.Type.BLUE]
 const TYPE_NAMES = ["Red", "Yellow", "Blue"]
@@ -56,6 +57,7 @@ func remove_from_squad(pikmin: Pikmin) -> void:
 func dismiss_squad() -> void:
 	if not squad.is_empty():
 		GameAudio.play_at(&"dismiss", player.global_position)
+		player.get_node("Actions").play_command("Dismiss", 0.45)
 	for pikmin in squad:
 		if is_instance_valid(pikmin):
 			pikmin.stop_following()
@@ -101,11 +103,15 @@ func update_whistle(delta: float) -> void:
 
 
 func throw_selected() -> void:
+	if squad.is_empty():
+		player.get_node("Actions").punch()
+		return
 	refresh_selection()
 	var pikmin := get_selected_pikmin()
 	if pikmin == null:
 		return
 	GameAudio.play_at(&"throw", player.global_position)
+	player.get_node("Actions").play_command("Throw", 0.3)
 	remove_from_squad(pikmin)
 	var direction := aim.aim_target - player.global_position
 	olimar.rotation.y = atan2(-direction.x, -direction.z)
@@ -170,13 +176,30 @@ func wave_jump() -> void:
 		var row := floori(index / 3.0)
 		pikmin.schedule_jump(wave_initial_delay + row * wave_jump_interval)
 	
-# Squad charges at the cursor	
+func update_rush(delta: float) -> void:
+	if Input.is_action_just_pressed("rush_disband"):
+		rush_hold_time = 0.0
+	if Input.is_action_pressed("rush_disband") and rush_hold_time >= 0.0:
+		rush_hold_time += delta
+		if rush_hold_time >= 0.45:
+			dismiss_squad()
+			rush_hold_time = -1.0
+	elif not Input.is_action_pressed("rush_disband"):
+		# Wait for a short release, so holding Y never rushes first.
+		if rush_hold_time >= 0.0 and Input.is_action_just_released("rush_disband"):
+			charge()
+		rush_hold_time = -1.0
+
+
 func charge() -> void:
-	if squad.is_empty():
+	# Send this color toward the cursor; everyone else keeps following.
+	if count_type(selected_type) == 0:
 		return
+	var charging_type := selected_type
 	GameAudio.play_at(&"whistle", player.global_position)
-	for pikmin in squad:
-		if is_instance_valid(pikmin):
+	player.get_node("Actions").play_command("Charge", 0.45)
+	for pikmin in squad.duplicate():
+		if is_instance_valid(pikmin) and not pikmin.is_queued_for_deletion() and pikmin.pikmin_type == charging_type:
+			squad.erase(pikmin)
 			pikmin.charge_to(aim.aim_target)
-	squad.clear()
 	update_squad_positions()

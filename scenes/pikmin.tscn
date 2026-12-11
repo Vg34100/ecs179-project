@@ -35,7 +35,15 @@ script = ExtResource("5_hazards")
 
 [node name="HazardStatus" type="Label3D" parent="."]
 visible = false
-position = Vector3(0, 1.0, 0)
+position = Vector3(0, 1.65, 0)
 billboard = 1
 font_size = 28
 pixel_size = 0.005
+
+[node name="DangerIcon" type="Sprite3D" parent="."]
+visible = false
+position = Vector3(0, 1.1, 0)
+pixel_size = 0.018
+billboard = 1
+shaded = false
+texture_filter = 0

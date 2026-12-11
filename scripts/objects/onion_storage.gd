@@ -16,10 +16,10 @@ func count_stored(pikmin_type: int) -> int:
 	return stored.get(pikmin_type, 0)
 
 
-func count_field() -> int:
+func count_field(pikmin_type: int = -1) -> int:
 	var count := 0
 	for pikmin in get_tree().get_nodes_in_group("pikmin"):
-		if not pikmin.is_queued_for_deletion():
+		if not pikmin.is_queued_for_deletion() and (pikmin_type == -1 or pikmin.pikmin_type == pikmin_type):
 			count += 1
 	return count
 
@@ -77,5 +77,5 @@ func unlock(pikmin_type: int) -> void:
 	var types: Array = onion.get("supported_types")
 	if not types.has(pikmin_type):
 		types.append(pikmin_type)
-	# three stored pikmin make a new color usable, including duplicate pickups.
-	stored[pikmin_type] = count_stored(pikmin_type) + 3
+	# starters come outside first. only overflow goes into storage.
+	receive_food(pikmin_type, 3)

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/pikmin_death.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/pikmin_spirit.svg" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="PuffMaterial"]
+shading_mode = 0
+transparency = 1
+albedo_color = Color(0.88, 0.9, 0.94, 0.65)
+
+[sub_resource type="SphereMesh" id="PuffMesh"]
+material = SubResource("PuffMaterial")
+radius = 0.07
+height = 0.14
+radial_segments = 8
+rings = 4
+
+[node name="PikminDeath" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Spirit" type="Sprite3D" parent="."]
+position = Vector3(0, 0.4, 0)
+texture = ExtResource("2")
+pixel_size = 0.025
+billboard = 1
+shaded = false
+texture_filter = 0
+
+[node name="Puff" type="CPUParticles3D" parent="."]
+position = Vector3(0, 0.25, 0)
+emitting = false
+local_coords = true
+amount = 8
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("PuffMesh")
+direction = Vector3(0, 1, 0)
+spread = 100.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 1.2
+scale_amount_min = 0.5
+scale_amount_max = 1.0

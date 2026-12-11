@@ -1,5 +1,5 @@
 extends Control
-# Title Screen. Start opens the level, Quit closes the game.
+# Title Screen. Start asks if you want the tutorial first, Quit closes the game.
 # Pikmin run in from both sides, group, and wander around the screen.
 
 const PIKMIN_MODELS = [
@@ -28,7 +28,10 @@ var runners: Array[Dictionary] = []
 func _ready() -> void:
 	# Make sure the mouse is visible. 
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	start_button.pressed.connect(start_game)
+	start_button.pressed.connect(show_start_choice)
+	%TutorialButton.pressed.connect(start_level.bind("res://scenes/tutorial.tscn"))
+	%SkipTutorialButton.pressed.connect(start_game)
+	%StartBackButton.pressed.connect(hide_start_choice)
 	%TestButton.pressed.connect(start_test_level)
 	%ProgressionButton.pressed.connect(start_progression)
 	quit_button.pressed.connect(get_tree().quit)
@@ -36,6 +39,7 @@ func _ready() -> void:
 	spawn_pikmin()
 	%Bulborb.get_node("AnimationPlayer").play("Idle")
 	%LevelsButton.pressed.connect(show_levels)
+	%TutorialLevelButton.pressed.connect(start_level.bind("res://scenes/tutorial.tscn"))
 	%Day1Button.pressed.connect(start_level.bind("res://scenes/world.tscn"))
 	%Day2Button.pressed.connect(start_level.bind("res://scenes/world_2.tscn"))
 	%Day3Button.pressed.connect(start_level.bind("res://scenes/world_3.tscn"))
@@ -121,6 +125,21 @@ func main_buttons() -> Array:
 	return [%StartButton, %LevelsButton, %QuitButton, %TestButton, %ProgressionButton]
 
 
+func show_start_choice() -> void:
+	# Ask new players if they want the tutorial before Day 1.
+	for button in main_buttons():
+		button.visible = false
+	%StartChoice.visible = true
+	%TutorialButton.grab_focus()
+
+
+func hide_start_choice() -> void:
+	for button in main_buttons():
+		button.visible = true
+	%StartChoice.visible = false
+	%StartButton.grab_focus()
+
+
 func show_levels() -> void:
 	# Swap main buttons for day buttons.
 	for button in main_buttons():
@@ -144,3 +163,5 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Esc / B to go back to main screen.
 	if %LevelButtons.visible and event.is_action_pressed("ui_cancel"):
 		hide_levels()
+	elif %StartChoice.visible and event.is_action_pressed("ui_cancel"):
+		hide_start_choice()
