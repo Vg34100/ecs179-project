@@ -143,7 +143,7 @@ Only allowing the correct color to approach would have been simpler, but letting
 
 I also added checks for [carrying and recall](test/gameplay/gameplay_test.gd), [Onion progression](test/onion/onion_test.gd), and [integration with teammate systems](test/integration/team_integration_test.gd), using GdUnit4's scene runners like Exercise 1. A fresh checkout of merged revision `47a7288` passed all 66 tests with no test errors or failures. The [report](reports/final-merged.xml) records that run. These checks cover the rules; they do not establish whether the rescue timing feels fair or whether the browser build works.
 
-### Competency claim: Code Standards and Review (Mastered, draft)
+### Competency claim: Code Standards and Review (Mastered)
 
 I split aiming and squad commands out of the player script and put carrying, obstacle work, and hazard reactions in their own helpers. I wanted each job to handle its own cleanup so recalling a Pikmin would not leave an old carrying reservation or work assignment behind. The [player refactor](https://github.com/Vg34100/ecs179-project/commit/678ddda), [carrying helper](scripts/pikmin/pikmin_carrying.gd), and [work helper](scripts/pikmin/pikmin_working.gd) show that organization.
 
